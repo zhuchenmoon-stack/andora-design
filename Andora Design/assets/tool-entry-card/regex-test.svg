@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="80" height="80" viewBox="0 0 320 320" fill="none" stroke-linecap="round" stroke-linejoin="round" role="img" aria-labelledby="regex-test-card-title regex-test-card-desc">
+  <title id="regex-test-card-title">正则测试</title>
+  <desc id="regex-test-card-desc">放大镜圈出日志条上的正则符号。</desc>
+  <g id="regex-test-card-scene" transform="translate(160 160) scale(1.13) translate(-160 -160)">
+  <defs><radialGradient id="regex-test-card-fade" cx="159" cy="191" r="128" gradientUnits="userSpaceOnUse"><stop offset=".18" stop-color="#E0E1E2"/><stop offset="1" stop-color="#E0E1E2" stop-opacity="0"/></radialGradient></defs>
+  <path d="M39 121.72l240 138.56M39 260.28l240 -138.56" stroke="url(#regex-test-card-fade)" stroke-width="1"/>
+  <g id="regex-test-card-sample-strip">
+    <path d="M56.7 126.5v7Q56.7 135 59.3 136.5L203.06 219.5Q208.25 222.5 213.45 219.5L248.96 199Q251.55 197.5 251.55 196v-7Z" fill="#F5F5F5" stroke="#97999C" stroke-width="2.62"/>
+    <path d="M105.2 103L248.96 186Q254.15 189 248.96 192L213.45 212.5Q208.25 215.5 203.06 212.5L59.3 129.5Q54.1 126.5 59.3 123.5L94.8 103Q100 100 105.2 103Z" fill="#FDFDFD" stroke="#97999C" stroke-width="2.62"/>
+    <path d="M90.47 121.5L112.99 134.5M190.93 179.5L215.18 193.5" stroke="#ACAFB1" stroke-width="3.5"/>
+  </g>
+  <g id="regex-test-card-magnifier">
+    <path d="M178 130l31-18q4-2 7 0l4 2q3 2 0 4l-31 18Z" fill="#F5F5F5" stroke="#97999C" stroke-width="2.62"/>
+    <path d="M114 147v8a43 24.83 0 0 0 86 0v-8a43 24.83 0 0 1-86 0Z" fill="#EBECEE" stroke="#97999C" stroke-width="2.62"/>
+    <path d="M114 147a43 24.83 0 1 0 86 0a43 24.83 0 1 0-86 0Zm8 0a35 20.21 0 1 1 70 0a35 20.21 0 1 1-70 0Z" fill="#FFFFFF" stroke="#97999C" stroke-width="2.62"/>
+  </g>
+  <g id="regex-test-card-regex-match">
+    <ellipse cx="144" cy="149" rx="2.75" ry="1.75" fill="#E9903D"/>
+    <path d="M155 142l12 7m-12 0 12-7m-6-3.4v13.8" stroke="#E9903D" stroke-width="3.32"/>
+  </g>
+  </g>
+</svg>

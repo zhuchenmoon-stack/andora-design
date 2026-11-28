@@ -1,0 +1,20 @@
+<svg width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+<circle cx="18" cy="18" r="18" fill="url(#paint0_linear_610_3762)"/>
+<circle cx="18" cy="18" r="17.5" stroke="white" stroke-opacity="0.04"/>
+<mask id="mask0_610_3762" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="0" y="0" width="36" height="36">
+<circle cx="18" cy="18" r="18" fill="white"/>
+</mask>
+<g mask="url(#mask0_610_3762)">
+<path d="M27.3825 24.2593L22.4115 22.324C22.4115 22.324 21.4635 21.9564 21.0952 21.5948C20.8585 21.3624 20.8756 20.8141 21.0851 20.1137C21.2946 19.4132 23.8429 16.5667 23.8429 13.981C23.8429 9.98775 21.2148 6.75 17.9732 6.75C14.7318 6.75 12.1039 9.98775 12.1039 13.9813C12.1039 16.4579 14.3748 19.4103 14.655 19.9469C14.9354 20.4836 14.8672 21.3014 14.6457 21.5491C14.3133 21.9213 13.0986 22.2943 13.0986 22.2943L8.61723 24.2894C7.57032 24.6652 6.75 25.6516 6.75 26.7644V27.2923C6.75 28.5068 7.73745 29.25 8.95103 29.25H16.4673H19.0435H27.0487C28.2626 29.25 29.25 28.5068 29.25 27.2923V26.7644C29.25 25.6514 28.4297 24.6348 27.3825 24.2593Z" fill="url(#paint1_linear_610_3762)"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_610_3762" x1="5.0625" y1="4.5" x2="31.5" y2="36" gradientUnits="userSpaceOnUse">
+<stop stop-color="#8084FD"/>
+<stop offset="1" stop-color="#4195DE"/>
+</linearGradient>
+<linearGradient id="paint1_linear_610_3762" x1="18" y1="6.75" x2="18" y2="29.25" gradientUnits="userSpaceOnUse">
+<stop stop-color="white" stop-opacity="0.64"/>
+<stop offset="1" stop-color="white" stop-opacity="0"/>
+</linearGradient>
+</defs>
+</svg>

@@ -1,0 +1,38 @@
+#messages-view {
+  inline-size:min(100%,960px);
+  align-self:center;
+  container-type:inline-size;
+}
+.messages-card { width:100%; }
+.messages-list .ds-list-row:last-child { box-shadow:none; }
+.messages-list .ds-list-copy > div { font-weight:var(--font-weight-semibold); }
+.messages-list .ds-list-leading { width:var(--space-16); height:var(--space-16); }
+.messages-list .ds-list-trailing {
+  flex:0 0 auto;
+  gap:var(--space-12);
+}
+.messages-list .ds-list-trailing > .tag { inline-size:auto; }
+.message-time {
+  color:var(--text-secondary);
+  font-size:var(--font-size-12);
+  line-height:var(--line-height-16);
+  font-variant-numeric:tabular-nums;
+  white-space:nowrap;
+}
+.messages-empty {
+  --empty-artwork-size:80px;
+  display:grid;
+  justify-items:center;
+  align-content:center;
+  gap:var(--space-8);
+  min-height:220px;
+  color:var(--text-secondary);
+}
+@container (max-width:540px) {
+  .messages-list .ds-list-row {
+    display:grid;
+    grid-template-columns:var(--space-16) minmax(0,1fr);
+    padding-inline-end:var(--space-12);
+  }
+  .messages-list .ds-list-trailing { grid-column:2; flex-wrap:wrap; }
+}

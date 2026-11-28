@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 64 64" role="img" aria-labelledby="dot-title dot-desc">
+  <title id="dot-title">日志 AI · 蓝青小精灵</title>
+  <desc id="dot-desc">蓝青渐变的圆润小精灵，轻轻呼吸并偶尔眨眼。</desc>
+  <defs>
+    <linearGradient id="dot-base" x1="12" y1="51" x2="49" y2="12" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#3965F5"/>
+      <stop offset=".48" stop-color="#179FEF"/>
+      <stop offset="1" stop-color="#54EBD9"/>
+    </linearGradient>
+    <radialGradient id="dot-light" cx=".68" cy=".16" r=".76">
+      <stop stop-color="#D7FFF7" stop-opacity=".72"/>
+      <stop offset=".6" stop-color="#A3F9F4" stop-opacity=".1"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="dot-rim" x1="32" y1="8" x2="32" y2="56" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#E5FFFA" stop-opacity=".6"/>
+      <stop offset=".55" stop-color="#C8F5FF" stop-opacity=".08"/>
+      <stop offset="1" stop-color="#215CE6" stop-opacity=".18"/>
+    </linearGradient>
+  </defs>
+  <style>
+    .dot-float{animation:dot-float 4s ease-in-out infinite;transform-origin:32px 34px}
+    .dot-body{animation:dot-breathe 4s ease-in-out infinite;transform-origin:32px 34px}
+    .dot-eyes{animation:dot-blink 6.4s infinite;transform-origin:32px 31px}
+    .dot-face{transition:transform .25s ease}
+    svg:hover .dot-face{transform:translateY(-1.3px)}
+    @keyframes dot-float{0%,100%{transform:translateY(.7px)}50%{transform:translateY(-.7px)}}
+    @keyframes dot-breathe{0%,100%{transform:scale(1.015,.985)}50%{transform:scale(.985,1.015)}}
+    @keyframes dot-blink{0%,43%,47%,100%{transform:scaleY(1)}44.6%,45.4%{transform:scaleY(.12)}}
+    @media(prefers-reduced-motion:reduce){.dot-float,.dot-body,.dot-eyes{animation:none}.dot-face{transition:none}}
+  </style>
+  <g class="dot-float">
+    <g class="dot-body">
+      <path d="M32 7.5C47.4 7.5 56.5 16.4 56.5 31.5C56.5 47.6 47.6 56 32 56C16.4 56 7.5 47.6 7.5 31.5C7.5 16.4 16.6 7.5 32 7.5Z" fill="url(#dot-base)"/>
+      <path d="M32 7.5C47.4 7.5 56.5 16.4 56.5 31.5C56.5 47.6 47.6 56 32 56C16.4 56 7.5 47.6 7.5 31.5C7.5 16.4 16.6 7.5 32 7.5Z" fill="url(#dot-light)" stroke="url(#dot-rim)" stroke-width="1"/>
+      <g class="dot-face">
+        <g class="dot-eyes" fill="#074878">
+          <rect x="22" y="25.5" width="5.4" height="10.5" rx="2.7"/>
+          <rect x="36.6" y="25.5" width="5.4" height="10.5" rx="2.7"/>
+        </g>
+        <path d="M29 40Q32 42.5 35 40" fill="none" stroke="#074878" stroke-width="1.9" stroke-linecap="round" opacity=".8"/>
+      </g>
+    </g>
+  </g>
+</svg>

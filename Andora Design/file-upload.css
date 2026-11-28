@@ -1,0 +1,64 @@
+/* Figma 363:3421. The dashed stroke is excluded from the layout. */
+.file-upload-examples { display:grid; gap:20px; width:min(640px,100%); min-width:0; }
+.ds-file-upload {
+  position:relative;
+  width:min(640px,100%);
+  min-width:0;
+  border-radius:var(--radius-control);
+  background:var(--color-overlay-4);
+  outline:1px dashed var(--button-border);
+}
+.ds-file-upload-empty {
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:var(--space-4);
+  padding:var(--space-12);
+}
+.ds-file-upload-hint {
+  margin:0;
+  color:var(--text-secondary);
+  font-size:var(--font-size-14);
+  line-height:var(--line-height-22);
+  text-align:center;
+  overflow-wrap:anywhere;
+}
+.ds-file-upload[data-upload-state="error"] {
+  background:var(--red-4);
+  outline-color:var(--red);
+}
+.ds-file-upload[data-upload-state="error"] .ds-file-upload-hint { color:var(--red); }
+.ds-file-upload-uploading {
+  display:grid;
+  grid-template:16px 14px / minmax(0,1fr);
+  align-items:center;
+  justify-items:center;
+  gap:var(--space-12);
+  padding:var(--space-12);
+}
+.ds-upload-progress { display:flex; align-items:center; justify-content:center; gap:6.5px; }
+.ds-upload-percent {
+  color:var(--text-primary);
+  font:600 var(--font-size-16)/var(--line-height-16) "Avenir Next",var(--font-family-ui);
+  font-variant-numeric:tabular-nums;
+}
+.ds-file-upload-uploading .ds-file-upload-name { max-width:100%; }
+.ds-file-upload-filled {
+  display:flex;
+  align-items:center;
+  gap:var(--space-8);
+  min-height:48px;
+  padding:0 var(--space-12);
+}
+.ds-file-upload-icon { display:grid; place-items:center; flex:0 0 16px; height:16px; }
+.ds-file-upload-name {
+  flex:1;
+  min-width:0;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+  color:var(--text-primary);
+  font-size:var(--font-size-14);
+  font-weight:var(--font-weight-semibold);
+  line-height:var(--line-height-14);
+}

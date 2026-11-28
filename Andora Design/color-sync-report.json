@@ -1,0 +1,328 @@
+{
+  "sourceFile": "FiJx6H7tTUkjU6tzgEBIR4",
+  "date": "2026-11-10",
+  "checked": {
+    "ui": 69,
+    "chart": 100
+  },
+  "changed": [
+    {
+      "id": "VariableID:10:22",
+      "name": "--card-border",
+      "before": {
+        "name": "--card-border",
+        "values": {
+          "5:0": {
+            "r": 0.8980392217636108,
+            "g": 0.9176470637321472,
+            "b": 0.9490196108818054,
+            "a": 1
+          },
+          "5:1": {
+            "r": 0.13725490868091583,
+            "g": 0.14215686917304993,
+            "b": 0.1568627506494522,
+            "a": 1
+          }
+        }
+      },
+      "after": {
+        "name": "--card-border",
+        "values": {
+          "5:0": {
+            "r": 0.8980392217636108,
+            "g": 0.9176470637321472,
+            "b": 0.9490196108818054,
+            "a": 1
+          },
+          "5:1": {
+            "r": 0.1488392949104309,
+            "g": 0.1529129296541214,
+            "b": 0.16513384878635406,
+            "a": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "VariableID:77:267",
+      "name": "--button-addon",
+      "before": {
+        "name": "--button-addon",
+        "values": {
+          "5:0": {
+            "r": 0.9381517171859741,
+            "g": 0.9432587027549744,
+            "b": 0.9520797729492188,
+            "a": 1
+          },
+          "5:1": {
+            "r": 0.12456835061311722,
+            "g": 0.13095849752426147,
+            "b": 0.1412382870912552,
+            "a": 1
+          }
+        }
+      },
+      "after": {
+        "name": "--button-addon",
+        "values": {
+          "5:0": {
+            "r": 0.9381517171859741,
+            "g": 0.9432587027549744,
+            "b": 0.9520797729492188,
+            "a": 1
+          },
+          "5:1": {
+            "r": 0.125490203499794,
+            "g": 0.12941177189350128,
+            "b": 0.1411764770746231,
+            "a": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "VariableID:79:363",
+      "name": "--bg-table-header",
+      "before": {
+        "name": "--bg-table-header",
+        "values": {
+          "5:0": {
+            "r": 0.9529411792755127,
+            "g": 0.9529411792755127,
+            "b": 0.9529411792755127,
+            "a": 1
+          },
+          "5:1": {
+            "r": 0.1112246885895729,
+            "g": 0.11575360596179962,
+            "b": 0.12303924560546875,
+            "a": 1
+          }
+        }
+      },
+      "after": {
+        "name": "--bg-table-header",
+        "values": {
+          "5:0": {
+            "r": 0.9529411792755127,
+            "g": 0.9529411792755127,
+            "b": 0.9529411792755127,
+            "a": 1
+          },
+          "5:1": {
+            "r": 0.14598838984966278,
+            "g": 0.15313728153705597,
+            "b": 0.16463764011859894,
+            "a": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "VariableID:209:836",
+      "name": "开关/--bg-switch",
+      "before": {
+        "name": "--bg-switch",
+        "values": {
+          "5:0": {
+            "r": 0.8980392217636108,
+            "g": 0.8980392217636108,
+            "b": 0.8980392217636108,
+            "a": 1
+          },
+          "5:1": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:79:363"
+          }
+        }
+      },
+      "after": {
+        "name": "开关/--bg-switch",
+        "values": {
+          "5:0": {
+            "r": 0.8980392217636108,
+            "g": 0.8980392217636108,
+            "b": 0.8980392217636108,
+            "a": 1
+          },
+          "5:1": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:79:363"
+          }
+        }
+      }
+    },
+    {
+      "id": "VariableID:209:840",
+      "name": "开关/--bg-switch-circle",
+      "before": {
+        "name": "--bg-switch-circle",
+        "values": {
+          "5:0": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:5:3"
+          },
+          "5:1": {
+            "r": 0.29369056224823,
+            "g": 0.2975700795650482,
+            "b": 0.3130883574485779,
+            "a": 1
+          }
+        }
+      },
+      "after": {
+        "name": "开关/--bg-switch-circle",
+        "values": {
+          "5:0": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:5:3"
+          },
+          "5:1": {
+            "r": 0.29369056224823,
+            "g": 0.2975700795650482,
+            "b": 0.3130883574485779,
+            "a": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "VariableID:209:855",
+      "name": "开关/--bg-switch-circle-disabled",
+      "before": {
+        "name": "--bg-switch-circle-disabled",
+        "values": {
+          "5:0": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:5:3"
+          },
+          "5:1": {
+            "r": 0.17504693567752838,
+            "g": 0.1763906478881836,
+            "b": 0.1817656308412552,
+            "a": 1
+          }
+        }
+      },
+      "after": {
+        "name": "开关/--bg-switch-circle-disabled",
+        "values": {
+          "5:0": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:5:3"
+          },
+          "5:1": {
+            "r": 0.17504693567752838,
+            "g": 0.1763906478881836,
+            "b": 0.1817656308412552,
+            "a": 1
+          }
+        }
+      }
+    }
+  ],
+  "added": [
+    {
+      "id": "VariableID:227:363",
+      "name": "--data-card",
+      "type": "COLOR",
+      "collectionId": "VariableCollectionId:5:2",
+      "values": {
+        "5:0": {
+          "color": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:10:18"
+          },
+          "opacity": 88
+        },
+        "5:1": {
+          "color": {
+            "type": "VARIABLE_ALIAS",
+            "id": "VariableID:10:18"
+          },
+          "opacity": 88
+        }
+      }
+    },
+    {
+      "id": "VariableID:247:6096",
+      "name": "--bg-tooltip",
+      "type": "COLOR",
+      "collectionId": "VariableCollectionId:5:2",
+      "values": {
+        "5:0": {
+          "type": "VARIABLE_ALIAS",
+          "id": "VariableID:10:18"
+        },
+        "5:1": {
+          "r": 0.062745101749897,
+          "g": 0.07058823853731155,
+          "b": 0.08235294371843338,
+          "a": 1
+        }
+      }
+    },
+    {
+      "id": "VariableID:255:6145",
+      "name": "--color-ff-64",
+      "type": "COLOR",
+      "collectionId": "VariableCollectionId:5:2",
+      "values": {
+        "5:0": {
+          "r": 1,
+          "g": 1,
+          "b": 1,
+          "a": 0.6399999856948853
+        },
+        "5:1": {
+          "r": 1,
+          "g": 1,
+          "b": 1,
+          "a": 0.6399999856948853
+        }
+      }
+    },
+    {
+      "id": "VariableID:265:1018",
+      "name": "--bg-info",
+      "type": "COLOR",
+      "collectionId": "VariableCollectionId:5:2",
+      "values": {
+        "5:0": {
+          "r": 0.9199278950691223,
+          "g": 0.9378483891487122,
+          "b": 0.9557691812515259,
+          "a": 1
+        },
+        "5:1": {
+          "r": 0.11712364107370377,
+          "g": 0.12429691851139069,
+          "b": 0.13306427001953125,
+          "a": 1
+        }
+      }
+    }
+  ],
+  "removed": [],
+  "bindings": {
+    "chartTooltip.background": "--bg-tooltip",
+    "chartTooltip.label": "--text-secondary",
+    "chartTooltip.value": "--text-primary",
+    "homeMetric.background": "--data-card",
+    "pipelineNotice.background": "--bg-info"
+  },
+  "verification": {
+    "all169SourceNamesAndValuesMatchFigma": true,
+    "all69RenderedUiTokensMatchInLightAndDark": true,
+    "colorLibraryHas69CardsWithoutInvalidValues": true,
+    "dataCardOpacityAliasPreserved": true,
+    "tooltipThemeBindings": true,
+    "notificationOffsets24px": true,
+    "notificationEnterExit180msAnd80px": true,
+    "notificationReflowAfterExit": true,
+    "pauseReducedMotionAndNarrowViewport": true,
+    "noScriptErrors": true
+  }
+}

@@ -1,0 +1,58 @@
+/* Figma 341:1105. The outer stroke sits inside the menu's bounds. */
+.ds-action-menu {
+  position:fixed;
+  z-index:60;
+  display:flex;
+  flex-direction:column;
+  gap:var(--space-4);
+  width:136px;
+  max-width:calc(100vw - 16px);
+  max-height:calc(100dvh - 16px);
+  overflow:auto;
+  padding:var(--space-4);
+  border-radius:var(--radius-control);
+  background:var(--bg-dropdown);
+  backdrop-filter:blur(6px);
+  box-shadow:inset 0 0 0 1px var(--color-overlay-8),var(--shadow-menu);
+}
+.ds-action-menu.is-compact { width:112px; }
+.ds-action-submenu { width:max-content; gap:0; }
+@media (max-width:275px) {
+  .ds-action-menu-popups:has(.ds-action-submenu:not([hidden])) .ds-action-menu {
+    max-width:calc((100vw - 20px) / 2);
+  }
+}
+.ds-action-menu-group { display:flex; flex:none; flex-direction:column; }
+.ds-action-menu-item {
+  position:relative;
+  display:flex;
+  align-items:center;
+  gap:var(--space-8);
+  height:28px;
+  flex:none;
+  padding:0 var(--space-8);
+  border-radius:var(--radius-control);
+  color:var(--text-primary);
+  text-align:left;
+  font-size:var(--font-size-14);
+  line-height:var(--line-height-14);
+}
+.ds-action-menu-item[aria-haspopup="menu"] .ds-action-menu-label { margin-inline-end:calc(16px + var(--space-4)); }
+.ds-action-menu-item.is-danger { color:var(--red); }
+.ds-action-menu-item.is-danger img[data-ink="red"] { filter:url(#theme-red); }
+.ds-action-menu-item:is(:hover,:focus-visible,[aria-expanded="true"]) { background:var(--color-overlay-4); }
+.ds-action-menu-item.is-danger:is(:hover,:focus-visible,[aria-expanded="true"]) { background:var(--red-8); }
+.ds-action-menu-item:focus-visible { outline-offset:-1px; }
+.ds-action-submenu .ds-action-menu-item { width:112px; max-width:100%; gap:var(--space-4); padding-inline:var(--space-8) var(--space-24); border-radius:var(--radius-inner); }
+.ds-action-menu-label { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.ds-action-menu-icon, .ds-action-menu-arrow { display:grid; place-items:center; width:16px; height:16px; flex:none; }
+.ds-action-menu-icon img[src$="/a2f02.svg"] { transform:translateX(.35px); }
+.ds-action-menu-arrow { position:absolute; inset-inline-end:var(--space-4); inset-block-start:50%; transform:translateY(-50%); }
+.ds-action-menu-arrow img { transform:rotate(-90deg); }
+.ds-action-menu-divider { position:relative; height:0; flex:none; }
+.ds-action-menu-divider-art { position:absolute; inset-inline:0; inset-block-end:0; overflow:hidden; }
+.ds-action-submenu .ds-action-menu-divider { margin-block:var(--space-4); }
+.ds-action-menu-divider img { filter:url(#theme-menu-divider); }
+.ds-action-menu.is-compact .ds-action-menu-divider img { width:100%; height:1px; }
+.button.right-icon[data-action-menu-trigger][aria-expanded="true"] { background:transparent; border-color:var(--button-border); }
+.button.right-icon[data-action-menu-trigger][aria-expanded="true"] img.source-arrow { transform:rotate(90deg) scaleY(-1); }

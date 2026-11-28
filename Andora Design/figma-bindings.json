@@ -1,0 +1,1510 @@
+{
+  "sourceNode": "79:387",
+  "nodes": {
+    "79:387": {
+      "name": "设计系统-组件库",
+      "paints": {}
+    },
+    "68:623": {
+      "name": "BG",
+      "paints": {
+        "bg": "--bg-card"
+      }
+    },
+    "72:1567": {
+      "name": "左侧导航",
+      "paints": {}
+    },
+    "68:624": {
+      "name": null,
+      "paints": {
+        "bg": "--bg-canvas",
+        "border": "--bg-card-border"
+      }
+    },
+    "68:654": {
+      "name": "左侧导航-默认",
+      "paints": {}
+    },
+    "68:655": {
+      "name": "首页",
+      "paints": {}
+    },
+    "68:658": {
+      "name": null,
+      "paints": {
+        "text": "--text-primary"
+      }
+    },
+    "68:663": {
+      "name": "二级导航栏-默认",
+      "paints": {
+        "bg": "--sidebar‌-selected"
+      }
+    },
+    "68:664": {
+      "name": null,
+      "paints": {
+        "text": "--text-primary"
+      },
+      "font": {
+        "size": 14,
+        "weight": 400
+      }
+    },
+    "68:665": {
+      "name": "二级导航栏-默认",
+      "paints": {}
+    },
+    "68:666": {
+      "name": null,
+      "paints": {
+        "text": "--text-primary"
+      }
+    },
+    "68:667": {
+      "name": "二级导航栏-悬停",
+      "paints": {}
+    },
+    "68:668": {
+      "name": null,
+      "paints": {
+        "text": "--text-primary"
+      }
+    },
+    "68:688": {
+      "name": "左侧导航-展开",
+      "paints": {
+        "bg": "--sidebar‌-hover"
+      },
+      "iconInk": "--text-primary"
+    },
+    "68:689": {
+      "name": "日志库",
+      "paints": {}
+    },
+    "68:690": {
+      "name": null,
+      "paints": {}
+    },
+    "68:691": {
+      "name": null,
+      "paints": {}
+    },
+    "68:694": {
+      "name": null,
+      "paints": {
+        "text": "--text-primary"
+      },
+      "font": {
+        "size": 14,
+        "weight": 400
+      }
+    },
+    "68:695": {
+      "name": null,
+      "paints": {}
+    },
+    "68:698": {
+      "name": "左侧导航-默认",
+      "paints": {}
+    },
+    "68:699": {
+      "name": "智能体",
+      "paints": {}
+    },
+    "68:700": {
+      "name": null,
+      "paints": {}
+    },
+    "68:701": {
+      "name": null,
+      "paints": {}
+    },
+    "68:704": {
+      "name": null,
+      "paints": {
+        "text": "--text-primary"
+      }
+    },
+    "68:705": {
+      "name": "左侧导航-默认",
+      "paints": {}
+    },
+    "68:706": {
+      "name": null,
+      "paints": {}
+    },
+    "68:707": {
+      "name": null,
+      "paints": {}
+    },
+    "68:708": {
+      "name": null,
+      "paints": {}
+    },
+    "68:711": {
+      "name": null,
+      "paints": {
+        "text": "--text-primary"
+      }
+    },
+    "68:712": {
+      "name": "左侧导航-默认",
+      "paints": {}
+    },
+    "68:713": {
+      "name": "标签促销",
+      "paints": {}
+    },
+    "68:714": {
+      "name": null,
+      "paints": {}
+    },
+    "68:715": {
+      "name": null,
+      "paints": {}
+    },
+    "68:718": {
+      "name": null,
+      "paints": {
+        "text": "--text-primary"
+      }
+    },
+    "68:719": {
+      "name": "左侧导航-默认",
+      "paints": {}
+    },
+    "68:720": {
+      "name": "我的账单",
+      "paints": {}
+    },
+    "68:721": {
+      "name": null,
+      "paints": {}
+    },
+    "68:722": {
+      "name": null,
+      "paints": {}
+    },
+    "68:725": {
+      "name": null,
+      "paints": {
+        "text": "--text-primary"
+      }
+    },
+    "68:726": {
+      "name": "左侧导航-悬停",
+      "paints": {
+        "bg": "--sidebar‌-hover"
+      }
+    },
+    "68:727": {
+      "name": "节点",
+      "paints": {}
+    },
+    "68:730": {
+      "name": null,
+      "paints": {
+        "text": "--text-primary"
+      }
+    },
+    "68:732": {
+      "name": "图标按钮-默认",
+      "paints": {}
+    },
+    "I68:732;28:1033": {
+      "name": "按钮背景",
+      "paints": {}
+    },
+    "I68:732;28:1039": {
+      "name": "收起侧边栏",
+      "paints": {}
+    },
+    "I68:732;28:1040": {
+      "name": null,
+      "paints": {}
+    },
+    "I68:732;28:1041": {
+      "name": null,
+      "paints": {}
+    },
+    "68:734": {
+      "name": null,
+      "paints": {
+        "bg": "--bg-card",
+        "border": "--bg-card-border"
+      }
+    },
+    "68:735": {
+      "name": "AI对话框",
+      "paints": {
+        "bg": "--bg-canvas",
+        "border": "--button-border"
+      }
+    },
+    "68:736": {
+      "name": "Group",
+      "paints": {},
+      "outsideAiPrompt": true
+    },
+    "68:737": {
+      "name": "Group",
+      "paints": {}
+    },
+    "68:738": {
+      "name": "Vector",
+      "paints": {}
+    },
+    "68:739": {
+      "name": "Vector",
+      "paints": {}
+    },
+    "68:740": {
+      "name": "Group",
+      "paints": {}
+    },
+    "68:741": {
+      "name": "Group",
+      "paints": {}
+    },
+    "68:746": {
+      "name": null,
+      "paints": {
+        "text": "--text-secondary"
+      },
+      "font": {
+        "size": 14,
+        "weight": 400
+      }
+    },
+    "68:747": {
+      "name": "TAG",
+      "paints": {
+        "bg": "--bg-card",
+        "border": "--bg-card-border"
+      }
+    },
+    "68:748": {
+      "name": "command",
+      "paints": {}
+    },
+    "68:751": {
+      "name": null,
+      "paints": {
+        "text": "--text-secondary"
+      }
+    },
+    "68:752": {
+      "name": "默认头像",
+      "paints": {}
+    },
+    "68:758": {
+      "name": "搜索按钮",
+      "paints": {}
+    },
+    "68:759": {
+      "name": "按钮背景",
+      "paints": {}
+    },
+    "68:760": {
+      "name": "搜索",
+      "paints": {}
+    },
+    "68:761": {
+      "name": null,
+      "paints": {}
+    },
+    "68:762": {
+      "name": null,
+      "paints": {}
+    },
+    "68:765": {
+      "name": "通知按钮",
+      "paints": {}
+    },
+    "68:766": {
+      "name": "按钮背景",
+      "paints": {}
+    },
+    "68:767": {
+      "name": "通知",
+      "paints": {}
+    },
+    "68:768": {
+      "name": null,
+      "paints": {}
+    },
+    "68:769": {
+      "name": null,
+      "paints": {}
+    },
+    "68:935": {
+      "name": null,
+      "paints": {
+        "text": "--text-primary"
+      }
+    },
+    "68:973": {
+      "name": null,
+      "paints": {}
+    },
+    "68:933": {
+      "name": null,
+      "paints": {
+        "bg": "--bg-canvas",
+        "border": "--bg-card-border"
+      },
+      "radii": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "strokeAlign": "CENTER"
+    },
+    "68:946": {
+      "name": "输入框-默认",
+      "paints": {
+        "bg": "--bg-card",
+        "border": "--button-border"
+      }
+    },
+    "I68:946;14:120": {
+      "name": null,
+      "paints": {
+        "text": "--text-tertiary"
+      }
+    },
+    "68:947": {
+      "name": "输入框-悬停",
+      "paints": {
+        "bg": "--bg-card",
+        "border": "--button-border-hover"
+      }
+    },
+    "I68:947;14:120": {
+      "name": null,
+      "paints": {
+        "text": "--text-tertiary"
+      }
+    },
+    "68:948": {
+      "name": "输入框-聚焦",
+      "paints": {
+        "bg": "--bg-card",
+        "border": "--color-brand"
+      }
+    },
+    "I68:948;14:120": {
+      "name": null,
+      "paints": {
+        "text": "--text-tertiary"
+      }
+    },
+    "68:949": {
+      "name": "输入框-输入后",
+      "paints": {
+        "bg": "--bg-card",
+        "border": "--button-border"
+      }
+    },
+    "I68:949;14:120": {
+      "name": null,
+      "paints": {
+        "text": "--text-primary"
+      }
+    },
+    "68:934": {
+      "name": null,
+      "paints": {
+        "bg": "--bg-card",
+        "border": "--bg-card-border"
+      },
+      "radii": [
+        4,
+        4,
+        0,
+        0
+      ],
+      "strokeAlign": "CENTER"
+    },
+    "68:936": {
+      "name": null,
+      "paints": {
+        "text": "--text-secondary"
+      }
+    },
+    "68:955": {
+      "name": null,
+      "paints": {
+        "text": "--text-secondary"
+      }
+    },
+    "68:956": {
+      "name": null,
+      "paints": {
+        "text": "--text-secondary"
+      }
+    },
+    "68:957": {
+      "name": null,
+      "paints": {
+        "text": "--text-secondary"
+      }
+    },
+    "68:937": {
+      "name": null,
+      "paints": {
+        "text": "--text-primary"
+      }
+    },
+    "68:974": {
+      "name": null,
+      "paints": {}
+    },
+    "68:975": {
+      "name": null,
+      "paints": {
+        "bg": "--bg-canvas",
+        "border": "--bg-card-border"
+      },
+      "radii": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "strokeAlign": "CENTER"
+    },
+    "70:1021": {
+      "name": "输入框-左侧图标",
+      "paints": {
+        "bg": "--bg-card",
+        "border": "--button-border"
+      }
+    },
+    "I70:1021;29:1378": {
+      "name": "搜索",
+      "paints": {}
+    },
+    "I70:1021;29:1379": {
+      "name": null,
+      "paints": {}
+    },
+    "I70:1021;29:1380": {
+      "name": null,
+      "paints": {}
+    },
+    "I70:1021;29:1370": {
+      "name": null,
+      "paints": {
+        "text": "--text-tertiary"
+      }
+    },
+    "70:1022": {
+      "name": "输入框-左侧图标-悬停",
+      "paints": {
+        "bg": "--bg-card",
+        "border": "--button-border-hover"
+      }
+    },
+    "I70:1022;29:1378": {
+      "name": "搜索",
+      "paints": {}
+    },
+    "I70:1022;29:1379": {
+      "name": null,
+      "paints": {}
+    },
+    "I70:1022;29:1380": {
+      "name": null,
+      "paints": {}
+    },
+    "I70:1022;29:1370": {
+      "name": null,
+      "paints": {
+        "text": "--text-tertiary"
+      }
+    },
+    "70:1023": {
+      "name": "输入框-左侧图标-选中",
+      "paints": {
+        "bg": "--bg-card",
+        "border": "--color-brand"
+      }
+    },
+    "I70:1023;29:1378": {
+      "name": "搜索",
+      "paints": {}
+    },
+    "I70:1023;29:1379": {
+      "name": null,
+      "paints": {}
+    },
+    "I70:1023;29:1380": {
+      "name": null,
+      "paints": {}
+    },
+    "I70:1023;29:1370": {
+      "name": null,
+      "paints": {
+        "text": "--text-tertiary"
+      }
+    },
+    "70:1024": {
+      "name": "输入框-左侧图标-选中",
+      "paints": {
+        "bg": "--bg-card",
+        "border": "--button-border"
+      }
+    },
+    "I70:1024;29:1378": {
+      "name": "搜索",
+      "paints": {}
+    },
+    "I70:1024;29:1379": {
+      "name": null,
+      "paints": {}
+    },
+    "I70:1024;29:1380": {
+      "name": null,
+      "paints": {}
+    },
+    "I70:1024;29:1370": {
+      "name": null,
+      "paints": {
+        "text": "--text-primary"
+      }
+    },
+    "68:980": {
+      "name": null,
+      "paints": {
+        "bg": "--bg-card",
+        "border": "--bg-card-border"
+      },
+      "radii": [
+        4,
+        4,
+        0,
+        0
+      ],
+      "strokeAlign": "CENTER"
+    },
+    "68:981": {
+      "name": null,
+      "paints": {
+        "text": "--text-secondary"
+      }
+    },
+    "68:982": {
+      "name": null,
+      "paints": {
+        "text": "--text-secondary"
+      }
+    },
+    "68:983": {
+      "name": null,
+      "paints": {
+        "text": "--text-secondary"
+      }
+    },
+    "68:984": {
+      "name": null,
+      "paints": {
+        "text": "--text-secondary"
+      }
+    },
+    "68:985": {
+      "name": null,
+      "paints": {
+        "text": "--text-primary"
+      }
+    },
+    "70:1086": {
+      "name": null,
+      "paints": {}
+    },
+    "70:1087": {
+      "name": null,
+      "paints": {
+        "bg": "--bg-canvas",
+        "border": "--bg-card-border"
+      },
+      "radii": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "strokeAlign": "CENTER"
+    },
+    "70:1179": {
+      "name": "输入框-带标签-默认",
+      "paints": {
+        "bg": "--bg-card",
+        "border": "--button-border"
+      }
+    },
+    "I70:1179;67:243": {
+      "name": null,
+      "paints": {
+        "text": "--text-primary"
+      }
+    },
+    "I70:1179;67:250": {
+      "name": "右侧标签",
+      "paints": {}
+    },
+    "I70:1179;67:247": {
+      "name": null,
+      "paints": {
+        "bg": "--button-addon"
+      }
+    },
+    "I70:1179;67:249": {
+      "name": null,
+      "paints": {
+        "text": "--text-secondary"
+      }
+    },
+    "70:1180": {
+      "name": "输入框-带标签-默认",
+      "paints": {
+        "bg": "--bg-card",
+        "border": "--button-border"
+      }
+    },
+    "I70:1180;67:243": {
+      "name": null,
+      "paints": {
+        "text": "--text-primary"
+      }
+    },
+    "I70:1180;67:250": {
+      "name": "右侧标签",
+      "paints": {}
+    },
+    "I70:1180;67:247": {
+      "name": null,
+      "paints": {
+        "bg": "--button-addon"
+      }
+    },
+    "I70:1180;67:249": {
+      "name": null,
+      "paints": {
+        "text": "--text-secondary"
+      }
+    },
+    "70:1181": {
+      "name": "输入框-带标签-悬停",
+      "paints": {
+        "bg": "--bg-card",
+        "border": "--button-border-hover"
+      }
+    },
+    "I70:1181;67:243": {
+      "name": null,
+      "paints": {
+        "text": "--text-primary"
+      }
+    },
+    "I70:1181;67:250": {
+      "name": "右侧标签",
+      "paints": {}
+    },
+    "I70:1181;67:247": {
+      "name": null,
+      "paints": {
+        "bg": "--button-addon"
+      }
+    },
+    "I70:1181;67:249": {
+      "name": null,
+      "paints": {
+        "text": "--text-secondary"
+      }
+    },
+    "I70:1181;67:267": {
+      "name": "上下调整",
+      "paints": {}
+    },
+    "I70:1181;67:270": {
+      "name": null,
+      "paints": {}
+    },
+    "I70:1181;67:273": {
+      "name": null,
+      "paints": {}
+    },
+    "70:1182": {
+      "name": "输入框-带标签-选中",
+      "paints": {
+        "bg": "--bg-card",
+        "border": "--color-brand"
+      }
+    },
+    "I70:1182;67:243": {
+      "name": null,
+      "paints": {
+        "text": "--text-primary"
+      }
+    },
+    "I70:1182;67:250": {
+      "name": "右侧标签",
+      "paints": {}
+    },
+    "I70:1182;67:247": {
+      "name": null,
+      "paints": {
+        "bg": "--button-addon"
+      }
+    },
+    "I70:1182;67:249": {
+      "name": null,
+      "paints": {
+        "text": "--text-secondary"
+      }
+    },
+    "I70:1182;67:267": {
+      "name": "上下调整",
+      "paints": {}
+    },
+    "I70:1182;67:270": {
+      "name": null,
+      "paints": {}
+    },
+    "I70:1182;67:273": {
+      "name": null,
+      "paints": {}
+    },
+    "70:1092": {
+      "name": null,
+      "paints": {
+        "bg": "--bg-card",
+        "border": "--bg-card-border"
+      },
+      "radii": [
+        4,
+        4,
+        0,
+        0
+      ],
+      "strokeAlign": "CENTER"
+    },
+    "70:1093": {
+      "name": null,
+      "paints": {
+        "text": "--text-secondary"
+      }
+    },
+    "70:1094": {
+      "name": null,
+      "paints": {
+        "text": "--text-secondary"
+      }
+    },
+    "70:1095": {
+      "name": null,
+      "paints": {
+        "text": "--text-secondary"
+      }
+    },
+    "70:1096": {
+      "name": null,
+      "paints": {
+        "text": "--text-secondary"
+      }
+    },
+    "70:1097": {
+      "name": null,
+      "paints": {
+        "text": "--text-primary"
+      }
+    },
+    "70:1435": {
+      "name": null,
+      "paints": {}
+    },
+    "70:1436": {
+      "name": null,
+      "paints": {
+        "bg": "--bg-canvas",
+        "border": "--bg-card-border"
+      },
+      "radii": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "strokeAlign": "CENTER"
+    },
+    "70:1453": {
+      "name": "TAG",
+      "paints": {
+        "bg": "--bg-card",
+        "border": "--button-border"
+      }
+    },
+    "I70:1453;35:1708": {
+      "name": null,
+      "paints": {
+        "text": "--text-secondary"
+      }
+    },
+    "70:1458": {
+      "name": "TAG",
+      "paints": {
+        "bg": "--bg-card",
+        "border": "--button-border"
+      }
+    },
+    "I70:1458;35:1708": {
+      "name": null,
+      "paints": {
+        "text": "--text-secondary"
+      }
+    },
+    "70:1439": {
+      "name": null,
+      "paints": {
+        "bg": "--bg-card",
+        "border": "--bg-card-border"
+      },
+      "radii": [
+        4,
+        4,
+        0,
+        0
+      ],
+      "strokeAlign": "CENTER"
+    },
+    "70:1440": {
+      "name": null,
+      "paints": {
+        "text": "--text-secondary"
+      }
+    },
+    "70:1443": {
+      "name": null,
+      "paints": {
+        "text": "--text-primary"
+      }
+    },
+    "72:1480": {
+      "name": null,
+      "paints": {}
+    },
+    "72:1481": {
+      "name": null,
+      "paints": {
+        "bg": "--bg-canvas",
+        "border": "--bg-card-border"
+      },
+      "radii": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "strokeAlign": "CENTER"
+    },
+    "78:302": {
+      "name": "选项卡-默认",
+      "paints": {
+        "bg": "--bg-tab",
+        "border": "--button-border"
+      }
+    },
+    "I78:302;15:128": {
+      "name": "选项一-选中",
+      "paints": {
+        "bg": "--bg-tab-selected"
+      }
+    },
+    "I78:302;15:125": {
+      "name": null,
+      "paints": {
+        "text": "--text-primary"
+      }
+    },
+    "I78:302;15:136": {
+      "name": "选项二-未选中",
+      "paints": {
+        "bg": "--color-card-0"
+      }
+    },
+    "I78:302;15:137": {
+      "name": null,
+      "paints": {
+        "text": "--text-secondary"
+      }
+    },
+    "I78:302;15:149": {
+      "name": "选项三-未选中",
+      "paints": {
+        "bg": "--color-card-0"
+      }
+    },
+    "I78:302;15:150": {
+      "name": null,
+      "paints": {
+        "text": "--text-secondary"
+      }
+    },
+    "78:303": {
+      "name": "选项二-悬停",
+      "paints": {
+        "bg": "--bg-tab",
+        "border": "--button-border"
+      }
+    },
+    "I78:303;15:128": {
+      "name": "选项一-选中",
+      "paints": {
+        "bg": "--bg-tab-selected"
+      }
+    },
+    "I78:303;15:125": {
+      "name": null,
+      "paints": {
+        "text": "--text-primary"
+      }
+    },
+    "I78:303;15:136": {
+      "name": "选项二-未选中",
+      "paints": {
+        "bg": "--color-card-0"
+      }
+    },
+    "I78:303;15:137": {
+      "name": null,
+      "paints": {
+        "text": "--text-primary"
+      }
+    },
+    "I78:303;15:149": {
+      "name": "选项三-未选中",
+      "paints": {
+        "bg": "--color-card-0"
+      }
+    },
+    "I78:303;15:150": {
+      "name": null,
+      "paints": {
+        "text": "--text-secondary"
+      }
+    },
+    "78:304": {
+      "name": "选项二-选中",
+      "paints": {
+        "bg": "--bg-tab",
+        "border": "--button-border"
+      }
+    },
+    "I78:304;15:128": {
+      "name": "选项一-选中",
+      "paints": {
+        "bg": "--color-card-0"
+      }
+    },
+    "I78:304;15:125": {
+      "name": null,
+      "paints": {
+        "text": "--text-secondary"
+      }
+    },
+    "I78:304;15:136": {
+      "name": "选项二-未选中",
+      "paints": {
+        "bg": "--bg-tab-selected"
+      }
+    },
+    "I78:304;15:137": {
+      "name": null,
+      "paints": {
+        "text": "--text-primary"
+      }
+    },
+    "I78:304;15:149": {
+      "name": "选项三-未选中",
+      "paints": {
+        "bg": "--color-card-0"
+      }
+    },
+    "I78:304;15:150": {
+      "name": null,
+      "paints": {
+        "text": "--text-secondary"
+      }
+    },
+    "72:1484": {
+      "name": null,
+      "paints": {
+        "bg": "--bg-card",
+        "border": "--bg-card-border"
+      },
+      "radii": [
+        4,
+        4,
+        0,
+        0
+      ],
+      "strokeAlign": "CENTER"
+    },
+    "72:1485": {
+      "name": null,
+      "paints": {
+        "text": "--text-secondary"
+      }
+    },
+    "79:324": {
+      "name": null,
+      "paints": {
+        "text": "--text-secondary"
+      }
+    },
+    "79:325": {
+      "name": null,
+      "paints": {
+        "text": "--text-secondary"
+      }
+    },
+    "72:1486": {
+      "name": null,
+      "paints": {
+        "text": "--text-primary"
+      }
+    },
+    "70:1434": {
+      "name": null,
+      "paints": {}
+    },
+    "70:1306": {
+      "name": null,
+      "paints": {
+        "bg": "--bg-canvas",
+        "border": "--bg-card-border"
+      },
+      "radii": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "strokeAlign": "CENTER"
+    },
+    "70:1346": {
+      "name": "按钮-文字-右侧icon",
+      "paints": {
+        "bg": "--bg-card"
+      }
+    },
+    "I70:1346;23:68": {
+      "name": null,
+      "paints": {
+        "text": "--text-secondary"
+      }
+    },
+    "I70:1346;32:1444": {
+      "name": null,
+      "paints": {}
+    },
+    "70:1357": {
+      "name": "按钮-文字-右侧icon",
+      "paints": {
+        "bg": "--bg-card"
+      }
+    },
+    "I70:1357;23:68": {
+      "name": null,
+      "paints": {
+        "text": "--text-disabled"
+      }
+    },
+    "I70:1357;32:1444": {
+      "name": null,
+      "paints": {}
+    },
+    "70:1347": {
+      "name": "按钮-文字-右侧icon-悬停",
+      "paints": {
+        "bg": "--bg-button-hover"
+      }
+    },
+    "I70:1347;23:68": {
+      "name": null,
+      "paints": {
+        "text": "--text-primary"
+      }
+    },
+    "I70:1347;32:1444": {
+      "name": null,
+      "paints": {}
+    },
+    "70:1307": {
+      "name": "按钮-默认",
+      "paints": {
+        "bg": "--bg-card",
+        "border": "--button-border"
+      }
+    },
+    "I70:1307;14:118": {
+      "name": null,
+      "paints": {
+        "text": "--text-primary"
+      }
+    },
+    "70:1308": {
+      "name": "按钮-悬停",
+      "paints": {
+        "bg": "--bg-button-hover",
+        "border": "--button-border-hover"
+      }
+    },
+    "I70:1308;14:118": {
+      "name": null,
+      "paints": {
+        "text": "--text-primary"
+      }
+    },
+    "70:1309": {
+      "name": null,
+      "paints": {
+        "bg": "--bg-card",
+        "border": "--bg-card-border"
+      },
+      "radii": [
+        4,
+        4,
+        0,
+        0
+      ],
+      "strokeAlign": "CENTER"
+    },
+    "70:1310": {
+      "name": null,
+      "paints": {
+        "text": "--text-secondary"
+      }
+    },
+    "70:1311": {
+      "name": null,
+      "paints": {
+        "text": "--text-secondary"
+      }
+    },
+    "70:1312": {
+      "name": null,
+      "paints": {
+        "text": "--text-secondary"
+      }
+    },
+    "70:1313": {
+      "name": null,
+      "paints": {
+        "text": "--text-primary"
+      }
+    },
+    "70:1314": {
+      "name": "按钮-禁用",
+      "paints": {
+        "bg": "--bg-button-hover"
+      }
+    },
+    "I70:1314;14:118": {
+      "name": null,
+      "paints": {
+        "text": "--text-disabled"
+      }
+    },
+    "70:1383": {
+      "name": "图标按钮-默认",
+      "paints": {}
+    },
+    "I70:1383;28:1033": {
+      "name": "按钮背景",
+      "paints": {}
+    },
+    "I70:1383;28:1039": {
+      "name": "收起侧边栏",
+      "paints": {}
+    },
+    "I70:1383;28:1040": {
+      "name": null,
+      "paints": {}
+    },
+    "I70:1383;28:1041": {
+      "name": null,
+      "paints": {}
+    },
+    "70:1384": {
+      "name": "图标按钮-悬停",
+      "paints": {
+        "bg": "--sidebar‌-hover"
+      },
+      "iconInk": "--text-secondary"
+    },
+    "I70:1384;28:1033": {
+      "name": "按钮背景",
+      "paints": {}
+    },
+    "I70:1384;28:1039": {
+      "name": "收起侧边栏",
+      "paints": {}
+    },
+    "I70:1384;28:1040": {
+      "name": null,
+      "paints": {}
+    },
+    "I70:1384;28:1041": {
+      "name": null,
+      "paints": {}
+    },
+    "70:1385": {
+      "name": "大图标按钮-默认",
+      "paints": {}
+    },
+    "I70:1385;34:1615": {
+      "name": "按钮背景",
+      "paints": {}
+    },
+    "I70:1385;34:1616": {
+      "name": "搜索",
+      "paints": {}
+    },
+    "I70:1385;34:1617": {
+      "name": null,
+      "paints": {}
+    },
+    "I70:1385;34:1618": {
+      "name": null,
+      "paints": {}
+    },
+    "70:1386": {
+      "name": "大图标按钮-悬停",
+      "paints": {
+        "bg": "--sidebar‌-hover"
+      },
+      "iconInk": "--text-secondary"
+    },
+    "I70:1386;34:1615": {
+      "name": "按钮背景",
+      "paints": {}
+    },
+    "I70:1386;34:1616": {
+      "name": "搜索",
+      "paints": {}
+    },
+    "I70:1386;34:1617": {
+      "name": null,
+      "paints": {}
+    },
+    "I70:1386;34:1618": {
+      "name": null,
+      "paints": {}
+    },
+    "70:1318": {
+      "name": "按钮-文字",
+      "paints": {
+        "bg": "--bg-card"
+      }
+    },
+    "I70:1318;14:118": {
+      "name": null,
+      "paints": {
+        "text": "--text-secondary"
+      }
+    },
+    "70:1319": {
+      "name": "按钮-文字-禁用",
+      "paints": {
+        "bg": "--bg-card"
+      }
+    },
+    "I70:1319;14:118": {
+      "name": null,
+      "paints": {
+        "text": "--text-disabled"
+      }
+    },
+    "70:1320": {
+      "name": "按钮-文字-hover",
+      "paints": {
+        "bg": "--bg-button-hover"
+      }
+    },
+    "I70:1320;14:118": {
+      "name": null,
+      "paints": {
+        "text": "--text-primary"
+      }
+    },
+    "70:1325": {
+      "name": "按钮-右侧ICON",
+      "paints": {
+        "bg": "--bg-card",
+        "border": "--button-border"
+      }
+    },
+    "I70:1325;23:42": {
+      "name": null,
+      "paints": {
+        "text": "--text-primary"
+      }
+    },
+    "I70:1325;32:1458": {
+      "name": null,
+      "paints": {}
+    },
+    "70:1336": {
+      "name": "按钮-右侧ICON",
+      "paints": {
+        "bg": "--bg-button-hover"
+      }
+    },
+    "I70:1336;23:42": {
+      "name": null,
+      "paints": {
+        "text": "--text-disabled"
+      }
+    },
+    "I70:1336;32:1458": {
+      "name": null,
+      "paints": {}
+    },
+    "70:1326": {
+      "name": "按钮-右侧ICON-悬停",
+      "paints": {
+        "bg": "--bg-button-hover",
+        "border": "--button-border"
+      }
+    },
+    "I70:1326;23:42": {
+      "name": null,
+      "paints": {
+        "text": "--text-primary"
+      }
+    },
+    "I70:1326;32:1458": {
+      "name": null,
+      "paints": {}
+    },
+    "70:1362": {
+      "name": "按钮-左侧ICON",
+      "paints": {
+        "bg": "--bg-card",
+        "border": "--button-border"
+      }
+    },
+    "I70:1362;27:332": {
+      "name": "播放",
+      "paints": {}
+    },
+    "I70:1362;23:50": {
+      "name": null,
+      "paints": {
+        "text": "--text-primary"
+      }
+    },
+    "70:1378": {
+      "name": "按钮-左侧ICON",
+      "paints": {
+        "bg": "--bg-button-hover"
+      }
+    },
+    "I70:1378;27:332": {
+      "name": "播放",
+      "paints": {}
+    },
+    "I70:1378;23:50": {
+      "name": null,
+      "paints": {
+        "text": "--text-disabled"
+      }
+    },
+    "70:1364": {
+      "name": "按钮-左侧ICON-悬停",
+      "paints": {
+        "bg": "--bg-button-hover",
+        "border": "--button-border"
+      }
+    },
+    "I70:1364;27:332": {
+      "name": "播放",
+      "paints": {}
+    },
+    "I70:1364;23:50": {
+      "name": null,
+      "paints": {
+        "text": "--text-primary"
+      }
+    },
+    "70:1426": {
+      "name": "按钮-主要",
+      "paints": {
+        "bg": "--color-brand"
+      },
+      "font": {
+        "size": 14,
+        "weight": 400
+      }
+    },
+    "I70:1426;24:229": {
+      "name": null,
+      "paints": {
+        "text": "--color-ff"
+      }
+    },
+    "70:1427": {
+      "name": "按钮-主要-悬停",
+      "paints": {
+        "bg": "--color-brand-hover"
+      },
+      "font": {
+        "size": 14,
+        "weight": 400
+      }
+    },
+    "I70:1427;24:229": {
+      "name": null,
+      "paints": {
+        "text": "--color-ff"
+      }
+    },
+    "86:372": {
+      "name": "黑夜模式",
+      "paints": {}
+    },
+    "86:371": {
+      "name": "按钮背景",
+      "paints": {}
+    },
+    "86:361": {
+      "name": null,
+      "paints": {}
+    },
+    "91:591": {
+      "name": "按钮-主要-禁用",
+      "paints": {
+        "bg": "--bg-button-hover"
+      },
+      "font": {
+        "size": 14,
+        "weight": 400
+      }
+    },
+    "I91:591;14:118": {
+      "name": "主要",
+      "paints": {
+        "text": "--text-disabled"
+      },
+      "font": {
+        "size": 14,
+        "weight": 400
+      }
+    }
+  }
+}

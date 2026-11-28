@@ -1,0 +1,97 @@
+/* Homepage 221:1243. Cards use vertical auto layout, with decorative layers absolute. */
+.workspace:has(> #main > #home-view:not([hidden])) { --content-scrollbar-width:0px; --content-padding-bottom:var(--space-16); }
+#home-view {
+  container-type:inline-size;
+  gap:var(--space-12);
+  --home-card-radius:6px;
+  --home-number-font:"Avenir Next", var(--font-family-ui);
+}
+.home-metrics { display:grid; grid-template-columns:repeat(12,minmax(0,1fr)); gap:var(--space-12); align-items:start; }
+.home-metric { grid-column:span 3; --data-card-gradient-inset:29.96px 15px 9.987px 32px; }
+.home-metric--duration { --data-card-gradient-start:var(--chart-color-yellow-100); --data-card-gradient-end:var(--chart-color-red-100); }
+.home-metric--success { --data-card-gradient-start:var(--chart-color-cyan-100); --data-card-gradient-end:var(--chart-color-purple-100); --data-card-bar-color:var(--chart-color-purple-100); --data-card-bar-last:var(--chart-color-cyan-100); }
+.home-metric--indexes { --data-card-gradient-start:var(--chart-color-gray-100); --data-card-gradient-end:var(--chart-color-brown-100); }
+.home-metric .ds-data-card-title { color:inherit; }
+.home-metric .ds-data-card-unit { font-size:var(--font-size-16); line-height:var(--line-height-16); font-weight:700; }
+.home-metric .ds-data-card-icon img { width:32px; height:32px; }
+.home-metric .home-icon-dark, [data-theme="dark"] .home-metric .home-icon-light { display:none; }
+[data-theme="dark"] .home-metric .home-icon-dark { display:block; }
+.home-metric--success .ds-data-card-icon img { position:absolute; left:-2px; top:0; width:34.526367px; height:35px; }
+.home-metric--indexes .ds-data-card-icon img { position:absolute; left:-.52px; top:0; width:32.52002px; height:33.799988px; }
+.home-trend { position:relative; height:32px; }
+.home-trend > :is(img, svg) { position:absolute; top:-1px; left:-1px; width:calc(100% + 2px); height:33px; }
+.home-storage { position:relative; isolation:isolate; display:flex; align-items:center; justify-content:space-between; height:32px; padding:0 var(--space-8); border-radius:var(--home-card-radius); color:var(--color-ff); background:var(--chart-color-brown-20); box-shadow:inset 0 0 0 1px var(--chart-color-brown-100); line-height:var(--line-height-16); }
+.home-storage::before { content:""; position:absolute; inset:0 auto 0 0; width:var(--storage-used,49.6183%); z-index:-1; border-radius:var(--home-card-radius) 0 0 var(--home-card-radius); background:var(--chart-color-brown-100); transition:width var(--motion-duration-layout) ease-out; }
+.home-storage strong { color:var(--text-primary); font-family:var(--home-number-font); font-size:var(--font-size-16); line-height:var(--line-height-16); font-weight:600; }
+#sidebar #navigation { padding-bottom:var(--space-12); }
+@container (max-width:1000px) { .home-metric { grid-column:span 6; } }
+@container (max-width:480px) { .home-metric { grid-column:span 12; } }
+
+/* Figma 241:2093: five of twelve tracks; content determines the card height. */
+.home-content-grid { display:grid; grid-template-columns:repeat(12,minmax(0,1fr)); gap:var(--space-12); align-items:start; }
+.home-anomalies { grid-column:span 5; width:100%; box-shadow:inset 0 0 0 1px var(--bg-card-border); container-type:inline-size; }
+.home-anomaly-panel { min-width:0; }
+.home-anomaly-summary { display:flex; align-items:stretch; padding-bottom:var(--space-8); }
+.home-anomaly-summary .ds-small-value { flex:1 1 0; width:auto; }
+.home-anomaly-summary .ds-small-value::before { border-left:0; }
+.home-anomaly-summary .ds-small-value:last-child::before { border-right:0; }
+.home-heat-chart { padding-left:var(--space-16); padding-right:22px; background:transparent; }
+.home-heat-art { display:block; max-width:none; }
+.home-heat-cell::after { display:none; }
+.home-heat-cell[data-level="0"]::after, .home-anomaly-swatch.is-empty::after { content:""; display:block; position:absolute; inset:0; border-radius:var(--radius-xs); background:linear-gradient(var(--color-overlay-4),var(--color-overlay-4)),var(--bg-card); }
+.home-anomaly-legend { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:var(--space-8); min-height:32px; padding:8px 20px 8px var(--space-16); color:var(--text-secondary); font-size:var(--font-size-12); line-height:var(--line-height-12); font-weight:var(--font-weight-semibold); }
+.home-anomaly-scale { display:flex; flex:none; align-items:center; gap:var(--space-4); }
+.home-anomaly-swatch { position:relative; display:block; width:14px; height:14px; }
+.home-anomaly-swatch img { display:block; }
+.home-anomaly-notice-wrap { padding:var(--space-4) var(--space-12) 6px; }
+@container (max-width:1000px) { .home-content-grid > .home-anomalies { grid-column:span 12; } }
+
+/* Figma 247:5841: seven tracks next to the five-track anomaly card. */
+.home-quota { grid-column:span 7; width:100%; box-shadow:inset 0 0 0 1px var(--bg-card-border); container-type:inline-size; }
+.home-quota > .ds-content-card-body { padding:0; }
+.home-quota-actions { display:flex; flex-wrap:wrap; align-items:center; gap:var(--space-8); }
+.home-quota-summary { display:flex; align-items:stretch; padding-bottom:var(--space-8); }
+.home-quota-summary .ds-small-value { flex:1 1 0; width:auto; }
+.home-quota-summary .ds-small-value::before { border-left:0; }
+.home-quota-summary .ds-small-value:last-child::before { border-right:0; }
+.home-quota-trend-heading {
+  display:flex; align-items:center; justify-content:space-between; gap:var(--space-8);
+  padding:var(--space-12) var(--space-24); font-size:var(--font-size-14); line-height:var(--line-height-16);
+}
+.home-quota-trend-heading h4 { margin:0; font:inherit; }
+.home-quota-trend-heading span { color:var(--text-secondary); }
+.home-quota-volume { min-width:0; padding:0 var(--space-32) var(--space-12); }
+.home-quota-volume .ds-column-chart { --column-chart-height:212px; }
+.home-quota-volume .ds-column-chart[data-variant="no-y"] .ds-column-plot { padding-block-end:var(--space-16); gap:2px; }
+.home-quota-volume .ds-column-slot { max-width:24px; }
+.home-quota-volume .ds-column-label { top:calc(100% + var(--space-4)); font-size:var(--font-size-12); line-height:var(--line-height-12); font-weight:600; }
+@container (max-width:230px) { .home-quota-summary .ds-small-value strong { font-size:var(--font-size-14); } }
+@container (max-width:1000px) { .home-content-grid > .home-quota { grid-column:span 12; } }
+
+/* Figma 268:1451: third-row cards hug content, sharing the 5 / 7 column split. */
+.home-pipeline, .home-lifecycle { width:100%; box-shadow:inset 0 0 0 1px var(--bg-card-border); }
+.home-pipeline { grid-column:span 5; }
+.home-lifecycle { grid-column:span 7; }
+.home-pipeline-summary { display:flex; align-items:stretch; }
+.home-pipeline-summary .ds-small-value { flex:1 1 0; width:auto; }
+.home-pipeline-summary .ds-small-value::before { border-left:0; }
+.home-pipeline-summary .ds-small-value:last-child::before { border-right:0; }
+.home-pipeline-summary .ds-small-value:first-child strong { color:var(--chart-color-purple-100); }
+.home-pipeline-scroll { height:176px; overflow-x:auto; scrollbar-width:thin; }
+.home-pipeline-scroll:focus-visible { outline:1px solid var(--color-brand); outline-offset:-2px; }
+.home-pipeline-canvas { min-width:450px; height:100%; display:flex; align-items:center; justify-content:center; }
+.home-pipeline-art { position:relative; flex:none; }
+.home-pipeline-art > img { position:absolute; display:block; max-width:none; }
+.home-pipeline-label { position:absolute; font-size:12px; line-height:12px; font-weight:700; white-space:nowrap; color:var(--text-secondary); }
+.home-pipeline-label.is-active { color:var(--chart-color-purple-100); }
+[data-theme="light"] .home-pipeline-neutral { filter:url(#theme-pipeline-neutral); }
+.home-pipeline-notice-wrap { padding:var(--space-4) var(--space-12) var(--space-12); }
+.home-pipeline-notice { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:var(--space-12); padding:var(--space-12); border-radius:var(--radius-control); background:var(--bg-info); }
+.home-pipeline-notice-copy { display:flex; flex-direction:column; gap:var(--space-8); font-size:14px; line-height:14px; }
+.home-pipeline-route { font-family:var(--home-number-font); font-weight:600; color:var(--text-secondary); }
+.home-lifecycle > .ds-content-card-body { padding:0; }
+.home-lifecycle-actions { display:flex; flex-wrap:wrap; gap:var(--space-8); }
+.home-lifecycle-actions [data-lifecycle-action="index-archive"] { min-width:80px; }
+.home-lifecycle-notice { padding:var(--space-4) var(--space-12) var(--space-12); }
+.home-lifecycle-notice .ds-info-bar { min-height:60px; }
+@container (max-width:1000px) { .home-content-grid > :is(.home-pipeline,.home-lifecycle) { grid-column:span 12; } }

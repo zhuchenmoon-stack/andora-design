@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="80" height="80" viewBox="0 0 320 320" fill="none" stroke-linecap="round" stroke-linejoin="round" role="img" aria-labelledby="query-check-card-title query-check-card-desc">
+  <title id="query-check-card-title">语句检查</title>
+  <desc id="query-check-card-desc">两行语句旁的绿色勾键表示检查通过。</desc>
+  <g id="query-check-card-scene" transform="translate(160 160) scale(1.12) translate(-160 -160)">
+  <defs><radialGradient id="query-check-card-fade" cx="160" cy="191" r="128" gradientUnits="userSpaceOnUse"><stop offset=".18" stop-color="#E0E1E2"/><stop offset="1" stop-color="#E0E1E2" stop-opacity="0"/></radialGradient></defs>
+  <path d="M40 121.72l240 138.56M40 260.28l240 -138.56" stroke="url(#query-check-card-fade)" stroke-width="1"/>
+  <g id="query-check-card-query-console">
+    <path d="M61.79 145v11Q61.79 158 65.25 160L175.24 223.5Q182.17 227.5 189.1 223.5L254.91 185.5Q258.38 183.5 258.38 181.5v-11Z" fill="#F5F5F5" stroke="#97999C" stroke-width="2.62"/>
+    <path d="M144.93 103L254.91 166.5Q261.84 170.5 254.91 174.5L189.1 212.5Q182.17 216.5 175.24 212.5L65.25 149Q58.33 145 65.25 141L131.07 103Q138 99 144.93 103Z" fill="#FDFDFD" stroke="#97999C" stroke-width="2.62"/>
+    <path d="M129.34 123L132.8 131L118.95 129" stroke="#848789" stroke-width="4.2"/>
+    <path d="M142.33 136.5L170.04 152.5M105.09 138L147.53 162.5" stroke="#ACAFB1" stroke-width="3.59"/>
+  </g>
+  <g id="query-check-card-check-key">
+    <path d="M156.99 169v4Q156.99 174.25 159.15 175.5L180.8 188Q185.13 190.5 189.46 188L211.98 175Q214.15 173.75 214.15 172.5v-4Z" fill="#F5F5F5" stroke="#97999C" stroke-width="2.62"/>
+    <path d="M190.33 153.5L211.98 166Q216.31 168.5 211.98 171L189.46 184Q185.13 186.5 180.8 184L159.15 171.5Q154.82 169 159.15 166.5L181.67 153.5Q186 151 190.33 153.5Z" fill="#FDFDFD" stroke="#97999C" stroke-width="2.62"/>
+    <path d="M177 168l6 5 12-9" stroke="#57B477" stroke-width="4.9"/>
+  </g>
+  </g>
+</svg>

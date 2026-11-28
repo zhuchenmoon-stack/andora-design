@@ -1,0 +1,15 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="20.5" height="20.2959" viewBox="0 0 20.5 20.2959" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path id="Vector" d="M10.25 0.25C16.5357 0.25 20.25 3.88265 20.25 10.0459C20.25 16.6173 16.6173 20.0459 10.25 20.0459C3.88265 20.0459 0.25 16.6173 0.25 10.0459C0.25 3.88265 3.96429 0.25 10.25 0.25Z" fill="url(#paint0_radial_0_203)" stroke-width="0.5" stroke="url(#paint1_linear_0_203)"/>
+<defs>
+<radialGradient id="paint0_radial_0_203" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(13.85 3.41735) scale(15.2 15.0449)">
+<stop stop-color="#D7FFF7" stop-opacity="0.72"/>
+<stop offset="0.6" stop-color="#A3F9F4" stop-opacity="0.1"/>
+<stop offset="1" stop-color="white" stop-opacity="0"/>
+</radialGradient>
+<linearGradient id="paint1_linear_0_203" x1="10.25" y1="0.454082" x2="10.25" y2="20.0459" gradientUnits="userSpaceOnUse">
+<stop stop-color="#E5FFFA" stop-opacity="0.6"/>
+<stop offset="0.55" stop-color="#C8F5FF" stop-opacity="0.08"/>
+<stop offset="1" stop-color="#215CE6" stop-opacity="0.18"/>
+</linearGradient>
+</defs>
+</svg>

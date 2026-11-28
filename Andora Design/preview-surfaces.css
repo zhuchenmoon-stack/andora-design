@@ -1,0 +1,61 @@
+/* Quiet dotted specimens; icon previews keep the transparency checkerboard. */
+:root {
+  --preview-checker-pattern: repeating-conic-gradient(var(--color-overlay-4) 0% 25%, transparent 0% 50%);
+  --preview-dot-pattern: radial-gradient(circle, var(--color-overlay-8) 0.8px, transparent 1px);
+}
+#components .catalogue-card .catalogue-card-body,
+.chart-card-body,
+.loading-animation-preview,
+.spacing-token-body,
+.spacing-panel-body {
+  background-color:var(--bg-card);
+  background-image:var(--preview-dot-pattern);
+  background-size:12px 12px;
+}
+.icon-card-art {
+  background-color:var(--bg-card);
+  background-image:var(--preview-checker-pattern);
+  background-size:16px 16px;
+}
+#components .specimen-live,
+#components .specimen-disabled,
+#components .specimen-disabled-content {
+  background:transparent;
+}
+.chart-card-body,
+.spacing-token-body,
+.spacing-panel-body {
+  border-radius:0 0 var(--radius-control) var(--radius-control);
+}
+.icon-card:hover .icon-card-art {
+  background-color:var(--color-brand-4);
+  background-image:var(--preview-checker-pattern);
+  background-size:16px 16px;
+}
+
+#loading-animations-view { container-type:inline-size; }
+.loading-animation-card { --catalogue-span:6; }
+@container (max-width:760px) { .loading-animation-card { --catalogue-span:12; } }
+.loading-animation-preview {
+  display:grid;
+  justify-items:center;
+  padding:var(--space-16);
+  border-radius:0 0 var(--radius-control) var(--radius-control);
+}
+.loading-icon-preview { flex:1; align-items:center; }
+.loading-icon-sizes { display:flex; flex-wrap:wrap; justify-content:center; gap:var(--space-24); }
+.loading-icon-sizes figure {
+  display:grid;
+  grid-template-rows:24px auto;
+  justify-items:center;
+  align-items:center;
+  gap:var(--space-8);
+  margin:0;
+  color:var(--text-secondary);
+}
+.loading-icon-sizes figcaption { font-size:var(--font-size-12); line-height:var(--line-height-12); }
+.ds-loading-animation img { display:block; width:min(var(--loading-animation-size,312px),100%); height:auto; }
+.ds-empty-artwork { display:grid; place-items:center; width:min(var(--empty-artwork-size,150px),100%); aspect-ratio:1; }
+.ds-empty-artwork img { max-width:100%; height:auto; }
+[data-theme="light"] :is(.ds-loading-animation,.ds-empty-artwork) [data-preview-theme="dark"],
+[data-theme="dark"] :is(.ds-loading-animation,.ds-empty-artwork) [data-preview-theme="light"] { display:none; }

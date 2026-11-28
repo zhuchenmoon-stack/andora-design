@@ -1,0 +1,59 @@
+/* Generated from foundation-tokens.json by work/design-system-html/build-foundations.py. */
+:root {
+  /* 字体 */
+  --font-family-ui: "PingFang SC", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-family-mono: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  /* 字号 */
+  --font-size-12: 12px;
+  --font-size-14: 14px;
+  --font-size-16: 16px;
+  --font-size-20: 20px;
+  --font-size-24: 24px;
+  --font-size-28: 28px;
+  /* 字重 */
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  /* 行高 */
+  --line-height-12: 12px;
+  --line-height-14: 14px;
+  --line-height-16: 16px;
+  --line-height-20: 20px;
+  --line-height-22: 22px;
+  --line-height-24: 24px;
+  --line-height-28: 28px;
+  --line-height-latin-extra: 2px;
+  /* 圆角 */
+  --radius-none: 0px;
+  --radius-xs: 2px;
+  --radius-inner: 3px;
+  --radius-control: 4px;
+  --radius-circle: 50%;
+  --radius-outline: calc(var(--radius-control) + 0.5px);
+  /* 阴影 */
+  --shadow-focus: 0 0 1px var(--color-brand);
+  --shadow-popover: 0 0 4px var(--modal-shadow);
+  --shadow-modal: 0 0 12px var(--modal-shadow);
+  --shadow-header: 0 2px 4px var(--modal-shadow);
+  --shadow-menu: 0 0 4px var(--modal-shadow);
+  --shadow-message: 0 0 4px var(--modal-shadow);
+  --shadow-tab-border: 0 0 0 1px var(--button-border);
+  --shadow-inset-border: inset 0 0 0 1px var(--button-border);
+  --shadow-overlay-border: inset 0 0 0 1px var(--color-overlay-4);
+  --filter-focus: drop-shadow(0 0 1px var(--color-brand));
+  /* 动效时长 */
+  --motion-duration-fast: 120ms;
+  --motion-duration-standard: 180ms;
+  --motion-duration-layout: 220ms;
+  /* 动效缓动 */
+  --motion-ease-standard: ease;
+  --motion-ease-enter: cubic-bezier(0, 0, 0.2, 1);
+  --motion-ease-exit: cubic-bezier(0.4, 0, 1, 1);
+}
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --motion-duration-fast: 0ms;
+    --motion-duration-standard: 0ms;
+    --motion-duration-layout: 0ms;
+  }
+}

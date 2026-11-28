@@ -1,0 +1,73 @@
+/* Figma 581:2024 / 182:1556. The workspace starts below the primary header. */
+.app-shell {
+  --primary-header-height:48px;
+  --page-header-height:48px;
+  --content-area-top:calc(var(--page-header-height) - var(--page-header-offset,0px));
+  --content-scrollbar-width:15px;
+}
+.app-shell:has(> .workspace > .page-header[hidden]) { --page-header-height:0px; }
+/* The workspace paints its own header surface so the sidebar extends behind the logo. */
+.app-shell::before {
+  content:""; position:absolute; grid-area:1 / 2 / 2 / 3; inset:0; z-index:3; pointer-events:none;
+  background:var(--bg-card); border-block-end:1px solid var(--bg-card-border);
+}
+.workspace { --content-padding-top:var(--space-16); --content-padding-bottom:var(--space-24); scroll-padding-top:calc(var(--page-header-height) + var(--content-padding-top)); scrollbar-width:none; }
+.workspace::-webkit-scrollbar { display:none; }
+.workspace-scrollbar {
+  position:absolute; grid-area:2 / 2 / 3 / 3;
+  inset:calc(var(--content-area-top) + 3px) 0 3px auto;
+  z-index:2; width:var(--content-scrollbar-width); touch-action:none;
+}
+.workspace-scrollbar-thumb {
+  position:absolute; inset:0 3px auto auto; width:6px;
+  background:var(--button-border-hover);
+  border-radius:8px;
+}
+.workspace-scrollbar:is(:hover,:focus-visible,[data-dragging]) .workspace-scrollbar-thumb { background:var(--icon-input); }
+.workspace-scrollbar:focus-visible { outline:1px solid var(--color-brand); outline-offset:-1px; }
+.page-header {
+  position:sticky; top:0; z-index:2;
+  display:flex; align-items:center; justify-content:space-between; gap:var(--space-16);
+  height:var(--page-header-height); padding:0 var(--space-16);
+  background:var(--bg-card); box-shadow:inset 0 -1px 0 var(--bg-card-border);
+  transform:translateY(calc(-1 * var(--page-header-offset,0px)));
+}
+.page-header[data-scroll-with-content]:not([data-pinned]) { position:relative; top:auto; transform:none; }
+/* A floating secondary header casts its shadow on the content below. */
+.app-shell:not(:has(> .ds-drawer-layer.is-open))
+  .page-header:not([data-scroll-with-content]):is([data-scroll-state="revealed"],[data-scroll-state="sliding"]) {
+  box-shadow:var(--shadow-header);
+}
+.app-shell:has(> .workspace[data-scrolled] > .page-header:is([hidden],[data-scroll-with-content],[data-scroll-state="hidden"]))::before {
+  border-block-end-color:transparent;
+  box-shadow:var(--shadow-header);
+}
+.page-header-leading { display:flex; align-items:center; min-width:0; flex:1; height:100%; }
+.page-header-actions { display:flex; align-items:center; gap:var(--space-8); flex:0 1 auto; min-width:0; max-width:calc(100% - 56px); overflow-x:auto; scrollbar-width:none; }
+.page-header-actions:empty { display:none; }
+.page-header-actions a { text-decoration:none; }
+/* Figma 349:2737. Padding protects the focus outline inside the scroll area. */
+.ds-breadcrumbs { width:max-content; min-width:0; max-width:100%; overflow-x:auto; scrollbar-width:none; padding-block:var(--space-4); margin-block:calc(-1 * var(--space-4)); font:var(--font-weight-regular) var(--font-size-14)/var(--line-height-14) var(--font-family-ui); color:var(--text-secondary); white-space:nowrap; }
+.ds-breadcrumbs::-webkit-scrollbar { display:none; }
+.ds-breadcrumb-list { display:flex; align-items:center; gap:var(--space-4); width:max-content; margin:0; padding:0; list-style:none; }
+.ds-breadcrumb-list li { display:flex; align-items:center; gap:var(--space-4); }
+.ds-breadcrumb-list button:is(:hover,:focus-visible) { color:var(--text-primary); }
+.ds-breadcrumb-list button:focus-visible { outline-offset:-1px; }
+.ds-breadcrumb-list [aria-current="page"] { color:var(--text-primary); font-weight:var(--font-weight-semibold); }
+.ds-breadcrumb-list .breadcrumb-separator { width:7px; text-align:center; }
+.page-header-breadcrumbs { transform:translateY(-.5px); }
+.breadcrumb-examples { display:flex; flex-direction:column; align-items:flex-start; gap:var(--space-16); max-width:100%; }
+.breadcrumb-examples > .button { max-width:100%; white-space:normal; }
+/* Fill the area below both headers; long content grows with its trailing padding. */
+.content-stack, .content-block { display:flex; flex-direction:column; align-items:stretch; }
+.content-stack { gap:var(--space-16); }
+.token-catalog.content-stack { gap:var(--space-24); }
+.content-block { gap:var(--space-12); }
+.content-stack > *, .content-block > * { flex-shrink:0; min-width:0; }
+#main {
+  position:relative; z-index:0; width:100%;
+  min-height:calc(100% - var(--page-header-height));
+  padding:var(--content-padding-top) var(--space-16) var(--content-padding-bottom);
+}
+#main > :is(#home-view,#ai-results-view,#log-search-results-view) { inline-size:min(100%,1680px); align-self:center; }
+#main .library-toolbar { margin:0; }

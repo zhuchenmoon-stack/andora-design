@@ -1,0 +1,27 @@
+.tooltip-specimens { display:flex; flex-direction:column; align-items:flex-start; gap:var(--space-12); max-width:100%; min-width:0; }
+.general-tooltip-specimens { gap:20px; }
+.ds-tooltip-layer { position:fixed; top:0; left:0; width:max-content; max-width:calc(100vw - 16px); }
+.general-tooltip-layer { z-index:60; max-width:min(240px,calc(100vw - 16px)); }
+.general-tooltip-layer[data-tooltip-prompt] { pointer-events:none; }
+
+/* Figma 344:1423. The text determines the height and wraps at 240px. */
+.ds-general-tooltip {
+  position:relative;
+  width:max-content;
+  max-width:min(240px,100%);
+  padding:var(--space-4) var(--space-12);
+  border-radius:var(--radius-control);
+  background:var(--bg-tooltip-usual);
+  color:var(--color-ff);
+  font:var(--font-weight-regular) var(--font-size-14)/var(--line-height-22) var(--font-family-ui);
+  overflow-wrap:anywhere;
+}
+
+/* The same Figma polygon is rotated around its 16px slot in each variant. */
+.ds-general-tooltip-arrow { display:none; position:absolute; width:16px; height:16px; pointer-events:none; }
+.ds-general-tooltip[data-placement] .ds-general-tooltip-arrow { display:block; }
+.ds-general-tooltip-arrow img { position:absolute; top:1px; left:50%; transform:translateX(-50%); filter:url(#theme-bg-tooltip-usual); }
+.ds-general-tooltip[data-placement="top"] .ds-general-tooltip-arrow { bottom:-7px; left:var(--tooltip-arrow-offset,50%); transform:translateX(-50%) rotate(180deg); }
+.ds-general-tooltip[data-placement="bottom"] .ds-general-tooltip-arrow { top:-7px; left:var(--tooltip-arrow-offset,50%); transform:translateX(-50%); }
+.ds-general-tooltip[data-placement="right"] .ds-general-tooltip-arrow { left:-8px; top:var(--tooltip-arrow-offset,50%); transform:translateY(-50%) rotate(-90deg); }
+.ds-general-tooltip[data-placement="left"] .ds-general-tooltip-arrow { right:-8px; top:var(--tooltip-arrow-offset,50%); transform:translateY(-50%) rotate(90deg); }

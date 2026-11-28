@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="150" height="150" viewBox="0 0 150 150" role="img" aria-labelledby="title">
+  <title id="title">暂无消息</title>
+  <defs>
+    <path id="front-bubble" d="M34 46q-6-3.46-6 2.54v32q0 6 6 9.46l6 3.46-3 11 13-5.2 35 20.2q8 4.62 8-3.38v-31q0-5-5-7.89Z"/>
+    <mask id="behind-bubble" maskUnits="userSpaceOnUse" x="0" y="0" width="150" height="150">
+      <path fill="#fff" d="M0 0h150v150H0z"/>
+      <use href="#front-bubble" fill="#000" stroke="#000" stroke-width="1.4"/>
+    </mask>
+  </defs>
+  <g fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round">
+    <path d="m23 108 13 7.5m7 4.1 28 16.2m18.5-5.6 10-5.8m7-4 16.5-9.5" opacity=".17" stroke-width="1"/>
+    <g mask="url(#behind-bubble)">
+      <path d="M60 27q-6-3.46-6 2.54v26q0 5.5 5.5 8.67L95 84.7l15 17.5-3-10.5q10 5.8 10-2.2V65q0-5-5-7.89Z" fill="#fff" fill-opacity=".045" stroke-opacity=".54" stroke-width="1.25"/>
+      <path d="m68 41 34 19.63m-26-4.4 26 15.01" stroke-opacity=".27" stroke-width="1"/>
+    </g>
+    <use href="#front-bubble" fill="#fff" fill-opacity=".055" stroke-opacity=".84" stroke-width="1.45"/>
+    <path d="m53 73 14 8.08" stroke-opacity=".62" stroke-width="1.55"/>
+  </g>
+</svg>

@@ -1,0 +1,2577 @@
+{
+  "sourceFile": "FiJx6H7tTUkjU6tzgEBIR4",
+  "sourceNode": "79:387",
+  "updated": "2026-11-21",
+  "presentation": "12-column packed grid; interactive 32px / 28px button sizes with disabled specimens below; read-only 20px tags with 12px original icons; semantic tables with frozen columns",
+  "groups": [
+    {
+      "id": "actions",
+      "title": "操作",
+      "ids": [
+        "text-button",
+        "background-button",
+        "buttons",
+        "primary-button",
+        "inverse-button",
+        "caution-button",
+        "icon-primary",
+        "icon-label",
+        "data-button",
+        "text-icon",
+        "dropdown",
+        "action-menu",
+        "split-button",
+        "small-icon",
+        "large-icon"
+      ]
+    },
+    {
+      "id": "forms",
+      "title": "输入与选择",
+      "ids": [
+        "input",
+        "search",
+        "number",
+        "slider",
+        "checkbox",
+        "risk-filter",
+        "radio",
+        "switch",
+        "select",
+        "image-upload",
+        "file-upload",
+        "time-select",
+        "time-panel"
+      ]
+    },
+    {
+      "id": "navigation",
+      "title": "导航与展示",
+      "ids": [
+        "nav-primary",
+        "nav-secondary",
+        "tabs",
+        "top-filters",
+        "breadcrumbs",
+        "anchor",
+        "steps",
+        "pagination",
+        "tags",
+        "icon-tags",
+        "code-container",
+        "content-card",
+        "accordion",
+        "list",
+        "description-list",
+        "settings-list",
+        "left-label-form",
+        "top-label-form",
+        "small-value",
+        "chart-tooltip",
+        "general-tooltip-example",
+        "info-bar"
+      ]
+    },
+    {
+      "id": "tables",
+      "title": "表格",
+      "ids": [
+        "table-actions",
+        "table",
+        "scroll-table"
+      ]
+    },
+    {
+      "id": "overlays",
+      "title": "弹层",
+      "ids": [
+        "modals",
+        "drawer",
+        "confirmation",
+        "notifications",
+        "avatar-dropdown",
+        "personal-card"
+      ]
+    },
+    {
+      "id": "intelligence",
+      "title": "AI 交互",
+      "ids": [
+        "ai-conversation"
+      ]
+    }
+  ],
+  "components": [
+    {
+      "id": "text-button",
+      "title": "文字按钮",
+      "node": "241:2824",
+      "kind": "button",
+      "type": "text-button",
+      "label": "文字按钮",
+      "leadingIcon": {
+        "node": "476:3223",
+        "asset": "image-upload/0ac39"
+      }
+    },
+    {
+      "id": "background-button",
+      "title": "背景按钮",
+      "node": "421:1127",
+      "kind": "button",
+      "type": "background-button",
+      "label": "背景按钮",
+      "smallLabel": "导出",
+      "smallDisabled": false,
+      "variants": {
+        "default": "421:1128",
+        "hover": "421:1136",
+        "disabled": "421:1138",
+        "small": "422:1140"
+      }
+    },
+    {
+      "id": "buttons",
+      "title": "按钮",
+      "node": "126:770",
+      "kind": "button",
+      "type": "regular",
+      "label": "按钮"
+    },
+    {
+      "id": "primary-button",
+      "title": "主要按钮",
+      "node": "241:2703",
+      "kind": "button",
+      "type": "primary",
+      "label": "按钮"
+    },
+    {
+      "id": "inverse-button",
+      "title": "反白按钮",
+      "node": "334:3290",
+      "kind": "button",
+      "type": "inverse",
+      "label": "按钮",
+      "smallDisabled": false
+    },
+    {
+      "id": "caution-button",
+      "title": "谨慎按钮",
+      "node": "334:3317",
+      "kind": "button",
+      "type": "caution",
+      "label": "删除",
+      "smallDisabled": false
+    },
+    {
+      "id": "icon-primary",
+      "title": "图标主要按钮",
+      "node": "241:2733",
+      "kind": "button",
+      "type": "primary left-icon",
+      "label": "运行",
+      "icon": "icons/7d3bd"
+    },
+    {
+      "id": "icon-label",
+      "title": "图标按钮",
+      "node": "126:800",
+      "kind": "button",
+      "type": "left-icon",
+      "label": "运行",
+      "icon": "icons/43cc1"
+    },
+    {
+      "id": "data-button",
+      "title": "数据按钮",
+      "node": "223:2337",
+      "kind": "data-button",
+      "variants": {
+        "default": "223:2338",
+        "hover": "223:2347"
+      }
+    },
+    {
+      "id": "text-icon",
+      "title": "带图标文字按钮",
+      "node": "241:2840",
+      "kind": "button",
+      "type": "text-button text-right",
+      "label": "文字按钮",
+      "icon": "inside-stroke/b3b88"
+    },
+    {
+      "id": "dropdown",
+      "title": "下拉按钮",
+      "node": "241:2798",
+      "kind": "button",
+      "type": "right-icon",
+      "label": "按钮",
+      "icon": "inside-stroke/1053d"
+    },
+    {
+      "id": "action-menu",
+      "title": "下拉操作框",
+      "node": "341:1105",
+      "kind": "action-menu",
+      "variants": {
+        "default": "341:1104",
+        "submenuTrigger": "344:1361",
+        "submenu": "341:1189",
+        "compact": "341:1230"
+      },
+      "widths": {
+        "default": 136,
+        "submenu": 120,
+        "compact": 112
+      },
+      "rowHeight": 28
+    },
+    {
+      "id": "split-button",
+      "title": "带更多选项的按钮",
+      "node": "520:6421",
+      "kind": "split-button",
+      "variants": {
+        "default": "520:6420",
+        "actionHover": "520:6422",
+        "moreHover": "520:6429",
+        "small": "524:7549"
+      }
+    },
+    {
+      "id": "small-icon",
+      "title": "小图标按钮",
+      "node": "241:2754",
+      "kind": "button",
+      "type": "icon-button",
+      "label": "收起侧边栏",
+      "icon": "inside-stroke/695e0"
+    },
+    {
+      "id": "large-icon",
+      "title": "大图标按钮",
+      "node": "241:2776",
+      "kind": "button",
+      "type": "icon-button large",
+      "label": "搜索",
+      "icon": "inside-stroke/9c030"
+    },
+    {
+      "id": "input",
+      "title": "输入框",
+      "node": "542:1592",
+      "kind": "input",
+      "errorNode": "371:729",
+      "variants": {
+        "steppers": "680:6710",
+        "stepHover": "680:6733"
+      }
+    },
+    {
+      "id": "search",
+      "title": "带图标输入框",
+      "node": "241:2592",
+      "kind": "input",
+      "aliases": ["搜索框"]
+    },
+    {
+      "id": "textarea",
+      "title": "文本域",
+      "node": "671:6349",
+      "kind": "textarea",
+      "aliases": ["多行输入框"],
+      "variants": {
+        "default": "671:6348",
+        "typing": "671:6360",
+        "limited": "676:6367"
+      }
+    },
+    {
+      "id": "verification-code",
+      "title": "验证码输入",
+      "node": "676:6536",
+      "kind": "verification",
+      "aliases": ["数字验证码", "OTP"],
+      "variants": {
+        "default": "676:6535",
+        "typing": "676:6537",
+        "filled": "676:6549"
+      }
+    },
+    {
+      "id": "number",
+      "title": "数字输入框",
+      "node": "126:708",
+      "kind": "number"
+    },
+    {
+      "id": "slider",
+      "title": "滑动条",
+      "node": "680:6619",
+      "kind": "slider",
+      "aliases": ["滑块", "范围选择"],
+      "variants": {
+        "single": "680:6601",
+        "hover": "686:1259",
+        "range": "686:1271",
+        "withInput": "686:1278"
+      }
+    },
+    {
+      "id": "checkbox",
+      "title": "多选框",
+      "node": "314:690",
+      "kind": "choice"
+    },
+    {
+      "id": "risk-filter",
+      "title": "风险筛选",
+      "node": "381:3578",
+      "kind": "risk-filter"
+    },
+    {
+      "id": "radio",
+      "title": "单选框",
+      "node": "125:629",
+      "kind": "choice"
+    },
+    {
+      "id": "switch",
+      "title": "开关",
+      "node": "241:3602",
+      "kind": "switch"
+    },
+    {
+      "id": "nav-primary",
+      "title": "一级导航",
+      "node": "542:1679",
+      "kind": "navigation",
+      "variants": {
+        "default": "542:1680",
+        "hover": "542:1688",
+        "selected": "542:1696"
+      }
+    },
+    {
+      "id": "nav-secondary",
+      "title": "二级导航",
+      "node": "542:1705",
+      "kind": "navigation",
+      "variants": {
+        "default": "542:1706",
+        "hover": "542:1708",
+        "selected": "542:1710"
+      }
+    },
+    {
+      "id": "tabs",
+      "title": "选项卡",
+      "node": "241:2909",
+      "kind": "tabs",
+      "smallNode": "241:2938",
+      "variants": {
+        "default": "241:2910",
+        "hover": "241:2917",
+        "secondSelected": "241:2924",
+        "thirdDisabled": "241:2931"
+      },
+      "motion": "The selected surface is one shared layer using --bg-tab-selected and a 1px --button-border. It slides to the newly selected item; item labels change immediately and do not each fade their own background. Disabled items are not selectable. Underline tabs keep a bottom stroke and do not use this sliding surface. Snap to the target when reduced motion is on."
+    },
+    {
+      "id": "underline-tabs",
+      "title": "描边选项卡",
+      "node": "488:2092",
+      "kind": "underline-tabs",
+      "variants": {
+        "firstSelected": "488:2091",
+        "secondSelected": "488:2093"
+      }
+    },
+    {
+      "id": "top-filters",
+      "title": "单选/多选-顶部筛选",
+      "node": "542:3254",
+      "kind": "top-filters",
+      "variants": {
+        "single": "542:3255",
+        "multiple": "542:3266",
+        "inverseSingle": "542:3287",
+        "inverseMultiple": "542:3298",
+        "borderlessSingle": "542:3319"
+      }
+    },
+    {
+      "id": "breadcrumbs",
+      "title": "面包屑",
+      "node": "349:2737",
+      "kind": "breadcrumbs"
+    },
+    {
+      "id": "steps",
+      "title": "步骤条",
+      "node": "698:7659",
+      "kind": "steps",
+      "variants": {
+        "default": "698:7296",
+        "failed": "701:4036"
+      }
+    },
+    {
+      "id": "pagination",
+      "title": "翻页器",
+      "node": "201:418",
+      "kind": "pagination"
+    },
+    {
+      "id": "tags",
+      "title": "标签",
+      "node": "542:1962",
+      "kind": "tag"
+    },
+    {
+      "id": "icon-tags",
+      "title": "带图标标签",
+      "node": "542:1973",
+      "kind": "icon-tag"
+    },
+    {
+      "id": "table-actions",
+      "title": "表格内按钮",
+      "node": "149:398",
+      "kind": "table-actions"
+    },
+    {
+      "id": "table",
+      "title": "表格",
+      "node": "241:2997",
+      "kind": "table"
+    },
+    {
+      "id": "scroll-table",
+      "title": "滚动表格",
+      "node": "241:3087",
+      "kind": "table"
+    },
+    {
+      "id": "modals",
+      "title": "弹窗",
+      "node": "241:2945",
+      "kind": "modal"
+    },
+    {
+      "id": "drawer",
+      "title": "侧栏示例",
+      "node": "375:2292",
+      "kind": "drawer",
+      "aliases": [
+        "侧栏抽屉"
+      ]
+    },
+    {
+      "id": "confirmation",
+      "title": "对话框",
+      "node": "608:2825",
+      "kind": "confirmation"
+    },
+    {
+      "id": "ai-conversation",
+      "title": "AI 对话框",
+      "kind": "ai-conversation",
+      "node": "411:1513"
+    },
+    {
+      "id": "ai-result-card",
+      "title": "AI 结果卡片",
+      "kind": "ai-result-card",
+      "node": "446:2529"
+    },
+    {
+      "id": "select",
+      "title": "下拉选择框",
+      "node": "150:3284",
+      "kind": "select",
+      "popupNode": "241:3273"
+    },
+    {
+      "id": "image-upload",
+      "title": "上传图片",
+      "node": "357:3036",
+      "kind": "image-upload"
+    },
+    {
+      "id": "file-upload",
+      "title": "上传文件",
+      "node": "363:3421",
+      "kind": "file-upload"
+    },
+    {
+      "id": "code-container",
+      "title": "代码容器",
+      "node": "175:499",
+      "kind": "code-container"
+    },
+    {
+      "id": "content-card",
+      "title": "内容卡片容器",
+      "node": "228:1394",
+      "kind": "content-card"
+    },
+    {
+      "id": "accordion",
+      "title": "折叠面板",
+      "node": "542:4064",
+      "kind": "accordion",
+      "variants": {
+        "borderlessCollapsed": "542:4065",
+        "borderlessExpanded": "542:4076",
+        "borderedCollapsed": "542:4090",
+        "borderedExpanded": "542:4116"
+      }
+    },
+    {
+      "id": "list",
+      "title": "列表",
+      "node": "542:4174",
+      "kind": "list",
+      "variants": {
+        "defaultWithHeading": "542:4175",
+        "singleColumnWithHeading": "542:4218",
+        "defaultWithoutHeading": "542:4245",
+        "twoColumnsWithoutHeading": "542:4286",
+        "hoverWithHeading": "542:4315",
+        "describedWithHeading": "542:4358",
+        "backgroundWithoutHeading": "722:11688"
+      }
+    },
+    {
+      "id": "settings-list",
+      "title": "设置列表",
+      "node": "610:3894",
+      "kind": "settings-list"
+    },
+    {
+      "id": "left-label-form",
+      "title": "左标表单列",
+      "node": "656:4027",
+      "kind": "grid-form",
+      "formLayout": "left",
+      "variants": {
+        "error": "666:6064"
+      }
+    },
+    {
+      "id": "top-label-form",
+      "title": "上标题表单",
+      "node": "656:4476",
+      "kind": "grid-form",
+      "formLayout": "top",
+      "variants": {
+        "error": "666:6200"
+      }
+    },
+    {
+      "id": "description-list",
+      "title": "描述列表",
+      "node": "617:4483",
+      "kind": "description-list",
+      "variants": {
+        "borderless": "617:4484",
+        "bordered": "617:4482"
+      },
+      "layout": "Figma Grid, 4 flex columns. Each field is one grid child and sets Column span to 1, 2, or 3. Column tracks stay FLEX and the frame width stays FIXED, so dragging the width redistributes columns; do not set columns to a fixed 300px. Title width is fixed at 132; the value fills the rest of the spanned tracks and wraps inside them. In a row, the taller field hugs its content; every shorter sibling uses Fill container on the vertical axis so its title background and borders match the row height. Bordered titles are left aligned and vertically centered on --bg-describe-title, with a 1px --bg-card-border grid. Borderless titles are right aligned to the top in --text-secondary and have no border."
+    },
+    {
+      "id": "anchor",
+      "title": "锚点",
+      "node": "524:7534",
+      "kind": "anchor"
+    },
+    {
+      "id": "tool-entry-card",
+      "title": "卡片入口",
+      "node": "476:3547",
+      "kind": "tool-entry-card",
+      "variants": {
+        "default": "476:3546",
+        "hover": "476:3548"
+      },
+      "illustrationSize": 80
+    },
+    {
+      "id": "small-value",
+      "title": "小单值",
+      "node": "247:5840",
+      "kind": "small-value"
+    },
+    {
+      "id": "chart-tooltip",
+      "title": "tooltip-图表",
+      "node": "247:6115",
+      "kind": "chart-tooltip"
+    },
+    {
+      "id": "general-tooltip-example",
+      "title": "tooltip-通用",
+      "node": "344:1423",
+      "kind": "general-tooltip"
+    },
+    {
+      "id": "time-select",
+      "title": "时间选择下拉框",
+      "node": "300:729",
+      "kind": "time-select",
+      "popupNode": "300:1037"
+    },
+    {
+      "id": "time-panel",
+      "title": "时间选择框",
+      "node": "300:1037",
+      "kind": "time-panel"
+    },
+    {
+      "id": "notifications",
+      "title": "右上角通知",
+      "node": "542:2837",
+      "kind": "notifications"
+    },
+    {
+      "id": "batch-table",
+      "title": "表格 · 批量选择",
+      "node": "314:941",
+      "kind": "batch-table"
+    },
+    {
+      "id": "table-bulk",
+      "title": "表格批量操作",
+      "node": "205:513",
+      "kind": "table-bulk"
+    },
+    {
+      "id": "avatar-dropdown",
+      "title": "头像下拉框",
+      "node": "330:3285",
+      "kind": "avatar-dropdown"
+    },
+    {
+      "id": "personal-card",
+      "title": "个人卡片",
+      "node": "330:2863",
+      "kind": "personal-card"
+    },
+    {
+      "id": "info-bar",
+      "title": "信息条",
+      "node": "542:3940",
+      "kind": "info-bar"
+    }
+  ],
+  "layoutSourceNode": "130:1122",
+  "contentLayoutSpec": {
+    "sourceNode": "205:561",
+    "layout": "vertical auto layout",
+    "blockGap": 16,
+    "itemGap": 12,
+    "libraryContainerGap": 12,
+    "libraryGroupGap": 24,
+    "columnGap": 12,
+    "padding": [
+      16,
+      16,
+      24,
+      16
+    ],
+    "stackClass": "content-stack",
+    "blockClass": "content-block"
+  },
+  "layout": [
+    [
+      "text-button",
+      2,
+      208
+    ],
+    [
+      "background-button",
+      2,
+      168
+    ],
+    [
+      "buttons",
+      2,
+      196
+    ],
+    [
+      "primary-button",
+      2,
+      196
+    ],
+    [
+      "inverse-button",
+      2,
+      196
+    ],
+    [
+      "caution-button",
+      2,
+      196
+    ],
+    [
+      "icon-label",
+      2,
+      196
+    ],
+    [
+      "icon-primary",
+      2,
+      196
+    ],
+    [
+      "text-icon",
+      2,
+      224
+    ],
+    [
+      "dropdown",
+      2,
+      180
+    ],
+    [
+      "split-button",
+      2,
+      192
+    ],
+    [
+      "small-icon",
+      2,
+      140
+    ],
+    [
+      "large-icon",
+      2,
+      140
+    ],
+    [
+      "data-button",
+      2,
+      136
+    ],
+    [
+      "tags",
+      4,
+      254
+    ],
+    [
+      "icon-tags",
+      4,
+      380
+    ],
+    [
+      "table-actions",
+      2,
+      160
+    ],
+    [
+      "number",
+      4,
+      180
+    ],
+    [
+      "select",
+      12,
+      700
+    ],
+    [
+      "image-upload",
+      6,
+      402
+    ],
+    [
+      "file-upload",
+      6,
+      672
+    ],
+    [
+      "input",
+      4,
+      280
+    ],
+    [
+      "search",
+      4,
+      280
+    ],
+    [
+      "checkbox",
+      4,
+      300
+    ],
+    [
+      "risk-filter",
+      4,
+      272
+    ],
+    [
+      "slider",
+      6,
+      346
+    ],
+    [
+      "radio",
+      4,
+      300
+    ],
+    [
+      "switch",
+      2,
+      140
+    ],
+    [
+      "small-value",
+      2,
+      200
+    ],
+    [
+      "chart-tooltip",
+      3,
+      242
+    ],
+    [
+      "general-tooltip-example",
+      3,
+      272
+    ],
+    [
+      "nav-primary",
+      4,
+      220
+    ],
+    [
+      "nav-secondary",
+      4,
+      200
+    ],
+    [
+      "tabs",
+      6,
+      300
+    ],
+    [
+      "top-filters",
+      6,
+      516
+    ],
+    [
+      "breadcrumbs",
+      6,
+      343
+    ],
+    [
+      "steps",
+      6,
+      530
+    ],
+    [
+      "pagination",
+      6,
+      412
+    ],
+    [
+      "code-container",
+      6,
+      664
+    ],
+    [
+      "content-card",
+      6,
+      632
+    ],
+    [
+      "ai-conversation",
+      4,
+      472
+    ],
+    [
+      "modals",
+      6,
+      510
+    ],
+    [
+      "drawer",
+      6,
+      240
+    ],
+    [
+      "confirmation",
+      6,
+      460
+    ],
+    [
+      "table",
+      6,
+      724
+    ],
+    [
+      "scroll-table",
+      6,
+      724
+    ],
+    [
+      "info-bar",
+      6,
+      600
+    ],
+    [
+      "avatar-dropdown",
+      3,
+      220
+    ],
+    [
+      "personal-card",
+      9,
+      800
+    ],
+    [
+      "accordion",
+      12,
+      672
+    ],
+    [
+      "list",
+      12,
+      675
+    ],
+    [
+      "anchor",
+      12,
+      584
+    ],
+    [
+      "description-list",
+      12,
+      1200
+    ],
+    [
+      "settings-list",
+      6,
+      575
+    ]
+  ],
+  "smallButtonNodes": {
+    "buttons": "149:406",
+    "primary-button": "149:408",
+    "icon-label": "149:410",
+    "icon-primary": "149:415",
+    "dropdown": "149:420",
+    "text-button": "149:425",
+    "text-icon": "149:427"
+  },
+  "tableSpec": {
+    "defaultNode": "150:2802",
+    "scrollNode": "150:2804",
+    "headerHeight": 40,
+    "rowHeight": 40,
+    "defaultWidth": 692,
+    "frozenColumns": 2,
+    "frozenWidth": 254,
+    "scrollImplementation": "native overflow + CSS sticky columns, one semantic table",
+    "scrollColumns": [
+      "名称",
+      "分类",
+      "内容",
+      "状态",
+      "负责人",
+      "更新时间",
+      "操作"
+    ],
+    "scrollContentWidth": 1016,
+    "defaultColumns": [
+      {
+        "name": "名称",
+        "width": "fill"
+      },
+      {
+        "name": "分类",
+        "width": "fill"
+      },
+      {
+        "name": "内容",
+        "width": "fill"
+      },
+      {
+        "name": "状态",
+        "width": 132
+      },
+      {
+        "name": "操作",
+        "width": 132
+      }
+    ],
+    "defaultTextPadding": {
+      "firstColumnLeft": 16,
+      "otherColumnsLeft": 0,
+      "actionsHeadingLeft": 4,
+      "firstThreeColumnsRight": 16,
+      "firstHeadingLeft": 17
+    },
+    "defaultFigmaAudit": {
+      "date": "2026-11-04",
+      "outerLayoutMode": "VERTICAL",
+      "outerHorizontalSizing": "FIXED",
+      "outerVerticalSizing": "HUG",
+      "rowGap": 0,
+      "rowsLayoutMode": "HORIZONTAL",
+      "rowsSizing": "FILL",
+      "textSizing": "FILL",
+      "textTruncation": "ENDING",
+      "maxLines": 1,
+      "note": "Native table keeps shared column widths; header includes top/bottom 1px strokes (38px), body row strokes paint inside its 40px height. First three body columns have 16px right padding and single-line ellipsis.",
+      "headerStrokesIncludedInLayout": true,
+      "bodyStrokesIncludedInLayout": false,
+      "headerContentHeight": 36
+    },
+    "lastRowBottomRadius": 4,
+    "lastRowRadiusFollowsDeletion": true,
+    "scrollHeaderHeight": 40,
+    "defaultHeight": 280,
+    "strokeAlign": "INSIDE",
+    "headerInnerRadius": 3
+  },
+  "stepSpec": {
+    "node": "542:2352",
+    "height": 36,
+    "stepHeight": 34,
+    "padding": 1,
+    "gap": 1,
+    "radius": 4,
+    "stepEdgeRadius": 3,
+    "iconSize": 16,
+    "iconLabelGap": 4,
+    "stepPaddingLeft": 18,
+    "stepPaddingRight": 24,
+    "currentPaddingInline": 24,
+    "fontSize": 14,
+    "lineHeight": 14,
+    "variants": [
+      "状态3",
+      "正在第二步",
+      "最后一步"
+    ],
+    "icons": [
+      {
+        "name": "下一步",
+        "nodeId": "542:2357",
+        "asset": "assets/steps/3dbe3.svg",
+        "rotation": -90,
+        "ink": "--icon-input"
+      },
+      {
+        "name": "勾选",
+        "nodeId": "542:2382",
+        "asset": "assets/steps/64b0e.svg",
+        "ink": "--text-primary"
+      }
+    ],
+    "actions": {
+      "previous": "普通按钮；第一步隐藏",
+      "next": "主要按钮；第五步改为确认",
+      "gap": 8,
+      "topGap": 12
+    },
+    "currentFontWeight": 600,
+    "otherFontWeight": 400,
+    "interaction": "Read-only progress; controlled only by the previous / next / confirm buttons",
+    "colors": {
+      "track": "--bg-step",
+      "border": "--button-border",
+      "currentBackground": "--color-brand",
+      "currentSurface": "--data-card-primary",
+      "currentStroke": "--color-overlay-16",
+      "currentText": "--color-ff",
+      "completedBackground": "--bg-dropdown",
+      "completedText": "--text-primary",
+      "pendingText": "--text-secondary"
+    }
+  },
+  "formPageSpec": {
+    "node": "349:1518",
+    "formNode": "363:3549",
+    "view": "form",
+    "formWidth": 612,
+    "labelWidth": 84,
+    "columnGap": 16,
+    "rowGap": 16,
+    "controlWidth": 496,
+    "stepNode": "349:2764"
+  },
+  "selectionSpec": {
+    "variants": [
+      "单选",
+      "带搜索",
+      "级联单选",
+      "多选",
+      "级联多选"
+    ],
+    "triggerHeight": 32,
+    "triggerWidths": [
+      240,
+      320
+    ],
+    "menuWidths": {
+      "single": "match trigger width",
+      "searchable": "match trigger width",
+      "cascade": 164,
+      "cascadeMultiple": 164,
+      "multiple": "match trigger width",
+      "cascadeChildMin": 140,
+      "cascadeMultipleChildMin": 164
+    },
+    "menuPadding": 4,
+    "itemHeight": 32,
+    "itemGap": 4,
+    "checkboxMixedNode": "314:734",
+    "clearIconNode": "161:420",
+    "clearIconSlot": 16,
+    "clearIconArtwork": 9,
+    "hoverFill": "transparent",
+    "hoverBorder": "--button-border-hover",
+    "cascadeTracking": "pointer and keyboard; close child menu on leaf rows",
+    "menuBorder": {
+      "token": "--color-overlay-8",
+      "cssName": "--color-overlay-8",
+      "width": 1
+    },
+    "menuBackdropBlur": 6,
+    "searchInput": "Preserve input DOM and focus; filter after IME composition commits",
+    "emptyState": {
+      "text": "暂无匹配选项",
+      "color": "--text-tertiary",
+      "alignment": "center",
+      "paddingTop": 16,
+      "paddingBottom": 16
+    },
+    "popupBackground": "--bg-dropdown",
+    "popupHover": "--color-overlay-8"
+  },
+  "searchIconSpec": {
+    "sourceNode": "241:2592",
+    "slotSize": 16,
+    "normalAsset": "assets/91314.svg",
+    "disabledAsset": "assets/5d21f.svg",
+    "appliesTo": [
+      "search",
+      "icon-library-search",
+      "select-search"
+    ]
+  },
+  "shellSpec": {
+    "sidebarWidth": 196,
+    "header": {
+      "node": "581:2024",
+      "height": 48,
+      "background": "--bg-card",
+      "divider": "--bg-card-border"
+    },
+    "logo": {
+      "node": "581:1963",
+      "mark": {
+        "node": "581:1971",
+        "asset": "assets/header/andora-jelly-mark.png",
+        "size": 32
+      },
+      "wordmark": {
+        "node": "581:1964",
+        "asset": "assets/header/andora-wordmark.svg",
+        "color": "--text-primary"
+      },
+      "staysVisibleOnSidebarCollapse": true
+    },
+    "aiPositionOnSidebarToggle": "Fixed viewport position throughout collapse and expansion"
+  },
+  "codeContainerSpec": {
+    "node": "175:499",
+    "defaultWidth": 632,
+    "defaultHeight": 164,
+    "layoutMode": "vertical",
+    "sizing": "fixed frame; intrinsic non-wrapping text; highlighted row fills width",
+    "padding": {
+      "top": 16,
+      "bottom": 16,
+      "left": 0,
+      "right": 0
+    },
+    "rowGap": 0,
+    "lineHeight": 22,
+    "fontSize": 14,
+    "fontFamilies": [
+      "Avenir Next",
+      "PingFang SC (fallback)",
+      "system UI (fallback)"
+    ],
+    "highlightNode": "175:517",
+    "highlightHeight": 22,
+    "highlightLeftBorder": 2,
+    "outerBorder": 1,
+    "outerStrokeAlign": "outside",
+    "chartColorMode": "141:8",
+    "colors": {
+      "background": "--bg-codebox",
+      "border": "--card-border",
+      "text": "--text-primary",
+      "tag": "--chart-color-red-100",
+      "string": "--chart-color-cyan-100",
+      "highlight": "--chart-color-blue-20",
+      "highlightBorder": "--chart-color-blue-100",
+      "comment": "--text-tertiary"
+    },
+    "highlightStrokesIncludedInLayout": false,
+    "example": {
+      "type": "log-query-and-recording",
+      "lineCount": 19,
+      "indentSpaces": 6,
+      "nestedIndentSpaces": 6,
+      "highlightedLines": [
+        6,
+        14,
+        17
+      ],
+      "height": 450,
+      "heightRule": "lineCount * 22px + 16px top + 16px bottom",
+      "commentLines": 3
+    }
+  },
+  "tabSpec": {
+    "background": "--bg-tab",
+    "selectedBackground": "--bg-tab-selected",
+    "selectedBorder": "--button-border",
+    "height": 32,
+    "itemHeight": 30,
+    "smallHeight": 28,
+    "smallItemHeight": 26
+  },
+  "topFiltersSpec": {
+    "node": "542:3254",
+    "variants": {
+      "single": "542:3255",
+      "multiple": "542:3266",
+      "inverseSingle": "542:3287",
+      "inverseMultiple": "542:3298",
+      "borderlessSingle": "542:3319"
+    },
+    "height": 32,
+    "itemGap": 8,
+    "singleItemPaddingInline": 12,
+    "multipleItemPaddingLeft": 4,
+    "inverseMultipleItemPaddingLeft": 8,
+    "multipleItemPaddingRight": 12,
+    "multipleIconSize": 16,
+    "multipleIconGap": 4,
+    "defaultBackground": "--color-overlay-4",
+    "hoverBackground": "--color-overlay-8",
+    "selectedBackground": "--color-brand",
+    "selectedSurface": "--data-card-primary",
+    "selectedStroke": "--color-overlay-16",
+    "selectedFontWeight": 600,
+    "inverseSelectedBackground": "--button-inverse-bg",
+    "inverseSelectedTextAndIcon": "--button-inverse-text",
+    "borderlessDefaultBackground": "transparent",
+    "borderlessHoverBackground": "--color-overlay-4",
+    "borderlessSelectedBackground": "--color-overlay-8",
+    "changeEvent": "topfilterchange: values",
+    "chartColorTabs": {
+      "node": "451:3200",
+      "role": "tablist"
+    }
+  },
+  "breadcrumbsSpec": {
+    "node": "349:2737",
+    "variants": {
+      "default": "349:2736",
+      "hover": "349:2738",
+      "moreLevels": "349:2744"
+    },
+    "referenceHeader": "349:2514",
+    "headerSlot": "page-header-leading",
+    "gap": 4,
+    "separatorWidth": 7,
+    "fontSize": 14,
+    "lineHeight": 14,
+    "currentFontWeight": 600,
+    "defaultColor": "--text-secondary",
+    "activeColor": "--text-primary"
+  },
+  "paginationSpec": {
+    "node": "201:418",
+    "variants": {
+      "default": "201:417",
+      "hoverPage": "201:419",
+      "hoverNext": "201:447",
+      "small": "201:485"
+    },
+    "sizes": [
+      32,
+      28
+    ],
+    "defaultWidths": [
+      382,
+      362
+    ],
+    "groupGap": 8,
+    "pageGap": 4,
+    "pageRadius": 6,
+    "sizeSelectorRadius": 4,
+    "font": {
+      "family": "PingFang SC",
+      "size": 14,
+      "lineHeight": 14,
+      "weight": 400
+    },
+    "pagePadding": 8,
+    "pageSizePadding": [
+      0,
+      4,
+      0,
+      12
+    ],
+    "defaultPageSize": 100,
+    "pageSizes": [
+      20,
+      50,
+      100
+    ],
+    "demoTotalItems": 2093201200,
+    "defaultTotalPages": 20932012,
+    "colors": {
+      "background": "--bg-card",
+      "text": "--text-secondary",
+      "selectedBackground": "--color-brand",
+      "selectedText": "--color-ff",
+      "border": "--button-border",
+      "hoverBackground": "--color-overlay-4",
+      "hoverBorder": "--button-border-hover",
+      "selectedBorder": "--color-overlay-4"
+    },
+    "assets": {
+      "sizeArrow": "assets/pagination/1053d.svg",
+      "previousDisabled": "assets/pagination/4509f.svg",
+      "previous": "assets/pagination/7bb68.svg",
+      "next": "assets/pagination/b3b88.svg",
+      "ellipsis": "assets/pagination/28d33.svg"
+    },
+    "assetSlots": {
+      "arrows": [
+        16,
+        16
+      ],
+      "ellipsisSlot": [
+        16,
+        16
+      ],
+      "ellipsisAsset": [
+        10,
+        2
+      ],
+      "arrowRotation": -90,
+      "sizeArrowRotation": 0
+    },
+    "interaction": [
+      "page selection",
+      "previous / next with native boundary disabling",
+      "readonly ellipsis",
+      "page-size selection resets to first page",
+      "ArrowLeft / ArrowRight / Home / End",
+      "independent 32px and 28px examples"
+    ],
+    "changeEvent": "paginationchange: page, pageSize, totalItems, totalPages, start, end",
+    "sizeSelectorWidth": 106,
+    "sizeSelectorStrokeAlign": "INSIDE",
+    "sizeSelectorStrokesIncludedInLayout": true
+  },
+  "buttonSpec": {
+    "importanceOrder": [
+      "text-button",
+      "background-button",
+      "buttons",
+      "primary-button"
+    ],
+    "iconUsage": "图标是呈现形式，不参与重要程度排序。",
+    "nodes": {
+      "background": "421:1127",
+      "normalIcon": "126:800",
+      "primary": "241:2703",
+      "primaryIcon": "241:2733",
+      "dropdown": "241:2798"
+    },
+    "background": {
+      "usage": "用于重要程度较低、需要底色提示的操作，例如导出。",
+      "regularHeight": 32,
+      "regularMinWidth": 56,
+      "regularPaddingInline": 12,
+      "smallHeight": 28,
+      "smallPaddingInline": 8,
+      "fontWeight": "--font-weight-regular",
+      "stroke": "none",
+      "defaultBackground": "--color-overlay-4",
+      "hoverBackground": "--color-overlay-8",
+      "disabledBackground": "--color-overlay-4",
+      "defaultText": "--text-primary",
+      "disabledText": "--text-disabled"
+    },
+    "primary": {
+      "regular": [
+        80,
+        32
+      ],
+      "small": [
+        56,
+        28
+      ],
+      "iconRegular": [
+        72,
+        32
+      ],
+      "iconSmall": [
+        64,
+        28
+      ],
+      "stroke": "1px INSIDE, excluded from layout",
+      "strokeColor": "--color-overlay-8",
+      "smallTextStrokeColor": "--color-brand-8"
+    },
+    "iconButtons": {
+      "regular": [
+        72,
+        32
+      ],
+      "small": [
+        64,
+        28
+      ],
+      "icon": [
+        14,
+        14
+      ],
+      "gap": 4,
+      "regularPaddingLeftRight": [
+        12,
+        14
+      ],
+      "smallPaddingLeftRight": [
+        8,
+        10
+      ],
+      "stroke": "1px INSIDE, excluded from layout; CSS border space is compensated in padding",
+      "defaultIcon": "--icon-input",
+      "disabledIcon": "--button-border",
+      "primaryIcon": "--color-ff",
+      "primaryDisabledOpacity": 0.4,
+      "iconName": "开始",
+      "iconLibraryNode": "209:737",
+      "assets": {
+        "normal": "assets/icons/43cc1.svg",
+        "disabled": "assets/icons/618e8.svg",
+        "primary": "assets/icons/7d3bd.svg"
+      },
+      "disabledText": "--text-disabled",
+      "disabledBackground": "--color-overlay-4"
+    },
+    "dropdown": {
+      "regular": [
+        68,
+        32
+      ],
+      "small": [
+        60,
+        28
+      ],
+      "stroke": "1px INSIDE, included in layout",
+      "paddingLeftRight": [
+        8,
+        4
+      ]
+    },
+    "textButton": {
+      "hoverBackground": "--color-overlay-8"
+    },
+    "textIcon": {
+      "hoverBackground": "--color-overlay-8",
+      "icon": "--icon-input",
+      "disabledIcon": "--button-border",
+      "hoverIcon": "--icon-input",
+      "gap": 4
+    },
+    "pureIconButtons": {
+      "hoverBackground": "--color-overlay-8",
+      "small": [
+        24,
+        24
+      ],
+      "large": [
+        28,
+        28
+      ],
+      "defaultIcon": "--icon-canvas",
+      "hoverIcon": "--text-secondary",
+      "disabledIcon": "--button-border"
+    }
+  },
+  "numberInputSpec": {
+    "node": "126:708",
+    "size": [
+      132,
+      32
+    ],
+    "stroke": "1px INSIDE, included in layout",
+    "addon": {
+      "x": 76,
+      "y": 0,
+      "size": [
+        56,
+        32
+      ],
+      "textLeft": 15,
+      "strokeEdges": [
+        "top",
+        "right",
+        "bottom"
+      ]
+    },
+    "steppers": {
+      "increaseHoverBackground": "--color-overlay-8",
+      "x": 60,
+      "y": 1,
+      "size": [
+        16,
+        30
+      ],
+      "sourceIconSize": [
+        15,
+        16
+      ],
+      "rotation": -90,
+      "buttonPhysicalSize": [
+        16,
+        15
+      ]
+    },
+    "assets": [
+      "assets/inside-stroke/eef7b.svg",
+      "assets/inside-stroke/cf8e7.svg"
+    ]
+  },
+  "insideStrokeSync": {
+    "date": "2026-11-05",
+    "inputs": "Native border-box 240x32; 8px padding plus included 1px border",
+    "tags": "20px height; included 1px border; 4px horizontal padding; 12px icon slot and 2px gap",
+    "multipleSelect": "20px tags; original long label and +N badge; no fixed 92px truncation",
+    "source": "Figma component collection 130:1219, state and size variants audited individually"
+  },
+  "switchSpec": {
+    "node": "241:3602",
+    "size": [
+      32,
+      20
+    ],
+    "radius": 12,
+    "knobSize": 18,
+    "inset": 1,
+    "onKnobLeft": 13,
+    "offKnobLeft": 1,
+    "disabledOnKnobLeft": 13,
+    "disabledOnOpacity": 0.4,
+    "colors": {
+      "offTrack": "--bg-switch",
+      "offKnob": "--bg-switch-circle",
+      "onTrack": "--color-brand",
+      "onKnob": "--color-ff",
+      "disabledOffTrack": "--color-overlay-8",
+      "disabledOffKnob": "--bg-switch-circle-disabled"
+    },
+    "assets": {
+      "off": "assets/switch/8d97d.svg",
+      "on": "assets/switch/b5314.svg",
+      "offDisabled": "assets/switch/08328.svg",
+      "onDisabled": "assets/switch/379e0.svg"
+    },
+    "interaction": [
+      "click",
+      "Space",
+      "Enter",
+      "native disabled"
+    ],
+    "presentation": "one live control and two disabled examples below",
+    "note": "The disabled-on source places the knob on the right and includes its 40% opacity.",
+    "motion": {
+      "property": "transform",
+      "distance": 12,
+      "durationToken": "--motion-duration-fast",
+      "durationMs": 120,
+      "openingEasing": "ease-in",
+      "closingEasing": "ease-in",
+      "reducedMotion": "0ms via shared duration token",
+      "implementation": "The original SVG silhouettes are reused for the track and knob. The selected track fades in while the knob moves 12px.",
+      "backgroundProperty": "opacity",
+      "backgroundDurationToken": "--motion-duration-fast",
+      "backgroundEasing": "ease-in"
+    }
+  },
+  "smallValueSpec": {
+    "node": "247:5840",
+    "size": [
+      166.333333,
+      72
+    ],
+    "layout": "vertical, centered; fills available width in summary row, height hugs content",
+    "padding": [
+      16,
+      0,
+      16,
+      0
+    ],
+    "gap": 8,
+    "value": {
+      "font": "Avenir Next",
+      "size": 18,
+      "lineHeight": 18,
+      "weight": 600,
+      "color": "--red-text"
+    },
+    "label": {
+      "size": 14,
+      "lineHeight": 14,
+      "color": "--text-secondary"
+    },
+    "border": "1px --bg-card-border, excluded from layout"
+  },
+  "chartTooltipSpec": {
+    "node": "247:6115",
+    "variants": {
+      "single": {
+        "node": "247:6106",
+        "referenceSize": [
+          210,
+          42
+        ]
+      },
+      "double": {
+        "node": "255:6146",
+        "referenceSize": [
+          145,
+          70
+        ]
+      }
+    },
+    "sizing": "Tooltip and rows hug content",
+    "padding": 12,
+    "rowGap": 12,
+    "labelValueGap": 16,
+    "swatchSize": 8,
+    "labelSize": 14,
+    "labelColor": "--text-secondary",
+    "valueSize": 16,
+    "valueColor": "--text-primary",
+    "background": "--bg-tooltip",
+    "border": "--bg-card-border",
+    "shadow": "--shadow-popover",
+    "usedBy": [
+      "chart-weekly-count",
+      "homeAnomaliesSpec"
+    ]
+  },
+  "generalTooltipSpec": {
+    "node": "344:1423",
+    "variants": {
+      "singleLine": "344:1424",
+      "multiline": "344:1452",
+      "arrowDown": "365:3712",
+      "arrowUp": "365:3718",
+      "arrowLeft": "367:3726",
+      "arrowRight": "367:3732"
+    },
+    "arrowAsset": "assets/tooltip/a087d.svg",
+    "arrowSlot": [
+      16,
+      16
+    ],
+    "placementAttribute": "data-tooltip-placement",
+    "hoverDelayMs": 600,
+    "maxWidth": 240,
+    "paddingBlock": 4,
+    "paddingInline": 12,
+    "fontSize": 14,
+    "lineHeight": 22,
+    "radius": 4,
+    "background": "--bg-tooltip-usual",
+    "color": "--color-ff"
+  },
+  "homeAnomaliesSpec": {
+    "node": "241:2093",
+    "title": "异常日志时段",
+    "gridSpan": 5,
+    "narrowGridSpan": 12,
+    "narrowContainerWidth": 1000,
+    "referenceSize": [
+      498,
+      396
+    ],
+    "headerHeight": 52,
+    "summaryHeight": 80,
+    "chartHeight": 170,
+    "legendHeight": 32,
+    "noticeHeight": 62,
+    "noticeNode": "454:3517",
+    "chartPadding": [
+      0,
+      22,
+      0,
+      16
+    ],
+    "heightSizing": "hug content",
+    "chartColumns": 24,
+    "chartRows": 7,
+    "todayChart": "Hide weekday labels; distribute 24 hourly columns evenly and split each hour into seven time buckets",
+    "cellSize": 14,
+    "rowGap": 8,
+    "ticks": [
+      0,
+      6,
+      12,
+      18,
+      23
+    ],
+    "color": "Figma homepage red chart palette; gallery keeps orange",
+    "sampleValues": [
+      10972,
+      5,
+      375
+    ],
+    "dataSource": "Figma design sample; today previews a sample distribution of the matching weekday's hourly counts",
+    "assets": "assets/home-anomalies/",
+    "interaction": [
+      "week/today tabs",
+      "ArrowLeft/ArrowRight/Home/End",
+      "internal horizontal chart scroll",
+      "demo error-entry feedback"
+    ]
+  },
+  "homeQuotaSpec": {
+    "node": "247:5841",
+    "title": "日志写入配额",
+    "gridSpan": 7,
+    "narrowGridSpan": 12,
+    "narrowContainerWidth": 1000,
+    "referenceSize": [
+      702,
+      396
+    ],
+    "heightSizing": "hug content",
+    "headerHeight": 52,
+    "summaryHeight": 80,
+    "trendHeadingHeight": 40,
+    "volumeHeight": 224,
+    "volumePadding": [
+      0,
+      32,
+      12,
+      32
+    ],
+    "volumeChart": {
+      "node": "259:6636",
+      "plotHeight": 212,
+      "columnCount": 24,
+      "referenceColumnWidth": 24,
+      "highlightHours": [13, 14, 15, 16]
+    },
+    "sharedCharts": [
+      "columnChartSpec"
+    ],
+    "data": "Original Figma design samples; quota action buttons are preview placeholders."
+  },
+  "stackedHorizontalBarChartSpec": {
+    "node": "425:2149",
+    "hoverNode": "425:2076",
+    "title": "条形图",
+    "referenceSize": [
+      779,
+      354
+    ],
+    "rowGap": 8,
+    "dataTrackGap": 4,
+    "trackHeight": 6,
+    "trackRadius": 3,
+    "hoverBackground": "--color-overlay-4",
+    "series": [
+      "504 超时",
+      "503 不可用",
+      "502 网关错误"
+    ],
+    "chartColors": [
+      "blue",
+      "green",
+      "purple"
+    ],
+    "tooltip": "Shared chart tooltip with counts for each status. Hover, keyboard focus, and touch."
+  },
+  "homePipelineSpec": {
+    "node": "265:243",
+    "rowNode": "268:1451",
+    "title": "日志处理链路",
+    "gridSpan": 5,
+    "narrowGridSpan": 12,
+    "narrowContainerWidth": 1000,
+    "referenceSize": [
+      498,
+      376
+    ],
+    "headerHeight": 52,
+    "summaryHeight": 72,
+    "diagramHeight": 176,
+    "noticeHeight": 76,
+    "artworkNode": "265:37",
+    "artworkSize": [
+      426.0892333984375,
+      154.5071563720703
+    ],
+    "svgLayers": 175,
+    "svgAssets": 27,
+    "chartColorMode": "141:10",
+    "infoBackground": {
+      "light": "#ebeff4",
+      "dark": "#1e2022",
+      "figmaVariable": "VariableID:265:1018"
+    },
+    "interaction": [
+      "本周/今日 tabs, arrows, Home/End",
+      "narrow diagram horizontal scroll",
+      "optimization preview feedback"
+    ],
+    "data": "Original Figma weekly sample; illustrative today values."
+  },
+  "homeIndexLifecycleSpec": {
+    "node": "454:4528",
+    "title": "索引生命周期",
+    "gridSpan": 7,
+    "narrowGridSpan": 12,
+    "referenceSize": [
+      702,
+      376
+    ],
+    "sharedChart": "axisHorizontalBarChartSpec",
+    "noticeNode": "454:4639",
+    "data": "Figma preview data; actions provide local demo feedback."
+  },
+  "axisHorizontalBarChartSpec": {
+    "node": "454:4545",
+    "title": "带横轴的堆叠条形图",
+    "renderer": "renderIndexLifecycleChart",
+    "usedBy": [
+      "chart-index-lifecycle",
+      "homeIndexLifecycleSpec"
+    ],
+    "series": [
+      "热存储",
+      "冷存储",
+      "温存储"
+    ],
+    "chartColors": [
+      "purple",
+      "blue",
+      "green"
+    ],
+    "ticks": [
+      "00",
+      "30",
+      "60",
+      "90",
+      "120"
+    ],
+    "references": {
+      "trackWidth": 606,
+      "plotHeight": 178,
+      "rowGap": 12,
+      "segmentGap": 2
+    }
+  },
+  "tagTypographySpec": {
+    "nodes": {
+      "tag": "542:1962",
+      "iconTag": "542:1973"
+    },
+    "appliesTo": "All five color variants, with or without icons",
+    "font": "PingFang SC",
+    "weight": 400,
+    "fontSize": 14,
+    "lineHeight": 14,
+    "latinLineHeight": 16,
+    "height": 20,
+    "paddingInline": 4,
+    "insideStroke": 1,
+    "colorStrokeOpacity": 0.64,
+    "iconSlot": 12,
+    "iconGap": 2,
+    "sourceDate": "2026-11-21"
+  },
+  "timePickerSpec": {
+    "triggerNode": "300:729",
+    "panelNode": "300:1037",
+    "trigger": {
+      "height": 32,
+      "minWidth": 224,
+      "radius": 4,
+      "sizing": "hug label; constrained to available width"
+    },
+    "panel": {
+      "width": 413,
+      "height": 412,
+      "sidebarWidth": 128,
+      "calendarSideWidthIncludingBorder": 285,
+      "backdropBlur": 6,
+      "shadowBlur": 2,
+      "radius": 4,
+      "sixWeekRows": "32px pitch keeps panel height stable",
+      "narrow": "presets wrap above calendar",
+      "dateFontSize": 14,
+      "dateLineHeight": 14
+    },
+    "presets": [
+      "最近15分钟",
+      "最近1小时",
+      "最近3小时",
+      "最近24小时",
+      "最近3天",
+      "最近1周",
+      "所有时间"
+    ],
+    "interaction": [
+      "preset click confirms immediately and closes the popup",
+      "custom date draft/confirm/cancel",
+      "outside and Escape discard draft",
+      "editable year/month/day/hour/minute",
+      "real Monday-first calendar",
+      "range hover preview",
+      "cross-month forward selection; earlier date restarts the first click",
+      "future days disabled",
+      "silent input clamping for invalid dates, future times and endpoint order",
+      "keyboard navigation"
+    ],
+    "event": "timechange with {preset,start,end}; local Date values; all-time has null endpoints",
+    "inputRules": {
+      "year": "1000 through the current year",
+      "month": "01–12",
+      "day": "01 through the actual month length, including leap years",
+      "hour": "00–23",
+      "minute": "00–59",
+      "future": "clamp to current local minute",
+      "range": "clamp the edited endpoint to the unchanged endpoint",
+      "partialInput": "allow unfinished year/zero prefixes; restore empty fields and pad on blur",
+      "feedback": "normalize silently; no error border or warning text"
+    },
+    "hoverLayer": "24px brand-32 hover tile above the range strip, backed by bg-dropdown so both halves have the same color; endpoints retain brand fill"
+  },
+  "imageUploadSpec": {
+    "node": "357:3036",
+    "variants": {
+      "empty": "357:3035",
+      "uploaded": "357:3037",
+      "uploadedHover": "357:3050",
+      "uploading": "476:1738",
+      "error": "476:1786"
+    },
+    "referenceSize": [
+      370,
+      100
+    ],
+    "thumbnailSize": [
+      100,
+      100
+    ],
+    "buttonSize": [
+      92,
+      28
+    ],
+    "thumbnailGap": 24,
+    "formats": [
+      "JPG",
+      "PNG"
+    ],
+    "maxBytes": 10485760,
+    "thumbnailOverlay": "--color-overlay-bg2",
+    "previewBackdrop": "--color-overlay-bg",
+    "changeEvent": "imageuploadchange: file or null"
+  },
+  "fileUploadSpec": {
+    "node": "363:3421",
+    "variants": {
+      "empty": "363:3420",
+      "uploaded": "363:3422",
+      "uploadedHover": "363:3465",
+      "uploading": "476:1759",
+      "error": "476:1777"
+    },
+    "maxWidth": 640,
+    "emptyHeight": 78,
+    "uploadedHeight": 48,
+    "uploadingHeight": 66,
+    "maxBytes": 104857600,
+    "changeEvent": "fileuploadchange: file or null"
+  },
+  "notificationSpec": {
+    "node": "542:2837",
+    "width": 284,
+    "minHeight": 40,
+    "multilineExampleHeight": 84,
+    "multilineErrorExampleHeight": 62,
+    "fontSize": 14,
+    "normalFontWeight": 400,
+    "coloredFontWeight": 600,
+    "lineHeight": 22,
+    "radius": 4,
+    "padding": 8,
+    "paddingLeft": 12,
+    "paddingRight": 12,
+    "border": "1px inside, included in layout, --color-overlay-16",
+    "iconSlot": [
+      16,
+      22
+    ],
+    "iconTextGap": 8,
+    "variants": [
+      "normal",
+      "normal multiline",
+      "success",
+      "warning",
+      "error",
+      "error multiline"
+    ],
+    "placement": {
+      "top": 24,
+      "right": 24,
+      "gap": 12
+    },
+    "duration": 4000,
+    "maxVisible": 5,
+    "overflow": "Remove the oldest notice immediately and move the others up.",
+    "hoverPauses": true,
+    "sharedEntry": "toast(message, {tone,duration}) / dsNotifications.show",
+    "iconTokens": {
+      "normal": "--color-brand",
+      "success": "--green-icon",
+      "warning": "--yellow-icon",
+      "error": "--red-icon"
+    },
+    "backgroundTokens": {
+      "normal": "--bg-dropdown",
+      "success": "--green",
+      "warning": "--yellow",
+      "error": "--red"
+    },
+    "coloredBackground": "Data card surface with --data-card-primary and --color-overlay-16.",
+    "motion": {
+      "duration": "--motion-duration-standard (180ms)",
+      "enter": "Normal notices fade and slide left. Colored notices slide in from offscreen with the selected surface visible throughout.",
+      "exit": "Normal notices fade and slide right. Colored notices slide out past the right edge.",
+      "reflow": "Move remaining notices up after removal. Retain expired notices through their exit animation."
+    },
+    "effects": {
+      "shadow": "0 0 12px var(--modal-shadow)",
+      "backgroundBlur": "6px for normal notices, 12px for colored notices"
+    }
+  },
+  "bulkTableSpec": {
+    "node": "205:513",
+    "variant": "314:941",
+    "rowHeight": 40,
+    "selectionFill": "--color-brand-8",
+    "toolbarGap": 12,
+    "sectionGap": 16,
+    "selectionScope": "header toggles current visible page; selected count, download and delete include all selected rows",
+    "export": "CSV",
+    "rowCount": 18,
+    "defaultPageSize": 6,
+    "pageSizes": [
+      6,
+      10
+    ],
+    "selectionPersistence": "across pages and page-size changes"
+  },
+  "modalSpec": {
+    "node": "241:2945",
+    "placement": "160px from the viewport top, horizontally centered; adapts to short viewports",
+    "variants": {
+      "default": "241:2946",
+      "description": "241:2960",
+      "plain": "241:2975"
+    },
+    "sizing": "content determines width and height; header and footer fill the width",
+    "defaultContentSize": [
+      440,
+      149
+    ],
+    "contentPadding": 16,
+    "headerHeight": "auto",
+    "footerHeight": 48,
+    "backdrop": "--color-overlay-bg"
+  },
+  "drawerSpec": {
+    "node": "375:2292",
+    "placement": "right",
+    "width": 400,
+    "height": "fill available content area below the page header",
+    "headerHeight": 48,
+    "footerHeight": 48,
+    "scope": "content area",
+    "motion": {
+      "duration": "--motion-duration-layout",
+      "easing": "--motion-ease-standard"
+    },
+    "contentPadding": 16,
+    "backdrop": "--color-overlay-bg"
+  },
+  "settingsListSpec": {
+    "node": "610:3894",
+    "width": "fill",
+    "headingToFirstRowGap": 12,
+    "groupGap": 32,
+    "rowColumnGap": 24,
+    "rowPaddingBlock": 12,
+    "avatarToTextGap": 8,
+    "description": {"fontSize": 14, "lineHeight": 20},
+    "sharedRenderer": "renderDataList"
+  },
+  "confirmationSpec": {
+    "node": "608:2825",
+    "variants": {
+      "single": "608:2824",
+      "icon": "608:2826",
+      "multiline": "609:2849"
+    },
+    "placement": "shared modal placement",
+    "width": 420,
+    "contentHeight": "auto",
+    "descriptionHeight": "auto; no minimum height",
+    "titleFontSize": 16,
+    "titleLineHeight": 18,
+    "iconAndMultilineTitleLineHeight": 16,
+    "iconSize": 18,
+    "descriptionFontSize": 14,
+    "descriptionLineHeight": 22,
+    "contentPadding": [
+      24,
+      24,
+      16,
+      24
+    ],
+    "contentGap": 8,
+    "footerHeight": 48,
+    "footerPadding": [
+      0,
+      24
+    ],
+    "sharedBy": [
+      "component example",
+      "settings list example",
+      "table row deletion",
+      "bulk table deletion"
+    ]
+  },
+  "profileSpec": {
+    "referencePage": "329:2574",
+    "avatarDropdown": {
+      "node": "330:3285",
+      "size": [
+        172,
+        180
+      ],
+      "padding": [
+        12,
+        12,
+        4,
+        12
+      ],
+      "anchor": "avatar bottom + 6px, right aligned",
+      "items": [
+        "个人中心",
+        "消息中心",
+        "系统设置",
+        "退出登录"
+      ]
+    },
+    "personalCard": {
+      "node": "330:2863",
+      "size": [
+        755,
+        494
+      ],
+      "sidebarWidth": 156,
+      "sidebarLayout": {
+        "topPadding": 24,
+        "sidePadding": 12,
+        "groupGap": 24,
+        "titleSlotHeight": 12,
+        "titleInset": 0,
+        "titleFontSize": 12,
+        "titleLineHeight": 12,
+        "titleFontWeight": 600,
+        "titleGap": 12,
+        "itemSize": [
+          132,
+          28
+        ],
+        "itemGap": 4
+      },
+      "placement": "shared modal placement",
+      "backdrop": "--color-overlay-bg",
+      "selectedToken": "--color-overlay-12",
+      "content": "empty design slot, accepts body markup",
+      "sharedBy": [
+        "component catalogue",
+        "global avatar menu"
+      ]
+    }
+  },
+  "aiConversationSpec": {
+    "node": "411:1513",
+    "variants": [
+      "411:1512",
+      "411:1514",
+      "411:1626",
+      "411:1871",
+      "422:1180"
+    ],
+    "size": [
+      396,
+      772
+    ],
+    "sharedBy": [
+      "component catalogue",
+      "ai-results"
+    ],
+    "layout": "Fixed 396px conversation; the catalogue example uses the conversation's own controls; flex column; header and composer hug contents; message area fills and scrolls; right-aligned content-sized model select; 208px image preview preserving intrinsic ratio",
+    "userBubble": {
+      "maxWidth": 328,
+      "padding": 8,
+      "align": "end",
+      "wrap": "hug content within the available width"
+    },
+    "assistantReply": {
+      "nodes": [
+        "411:1456",
+        "411:2105"
+      ],
+      "contentGap": 12,
+      "toolsGap": 4,
+      "statusColor": "--text-secondary",
+      "bodyColor": "--text-primary"
+    },
+    "analysisCard": {
+      "node": "446:2529",
+      "instances": [
+        "446:2548",
+        "446:2567"
+      ]
+    },
+    "messageScrollbar": {
+      "node": "423:1701",
+      "thumbWidth": 4,
+      "thumbRadius": 2,
+      "thumbColor": "--button-border",
+      "inlineEndInset": 4,
+      "track": "transparent"
+    },
+    "reviewPanel": {
+      "node": "422:1383",
+      "width": "fill the overlay between its 12px side insets",
+      "placement": "at the bottom of the conversation overlay with a 12px inset",
+      "height": "hug contents and scroll the body if it exceeds the available height",
+      "overlay": {
+        "node": "430:6641",
+        "scope": "fill the AI conversation's width and height",
+        "background": "--color-overlay-bg"
+      },
+      "background": "--bg-dropdown",
+      "titleColor": "--text-secondary",
+      "textColor": "--text-primary"
+    }
+  },
+  "aiResultCardSpec": {
+    "node": "446:2529",
+    "variants": {
+      "default": "446:2528",
+      "selected": "446:2530"
+    },
+    "referenceSize": [
+      325,
+      56
+    ],
+    "cornerRadius": 6,
+    "rowGap": 12,
+    "contentGap": 4,
+    "titleLineHeight": 16,
+    "descriptionLineHeight": 14,
+    "blur": 24,
+    "default": {
+      "tint": "--color-brand-48",
+      "surface": "--data-card",
+      "stroke": "--color-overlay-4"
+    },
+    "selected": {
+      "tint": "--color-brand",
+      "surface": "--data-card-primary",
+      "stroke": "--ff-overlay-16"
+    }
+  },
+  "riskFilterSpec": {
+    "node": "381:3578",
+    "selection": "single",
+    "defaultValue": "all",
+    "referenceItemSize": [
+      240,
+      36
+    ],
+    "cornerRadius": 6,
+    "blur": 24,
+    "tints": {
+      "all": "--color-brand",
+      "high": "--red",
+      "medium": "--yellow",
+      "low": "--green"
+    },
+    "default": {
+      "surface": "--data-card",
+      "stroke": "--color-overlay-4"
+    },
+    "selected": {
+      "surface": "--data-card-primary",
+      "stroke": "--color-overlay-16"
+    }
+  },
+  "infoBarSpec": {
+    "node": "542:3940",
+    "variants": {
+      "plain": "542:3941",
+      "icon": "542:3943",
+      "action": "542:3950",
+      "blue": "542:3958",
+      "yellow": "542:3965",
+      "red": "542:3981",
+      "multiline": "542:3989",
+      "multilineIcon": "542:3973"
+    },
+    "referenceWidth": 552,
+    "radius": 4,
+    "padding": 12,
+    "gap": 8,
+    "minHeight": 52,
+    "borders": {
+      "blue": "--color-brand-64",
+      "yellow": "--yellow-64",
+      "red": "--red-64"
+    },
+    "fontSize": 14,
+    "lineHeight": 22,
+    "textColor": "--text-primary",
+    "backgrounds": [
+      "--bg-info",
+      "--color-brand-4",
+      "--yellow-4",
+      "--red-4"
+    ],
+    "button": "catalogueButton, 28px, vertically centered",
+    "event": "infobaraction with {message,tone}"
+  },
+  "aiResultsPageSpec": {
+    "node": "405:257",
+    "switchedViewNode": "434:6659",
+    "dialogNode": "434:7614",
+    "primaryHeaderTitle": "欢迎使用小易",
+    "trendNode": "434:7497",
+    "trendColors": [
+      "--chart-color-blue-100",
+      "--chart-color-green-100",
+      "--chart-color-purple-100"
+    ],
+    "trendTooltip": "Shared chart tooltip, showing the hour and counts for 504, 503 and 502",
+    "contentCardNode": "411:2630",
+    "desktopColumns": [
+      4,
+      8
+    ],
+    "referenceViewport": [
+      1440,
+      900
+    ],
+    "conversationSize": [
+      396,
+      772
+    ],
+    "resultCardSize": [
+      804,
+      1416
+    ],
+    "sectionGap": 24,
+    "contentGap": 8,
+    "chartColorFallback": "141:10",
+    "sections": [
+      "问题拆解",
+      "查询结果",
+      "错误分布",
+      "时间分布",
+      "排查建议",
+      "继续追问小易"
+    ],
+    "sharedComponents": [
+      "catalogueContentCard",
+      "renderAiConversation",
+      "renderInfoBar",
+      "catalogueButton",
+      "catalogueTag",
+      "catalogueTabs",
+      "renderDataCard",
+      "renderHorizontalBarChart",
+      "renderColumnChart",
+      "renderMultiAreaChart",
+      "renderDataTable",
+      "catalogueCodeContainer",
+      "renderPaginationArrow"
+    ],
+    "demo": "Default preview preserves independent Figma fixture values; new queries use local mock data."
+  },
+  "columnChartSpec": {
+    "renderer": "renderColumnChart",
+    "variants": {
+      "no-y": {
+        "title": "柱形图-无 Y 轴",
+        "radius": 4,
+        "colors": [
+          "--chart-color-blue-40",
+          "--chart-color-blue-100"
+        ],
+        "layouts": {
+          "fixed-width": {
+            "node": "427:4953",
+            "referenceSize": [
+              902,
+              194
+            ],
+            "barWidth": 16,
+            "columns": 33,
+            "highlightIndices": [
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16
+            ],
+            "variants": {
+              "无底色": "427:4582",
+              "有底色": "427:4954"
+            },
+            "trackColor": "--color-overlay-4",
+            "trackBarColor": "--chart-color-cyan-100"
+          },
+          "fixed-gap": {
+            "node": "427:5260",
+            "referenceSize": [
+              854,
+              194
+            ],
+            "columnGap": 4,
+            "columns": 20,
+            "highlightIndices": [
+              5,
+              6,
+              7,
+              8,
+              9,
+              19
+            ],
+            "variants": {
+              "无背景": "427:5259",
+              "带背景": "427:5261"
+            },
+            "trackColor": "--color-overlay-4",
+            "trackBarColor": "--chart-color-orange-100"
+          }
+        }
+      },
+      "style-1": {
+        "node": "427:4233",
+        "title": "柱形图样式 1",
+        "referenceSize": [
+          597,
+          250
+        ],
+        "columns": 24,
+        "barWidth": 8,
+        "radius": 2,
+        "colors": [
+          "--chart-color-cyan-100",
+          "--chart-color-blue-100"
+        ],
+        "rail": "--color-overlay-8"
+      },
+      "style-2": {
+        "node": "427:4234",
+        "title": "柱形图样式 2",
+        "referenceSize": [
+          613,
+          250
+        ],
+        "columns": 24,
+        "barWidth": 8,
+        "radius": 2,
+        "colors": [
+          "--chart-color-pink-100",
+          "--chart-color-orange-100"
+        ],
+        "plotInset": 8
+      }
+    },
+    "axes": "renderChartAxes",
+    "labelGap": 8,
+    "labelFontSize": 14,
+    "chartColorFallback": "141:10",
+    "responsive": "No-Y fixed-width columns keep their 16px size and scroll inside the chart if needed. Fixed-gap columns grow and shrink with 4px gaps; narrow plots hide intermediate labels. Axis variants share the axis baseline. No-Y reserves 22px for labels.",
+    "options": [
+      "variant",
+      "layout",
+      "background",
+      "samples",
+      "tone",
+      "compact",
+      "title",
+      "label"
+    ],
+    "tooltip": "Shared chart tooltip, pointer / touch / keyboard. Actual supplied counts or design-sample label only.",
+    "consumers": [
+      "charts.js",
+      "home-quota.js",
+      "ai-results.js"
+    ]
+  },
+  "multiAreaChartSpec": {
+    "node": "427:4235",
+    "title": "多项面积图",
+    "renderer": "renderMultiAreaChart",
+    "referenceSize": [
+      613,
+      250
+    ],
+    "axes": "renderChartAxes",
+    "series": [
+      "green",
+      "red",
+      "yellow"
+    ],
+    "assets": [
+      "assets/charts/series/50f5c.svg",
+      "assets/charts/series/3a1a1.svg",
+      "assets/charts/series/3f436.svg"
+    ],
+    "chartColorFallback": "141:10",
+    "responsive": "Original SVG assets keep intrinsic dimensions in one artboard, scaled together to the responsive plot.",
+    "data": "Static Figma curves, no invented source counts."
+  }
+}

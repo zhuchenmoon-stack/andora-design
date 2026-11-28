@@ -1,0 +1,58 @@
+/* Figma 542:3254. Rows wrap when their content area is narrower than the design. */
+.top-filter-examples { display:flex; flex-direction:column; align-items:flex-start; gap:20px; max-width:100%; }
+.ds-top-filters {
+  --top-filter-bg:var(--color-overlay-4);
+  --top-filter-hover-bg:var(--color-overlay-8);
+  --top-filter-selected-bg:transparent;
+  --top-filter-selected-text:var(--color-ff);
+  --top-filter-selected-tick:url(#theme-color-ff);
+  --top-filter-selected-weight:var(--font-weight-semibold);
+  --top-filter-multiple-inset:var(--space-4);
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:var(--space-8);
+  max-width:100%;
+}
+.ds-top-filters.is-inverse {
+  --top-filter-selected-bg:var(--button-inverse-bg);
+  --top-filter-selected-text:var(--button-inverse-text);
+  --top-filter-selected-tick:url(#theme-button-inverse-text);
+  --top-filter-selected-weight:var(--font-weight-regular);
+  --top-filter-multiple-inset:var(--space-8);
+}
+.ds-top-filters.is-borderless {
+  --top-filter-bg:transparent;
+  --top-filter-hover-bg:var(--color-overlay-4);
+  --top-filter-selected-bg:var(--color-overlay-8);
+  --top-filter-selected-text:var(--text-primary);
+  --top-filter-selected-weight:var(--font-weight-regular);
+}
+.button.ds-top-filter-option {
+  position:relative;
+  min-width:0;
+  max-width:100%;
+  padding-inline:var(--space-12);
+  border:0;
+  color:var(--text-primary);
+  background:var(--top-filter-bg);
+}
+.button.ds-top-filter-option:hover { background:var(--top-filter-hover-bg); }
+.ds-top-filter-option > .ds-data-card-background {
+  display:none;
+  --data-card-tint:var(--color-brand);
+  --data-card-gradient-inset:13.8889% 2.5% 8.3333%;
+}
+.button.ds-top-filter-option:is([aria-checked="true"],[aria-pressed="true"],[aria-selected="true"]) {
+  isolation:isolate;
+  background:var(--top-filter-selected-bg);
+  color:var(--top-filter-selected-text);
+  font-weight:var(--top-filter-selected-weight);
+}
+.ds-top-filter-option:is([aria-checked="true"],[aria-pressed="true"],[aria-selected="true"]) > .ds-data-card-background { display:block; }
+[data-top-filters="multiple"] .ds-top-filter-option { gap:var(--space-4); padding-inline-start:var(--top-filter-multiple-inset); }
+.ds-top-filter-option[aria-pressed="true"] img { filter:var(--top-filter-selected-tick); }
+.ds-top-filter-label { min-width:0; overflow:hidden; text-overflow:ellipsis; }
+.button.ds-top-filter-option.has-count { padding-inline:var(--space-8); gap:var(--space-12); }
+.ds-top-filter-count { color:var(--text-secondary); font:600 var(--font-size-14)/var(--line-height-14) "Avenir Next",var(--font-family-ui); }
+.ds-top-filter-option:is([aria-checked="true"],[aria-pressed="true"],[aria-selected="true"]) .ds-top-filter-count { color:inherit; }

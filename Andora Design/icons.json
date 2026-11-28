@@ -1,0 +1,744 @@
+[
+  {
+    "name": "首页",
+    "nodeId": "28:909",
+    "assets": [
+      "assets/icons/e5b5c.svg"
+    ]
+  },
+  {
+    "name": "图表库",
+    "nodeId": "28:913",
+    "assets": [
+      "assets/icons/4d7fb.svg"
+    ]
+  },
+  {
+    "name": "监控",
+    "nodeId": "28:945",
+    "assets": [
+      "assets/icons/0f0cc.svg"
+    ]
+  },
+  {
+    "name": "删除",
+    "nodeId": "28:950",
+    "assets": [
+      "assets/icons/d13d7.svg"
+    ]
+  },
+  {
+    "name": "日志库",
+    "nodeId": "28:953",
+    "assets": [
+      "assets/icons/9f8d3.svg"
+    ]
+  },
+  {
+    "name": "智能体",
+    "nodeId": "28:958",
+    "assets": [
+      "assets/icons/9ae46.svg"
+    ]
+  },
+  {
+    "name": "节点",
+    "nodeId": "28:963",
+    "assets": [
+      "assets/icons/78ae9.svg"
+    ]
+  },
+  {
+    "name": "收藏",
+    "nodeId": "28:966",
+    "assets": [
+      "assets/icons/d43db.svg"
+    ]
+  },
+  {
+    "name": "收起侧边栏",
+    "nodeId": "28:969",
+    "assets": [
+      "assets/icons/562e7.svg"
+    ]
+  },
+  {
+    "name": "展开侧边栏",
+    "nodeId": "28:974",
+    "assets": [
+      "assets/icons/9a6c8.svg"
+    ]
+  },
+  {
+    "name": "列表",
+    "nodeId": "28:1190",
+    "assets": [
+      "assets/icons/0a5b1.svg"
+    ]
+  },
+  {
+    "name": "标签促销",
+    "nodeId": "29:1328",
+    "assets": [
+      "assets/icons/3bf39.svg"
+    ]
+  },
+  {
+    "name": "我的账单",
+    "nodeId": "29:1347",
+    "assets": [
+      "assets/icons/ad2d5.svg"
+    ]
+  },
+  {
+    "name": "搜索",
+    "nodeId": "29:1377",
+    "assets": [
+      "assets/icons/98fe0.svg"
+    ]
+  },
+  {
+    "name": "通知",
+    "nodeId": "33:1500",
+    "assets": [
+      "assets/icons/aebbe.svg"
+    ]
+  },
+  {
+    "name": "网格视图",
+    "nodeId": "29:1422",
+    "assets": [
+      "assets/icons/13017.svg"
+    ]
+  },
+  {
+    "name": "下",
+    "nodeId": "32:1437",
+    "assets": [
+      "assets/icons/90a0f.svg"
+    ]
+  },
+  {
+    "name": "上",
+    "nodeId": "32:1429",
+    "assets": [
+      "assets/icons/6f0ea.svg"
+    ]
+  },
+  {
+    "name": "左",
+    "nodeId": "32:1433",
+    "assets": [
+      "assets/icons/4b90a.svg"
+    ]
+  },
+  {
+    "name": "右",
+    "nodeId": "32:1441",
+    "assets": [
+      "assets/icons/52aa9.svg"
+    ]
+  },
+  {
+    "name": "成功",
+    "nodeId": "32:1487",
+    "assets": [
+      "assets/icons/64e67.svg"
+    ]
+  },
+  {
+    "name": "失败",
+    "nodeId": "32:1488",
+    "assets": [
+      "assets/icons/57504.svg"
+    ]
+  },
+  {
+    "name": "警告",
+    "nodeId": "32:1489",
+    "assets": [
+      "assets/icons/5afe0.svg"
+    ]
+  },
+  {
+    "name": "消息",
+    "nodeId": "33:1521",
+    "assets": [
+      "assets/icons/b5bf3.svg"
+    ]
+  },
+  {
+    "name": "文件夹",
+    "nodeId": "33:1526",
+    "assets": [
+      "assets/icons/785d1.svg"
+    ]
+  },
+  {
+    "name": "设置",
+    "nodeId": "33:1531",
+    "assets": [
+      "assets/icons/76d2b.svg"
+    ]
+  },
+  {
+    "name": "文档",
+    "nodeId": "33:1545",
+    "assets": [
+      "assets/icons/9d62f.svg"
+    ]
+  },
+  {
+    "name": "邮件",
+    "nodeId": "33:1551",
+    "assets": [
+      "assets/icons/69e5d.svg"
+    ]
+  },
+  {
+    "name": "集成",
+    "nodeId": "33:1567",
+    "assets": [
+      "assets/icons/25067.svg"
+    ]
+  },
+  {
+    "name": "退出登录",
+    "nodeId": "33:1571",
+    "assets": [
+      "assets/icons/10f88.svg"
+    ]
+  },
+  {
+    "name": "图层",
+    "nodeId": "33:1578",
+    "assets": [
+      "assets/icons/e5252.svg"
+    ]
+  },
+  {
+    "name": "放大",
+    "nodeId": "33:1583",
+    "assets": [
+      "assets/icons/0803c.svg"
+    ]
+  },
+  {
+    "name": "个人资料",
+    "nodeId": "33:1589",
+    "assets": [
+      "assets/icons/c962e.svg"
+    ]
+  },
+  {
+    "name": "服务器",
+    "nodeId": "57:105",
+    "assets": [
+      "assets/icons/c8b0c.svg"
+    ]
+  },
+  {
+    "name": "发布",
+    "nodeId": "39:1877",
+    "assets": [
+      "assets/icons/cbc20.svg"
+    ]
+  },
+  {
+    "name": "时间",
+    "nodeId": "39:1883",
+    "assets": [
+      "assets/icons/5d58b.svg"
+    ]
+  },
+  {
+    "name": "沙漏",
+    "nodeId": "39:1887",
+    "assets": [
+      "assets/icons/8831d.svg"
+    ]
+  },
+  {
+    "name": "显示",
+    "nodeId": "39:1893",
+    "assets": [
+      "assets/icons/9cd3e.svg"
+    ]
+  },
+  {
+    "name": "闭眼",
+    "nodeId": "66:213",
+    "assets": [
+      "assets/icons/fa130.svg"
+    ]
+  },
+  {
+    "name": "编辑",
+    "nodeId": "39:1911",
+    "assets": [
+      "assets/icons/a2f02.svg"
+    ]
+  },
+  {
+    "name": "上传",
+    "nodeId": "39:1916",
+    "assets": [
+      "assets/icons/e41bb.svg"
+    ]
+  },
+  {
+    "name": "下载",
+    "nodeId": "65:79",
+    "assets": [
+      "assets/icons/f0720.svg"
+    ]
+  },
+  {
+    "name": "debug",
+    "nodeId": "65:150",
+    "assets": [
+      "assets/icons/1c3b4.svg"
+    ]
+  },
+  {
+    "name": "分享",
+    "nodeId": "41:1932",
+    "assets": [
+      "assets/icons/edfe8.svg"
+    ]
+  },
+  {
+    "name": "刷新",
+    "nodeId": "41:1942",
+    "assets": [
+      "assets/icons/8b9f0.svg"
+    ]
+  },
+  {
+    "name": "条件",
+    "nodeId": "41:1922",
+    "assets": [
+      "assets/icons/9dbb0.svg"
+    ]
+  },
+  {
+    "name": "芯片",
+    "nodeId": "41:1928",
+    "assets": [
+      "assets/icons/66410.svg"
+    ]
+  },
+  {
+    "name": "webhook",
+    "nodeId": "41:1963",
+    "assets": [
+      "assets/icons/7ed76.svg"
+    ]
+  },
+  {
+    "name": "其他",
+    "nodeId": "41:2028",
+    "assets": [
+      "assets/icons/9f719.svg"
+    ]
+  },
+  {
+    "name": "指南针",
+    "nodeId": "41:2034",
+    "assets": [
+      "assets/icons/34891.svg"
+    ]
+  },
+  {
+    "name": "循环",
+    "nodeId": "41:2049",
+    "assets": [
+      "assets/icons/b7082.svg"
+    ]
+  },
+  {
+    "name": "停用",
+    "nodeId": "41:2053",
+    "assets": [
+      "assets/icons/538ff.svg"
+    ]
+  },
+  {
+    "name": "钥匙",
+    "nodeId": "41:2059",
+    "assets": [
+      "assets/icons/9752d.svg"
+    ]
+  },
+  {
+    "name": "解锁",
+    "nodeId": "46:79",
+    "assets": [
+      "assets/icons/f604f.svg"
+    ]
+  },
+  {
+    "name": "锁定",
+    "nodeId": "46:80",
+    "assets": [
+      "assets/icons/d923c.svg"
+    ]
+  },
+  {
+    "name": "表格",
+    "nodeId": "57:111",
+    "assets": [
+      "assets/icons/84974.svg"
+    ]
+  },
+  {
+    "name": "日历",
+    "nodeId": "57:124",
+    "assets": [
+      "assets/icons/f5589.svg"
+    ]
+  },
+  {
+    "name": "调节",
+    "nodeId": "57:154",
+    "assets": [
+      "assets/icons/ad568.svg"
+    ]
+  },
+  {
+    "name": "标签",
+    "nodeId": "57:174",
+    "assets": [
+      "assets/icons/25e4b.svg"
+    ]
+  },
+  {
+    "name": "附件",
+    "nodeId": "57:168",
+    "assets": [
+      "assets/icons/be180.svg"
+    ]
+  },
+  {
+    "name": "终端",
+    "nodeId": "57:160",
+    "assets": [
+      "assets/icons/7981e.svg"
+    ]
+  },
+  {
+    "name": "文档检索",
+    "nodeId": "476:2964",
+    "assets": [
+      "assets/icons/log-search.svg"
+    ],
+    "aliases": [
+      "日志搜索",
+      "文件检索"
+    ]
+  },
+  {
+    "name": "收件箱",
+    "nodeId": "57:218",
+    "assets": [
+      "assets/icons/747a8.svg"
+    ]
+  },
+  {
+    "name": "智能体",
+    "nodeId": "57:271",
+    "assets": [
+      "assets/icons/88411.svg"
+    ]
+  },
+  {
+    "name": "目标",
+    "nodeId": "57:232",
+    "assets": [
+      "assets/icons/cab1e.svg"
+    ]
+  },
+  {
+    "name": "数据库",
+    "nodeId": "57:225",
+    "assets": [
+      "assets/icons/5ffab.svg"
+    ]
+  },
+  {
+    "name": "组件",
+    "nodeId": "57:264",
+    "assets": [
+      "assets/icons/310f7.svg"
+    ]
+  },
+  {
+    "name": "无线AP",
+    "nodeId": "65:96",
+    "assets": [
+      "assets/icons/36702.svg"
+    ]
+  },
+  {
+    "name": "路由器",
+    "nodeId": "65:90",
+    "assets": [
+      "assets/icons/4bdf5.svg"
+    ]
+  },
+  {
+    "name": "防火墙",
+    "nodeId": "65:102",
+    "assets": [
+      "assets/icons/860f6.svg"
+    ]
+  },
+  {
+    "name": "MESH节点",
+    "nodeId": "65:108",
+    "assets": [
+      "assets/icons/f27d7.svg"
+    ]
+  },
+  {
+    "name": "网关",
+    "nodeId": "65:114",
+    "assets": [
+      "assets/icons/71c8d.svg"
+    ]
+  },
+  {
+    "name": "修复",
+    "nodeId": "65:168",
+    "assets": [
+      "assets/icons/470b5.svg"
+    ]
+  },
+  {
+    "name": "钓鱼",
+    "nodeId": "65:156",
+    "assets": [
+      "assets/icons/53d7c.svg"
+    ]
+  },
+  {
+    "name": "安全扫描",
+    "nodeId": "65:162",
+    "assets": [
+      "assets/icons/a2a9b.svg"
+    ]
+  },
+  {
+    "name": "网络攻击",
+    "nodeId": "65:174",
+    "assets": [
+      "assets/icons/a3d46.svg"
+    ]
+  },
+  {
+    "name": "病毒",
+    "nodeId": "65:181",
+    "assets": [
+      "assets/icons/2249c.svg"
+    ]
+  },
+  {
+    "name": "告警",
+    "nodeId": "65:187",
+    "assets": [
+      "assets/icons/27065.svg"
+    ]
+  },
+  {
+    "name": "复制",
+    "nodeId": "39:1899",
+    "assets": [
+      "assets/icons/4b33a.svg"
+    ]
+  },
+  {
+    "name": "钉住",
+    "nodeId": "71:1474",
+    "assets": [
+      "assets/icons/b594d.svg"
+    ]
+  },
+  {
+    "name": "筛选",
+    "nodeId": "71:1475",
+    "assets": [
+      "assets/icons/4e4b5.svg"
+    ]
+  },
+  {
+    "name": "白天模式",
+    "nodeId": "86:380",
+    "assets": [
+      "assets/icons/2ac25.svg"
+    ]
+  },
+  {
+    "name": "黑夜模式",
+    "nodeId": "86:352",
+    "assets": [
+      "assets/icons/f620c.svg"
+    ]
+  },
+  {
+    "name": "添加",
+    "nodeId": "91:581",
+    "assets": [
+      "assets/icons/36bb5.svg"
+    ]
+  },
+  {
+    "name": "关闭",
+    "nodeId": "111:311",
+    "assets": [
+      "assets/icons/677dc.svg"
+    ]
+  },
+  {
+    "name": "勾选",
+    "nodeId": "150:3154",
+    "assets": [
+      "assets/icons/dcdb7.svg"
+    ]
+  },
+  {
+    "name": "输入框内关闭",
+    "nodeId": "161:420",
+    "assets": [
+      "assets/a4de7.svg"
+    ]
+  },
+  {
+    "name": "开始",
+    "nodeId": "209:737",
+    "assets": [
+      "assets/icons/936fe.svg"
+    ]
+  },
+  {
+    "name": "上涨",
+    "nodeId": "trend-up",
+    "assets": [
+      "assets/icons/trend-up.svg"
+    ]
+  },
+  {
+    "name": "下跌",
+    "nodeId": "trend-down",
+    "assets": [
+      "assets/icons/trend-down.svg"
+    ]
+  },
+  {
+    "name": "加载中",
+    "nodeId": "476:1731",
+    "assets": [
+      "assets/icons/d51df.svg"
+    ]
+  },
+  {
+    "name": "回到顶部",
+    "nodeId": "499:8464",
+    "assets": [
+      "assets/icons/a98b9.svg"
+    ]
+  },
+  {
+    "name": "色板",
+    "nodeId": "541:1094",
+    "assets": [
+      "assets/icons/color-palette.svg"
+    ],
+    "aliases": [
+      "调色板",
+      "调色盘",
+      "palette"
+    ]
+  },
+  {
+    "name": "密码-0",
+    "nodeId": "676:6505",
+    "assets": [
+      "assets/icons/password-0.svg"
+    ]
+  },
+  {
+    "name": "密码-1",
+    "nodeId": "676:6506",
+    "assets": [
+      "assets/icons/password-1.svg"
+    ]
+  },
+  {
+    "name": "密码-2",
+    "nodeId": "676:6507",
+    "assets": [
+      "assets/icons/password-2.svg"
+    ]
+  },
+  {
+    "name": "密码-3",
+    "nodeId": "676:6508",
+    "assets": [
+      "assets/icons/password-3.svg"
+    ]
+  },
+  {
+    "name": "密码-4",
+    "nodeId": "676:6509",
+    "assets": [
+      "assets/icons/password-4.svg"
+    ]
+  },
+  {
+    "name": "密码-5",
+    "nodeId": "676:6510",
+    "assets": [
+      "assets/icons/password-5.svg"
+    ]
+  },
+  {
+    "name": "密码-6",
+    "nodeId": "676:6511",
+    "assets": [
+      "assets/icons/password-6.svg"
+    ]
+  },
+  {
+    "name": "密码-7",
+    "nodeId": "676:6512",
+    "assets": [
+      "assets/icons/password-7.svg"
+    ]
+  },
+  {
+    "name": "密码-8",
+    "nodeId": "676:6513",
+    "assets": [
+      "assets/icons/password-8.svg"
+    ]
+  },
+  {
+    "name": "密码-9",
+    "nodeId": "676:6514",
+    "assets": [
+      "assets/icons/password-9.svg"
+    ]
+  },
+  {
+    "name": "待办",
+    "nodeId": "726:828",
+    "assets": [
+      "assets/icons/todo.svg"
+    ],
+    "aliases": [
+      "旗帜",
+      "旗子",
+      "todo"
+    ]
+  }
+]

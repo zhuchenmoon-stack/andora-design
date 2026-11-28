@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="still" width="16" height="16" viewBox="0 0 16 16" fill="none">
+  <style>
+    svg { color:var(--icon-canvas,#4e5152); }
+    .arc {
+      transform-box:view-box;
+      transform-origin:center;
+      animation:loading-turn 960ms linear infinite;
+    }
+    @keyframes loading-turn { to { transform:rotate(1turn); } }
+    svg:target .arc { animation:none; }
+    @media (prefers-color-scheme:dark) { svg { color:var(--icon-canvas,#75787b); } }
+    @media (prefers-reduced-motion:reduce) { .arc { animation:none; } }
+  </style>
+  <circle cx="8" cy="8" r="6.5" stroke="currentColor" stroke-width="1" opacity=".2"/>
+  <path class="arc" d="M8 1.5 A6.5 6.5 0 0 1 14.108 10.223" stroke="currentColor" stroke-width="1" stroke-linecap="round"/>
+</svg>

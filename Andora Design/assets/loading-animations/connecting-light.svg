@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="ldk" data-theme="light" width="500" height="500" viewBox="0 0 200 200" role="img" aria-label="正在对接中" stroke-linejoin="round" stroke-linecap="round"><defs><pattern id="ldk-hatch" width="1.6" height="4" patternUnits="userSpaceOnUse"><path d="M0.4 0V4" stroke-width="0.5" style="stroke: var(--hatch);"/></pattern><radialGradient id="ldk-fadeGrad" cx="50%" cy="56%" r="50%"><stop offset="0.5" stop-color="#fff"/><stop offset="1" stop-color="#000"/></radialGradient><mask id="ldk-fade"><rect width="200" height="200" fill="url(#ldk-fadeGrad)"/></mask></defs><style>  .ldk {
+    --top: #FFFFFF;
+    --side: #F5F5F5;       /* #0B0B0B @ 4% over white */
+    --side2: #EBEBEB;      /* second visible face */
+    --hole: #EFEFEF;
+    --stroke: #B2B2B2;
+    --ground: rgba(11, 11, 11, 0.08);
+    --hatch: rgba(11, 11, 11, 0.1);
+    --rivet: #8A8A8A;
+    --led-off: #E0E0E0;
+    --accent: #EE994A;
+    --ok: #5BB977;
+  }
+  .ldk[data-theme='dark'] {
+    --top: #161616;
+    --side: #1F1F1F;       /* #FFFFFF @ 4% over top */
+    --side2: #1A1A1A;
+    --hole: #111111;
+    --stroke: #4D4D4D;
+    --ground: rgba(255, 255, 255, 0.07);
+    --hatch: rgba(255, 255, 255, 0.08);
+    --rivet: #8A8A8A;
+    --led-off: #2E2E2E;
+  }
+  .ldk .ground path { fill: none; stroke: var(--ground); stroke-width: .5; }
+  .ldk .obj path, .ldk .obj ellipse { stroke: var(--stroke); stroke-width: .8; }
+  .ldk .top { fill: var(--top); }
+  .ldk .side { fill: var(--side); }
+  .ldk .side2 { fill: var(--side2); }
+  .ldk .hole { fill: var(--hole); }
+  .ldk .obj .rivet { fill: var(--rivet); stroke: none; }
+  .ldk .obj .slat { fill: none; stroke: var(--stroke); stroke-width: .5; opacity: .7; }
+  .ldk .obj .seam { fill: none; stroke: var(--stroke); stroke-width: .45; opacity: .4; }
+  .ldk .obj .rail { fill: none; stroke: var(--stroke); stroke-width: .45; opacity: .45; }
+  .ldk .obj .rail-tick { fill: none; stroke: var(--stroke); stroke-width: .45; opacity: .6; }
+  .ldk .obj .port-rim { fill: var(--side2); stroke-width: .55; }
+  .ldk .obj .port-shade { fill: #0B0B0B; stroke: none; opacity: .05; }
+  .ldk[data-theme='dark'] .port-shade { fill: #FFFFFF; opacity: .05; }
+  .ldk .obj .slot { fill: var(--stroke); stroke: none; opacity: .5; }
+  .ldk .obj .chase { opacity: 0; animation: chase 4s linear infinite; }
+  .ldk .obj .slot.ch { animation: slotpulse .9s ease-in-out infinite; animation-delay: var(--d); }
+  @keyframes chase { 0%, 33% { opacity: 1; } 37%, 86% { opacity: 0; } 91%, 100% { opacity: 1; } }
+  @keyframes slotpulse { 0%, 100% { opacity: .18; } 40%, 55% { opacity: 1; } }
+  .ldk .obj .live { opacity: 0; animation: live 4s cubic-bezier(.45,0,.55,1) infinite; }
+  .ldk .obj .live-rim { fill: var(--accent); stroke: none; opacity: .06; }
+  .ldk .obj .live-edge { fill: none; stroke: var(--accent); stroke-width: .7; opacity: .9; }
+  .ldk .obj .live-bar { fill: none; stroke: var(--accent); stroke-width: 1.0; }
+  .ldk .obj .grip { fill: var(--accent); stroke: none; opacity: .85; }
+  @keyframes live { 0%, 37% { opacity: 0; } 41%, 74% { opacity: 1; } 79%, 100% { opacity: 0; } }
+  .ldk .obj .arc { fill: none; stroke: var(--accent); stroke-width: 1.1; stroke-dasharray: 24 76;
+    animation: spin 2s linear infinite; }
+  .ldk .obj .ring-track { fill: none; stroke: var(--stroke); stroke-width: .45; opacity: .4; stroke-dasharray: 1.4 2.6; }
+  @keyframes spin { to { stroke-dashoffset: -100; } }
+  .ldk .obj .status { fill: var(--ok); stroke: none; animation: blink 2s ease-in-out infinite; }
+  @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
+  .ldk .led { fill: var(--led-off); animation: led 2s ease-in-out infinite; animation-delay: var(--l); }
+  @keyframes led { 0%, 100% { fill: var(--led-off); } 20%, 45% { fill: var(--accent); } 65% { fill: var(--led-off); } }
+  .ldk .plug { animation: dockplug 4s cubic-bezier(.45,0,.55,1) infinite; }
+  @keyframes dockplug {
+    0%, 4% { transform: translate(0, 0); }
+    8.5% { transform: translate(1.7px, .98px); }
+    11% { transform: translate(1.4px, .8px); }
+    36% { transform: translate(-5.29px, -3.05px); }
+    40% { transform: translate(-5.7px, -3.29px); }
+    45%, 76% { transform: translate(-5.29px, -3.05px); }
+    88%, 100% { transform: translate(0, 0); }
+  }
+  .ldk .obj .ripple { fill: none; stroke: var(--accent); stroke-width: .8; opacity: 0;
+    transform-box: fill-box; transform-origin: center;
+    animation: ripple 4s cubic-bezier(.45,0,.55,1) infinite; }
+  @keyframes ripple {
+    0%, 38% { opacity: 0; transform: scale(.35); }
+    40% { opacity: .8; transform: scale(1); }
+    52% { opacity: 0; transform: scale(3.2); }
+    100% { opacity: 0; transform: scale(.35); }
+  }
+  /* content on the console top uses a finer hairline */
+  .ldk .obj .fine path, .ldk .obj .fine ellipse { stroke-width: .45; }
+  .ldk * { transition: fill .3s ease, stroke .3s ease; }
+  @media (prefers-reduced-motion: reduce) {
+    .ldk * { animation: none !important; }
+    .ldk .plug { transform: translate(-5.29px, -3.05px); }
+    .ldk .obj .live { opacity: 1; }
+    .ldk .obj .chase, .ldk .obj .ripple { opacity: 0; }
+  }
+</style><g class="ground" mask="url(#ldr-fade)"><path d="M34.27 118.45L58.17 132.25L44.23 140.30L20.33 126.50Z" fill="url(#ldr-hatch)" style="stroke: none;"/><path d="M157.76 125.35L171.71 133.40L145.81 148.35L131.87 140.30Z" fill="url(#ldr-hatch)" style="stroke: none;"/><path d="M100.00 78.20L163.74 115.00L100.00 151.80L36.26 115.00Z"/><g><path d="M153.78 42.55L-25.49 146.05"/><path d="M46.22 42.55L225.49 146.05"/></g><g><path d="M225.49 83.95L46.22 187.45"/><path d="M-25.49 83.95L153.78 187.45"/></g></g><g class="obj"><path class="side" d="M47.14 97.75L47.28 98.54L47.68 99.31L48.33 100.01L49.21 100.63L95.02 127.07L96.09 127.58L97.31 127.96L98.63 128.19L100.00 128.27L101.37 128.19L102.69 127.96L103.91 127.58L104.98 127.07L150.79 100.63L151.67 100.01L152.32 99.31L152.72 98.54L152.86 97.75L152.86 115.00L152.72 115.79L152.32 116.56L151.67 117.26L150.79 117.88L104.98 144.32L103.91 144.83L102.69 145.21L101.37 145.44L100.00 145.52L98.63 145.44L97.31 145.21L96.09 144.83L95.02 144.32L49.21 117.88L48.33 117.26L47.68 116.56L47.28 115.79L47.14 115.00Z"/><path class="top" d="M150.79 94.88L151.67 95.49L152.32 96.19L152.72 96.96L152.86 97.75L152.72 98.54L152.32 99.31L151.67 100.01L150.79 100.63L104.98 127.07L103.91 127.58L102.69 127.96L101.37 128.19L100.00 128.27L98.63 128.19L97.31 127.96L96.09 127.58L95.02 127.07L49.21 100.63L48.33 100.01L47.68 99.31L47.28 98.54L47.14 97.75L47.28 96.96L47.68 96.19L48.33 95.49L49.21 94.88L95.02 68.42L96.09 67.92L97.31 67.54L98.63 67.31L100.00 67.23L101.37 67.31L102.69 67.54L103.91 67.92L104.98 68.42Z"/><path class="rivet" d="M99.20 71.07L100.80 71.07L100.80 71.99L99.20 71.99Z"/><path class="rivet" d="M53.79 97.29L55.38 97.29L55.38 98.21L53.79 98.21Z"/><path class="rivet" d="M99.20 123.51L100.80 123.51L100.80 124.43L99.20 124.43Z"/><ellipse class="status" cx="145.41437217445596" cy="97.75" rx="1.5492454999999998" ry="0.8944814999999999"/><path class="slat" d="M85.06 130.81L85.96 127.36"/><path class="slat" d="M86.46 131.62L87.35 128.17"/><path class="slat" d="M87.85 132.42L88.75 128.97"/><path class="slat" d="M89.24 133.23L90.14 129.78"/><path class="slat" d="M90.64 134.03L91.53 130.58"/><path class="slat" d="M92.03 134.84L92.93 131.39"/><circle class="led" cx="107.96743371481683" cy="133.975" r="0.8" style="--l: 0s;"/><circle class="led" cx="109.95929214352104" cy="132.825" r="0.8" style="--l: 0.12s;"/><circle class="led" cx="111.95115057222526" cy="131.675" r="0.8" style="--l: 0.24s;"/><circle class="led" cx="113.94300900092946" cy="130.525" r="0.8" style="--l: 0.36s;"/><circle class="led" cx="115.93486742963367" cy="129.375" r="0.8" style="--l: 0.48s;"/><g class="fine"><path class="rail" d="M91.28 96.38L121.41 113.77"/><path class="rail" d="M97.62 92.71L127.75 110.11"/><path class="rail-tick" d="M92.44 98.15L94.34 97.05"/><path class="rail-tick" d="M98.78 94.48L100.69 93.39"/><g class="plug"><g class="pins"><path class="top" d="M100.32 98.25L101.80 97.40L95.45 93.73L93.97 94.59Z"/><path class="side2" d="M100.32 98.25L93.97 94.59L93.97 96.19L100.32 99.85Z"/><path class="top" d="M103.49 96.42L104.97 95.56L98.63 91.90L97.15 92.76Z"/><path class="side2" d="M103.49 96.42L97.15 92.76L97.15 94.36L103.49 98.02Z"/><path class="top" d="M106.66 94.59L108.14 93.73L101.80 90.07L100.32 90.93Z"/><path class="side2" d="M106.66 94.59L100.32 90.93L100.32 92.53L106.66 96.19Z"/></g></g><g class="sock"><path class="side2" d="M83.08 90.69L104.23 78.48L104.23 87.98L83.08 100.19Z"/><path class="side" d="M71.46 83.98L83.08 90.69L83.08 100.19L71.46 93.48Z"/><path class="top" d="M71.46 83.98L92.60 71.77L104.23 78.48L83.08 90.69Z"/><path class="port-rim" d="M85.20 90.67L102.11 80.90L102.11 87.70L85.20 97.47Z"/><path class="hole" d="M85.99 90.51L101.32 81.66L101.32 87.86L85.99 96.71Z"/><path class="port-shade" d="M85.99 90.51L101.32 81.66L101.32 82.46L85.99 91.31Z"/><g class="chase"><path class="slot ch" d="M89.96 89.82L91.01 89.21L91.01 93.41L89.96 94.02Z" style="--d:0.00s"/><path class="slot ch" d="M93.13 87.99L94.19 87.38L94.19 91.58L93.13 92.19Z" style="--d:0.16s"/><path class="slot ch" d="M96.30 86.16L97.36 85.55L97.36 89.75L96.30 90.36Z" style="--d:0.32s"/></g><ellipse class="ring-track" cx="85.73" cy="81.54" rx="4.11" ry="2.37"/><ellipse class="arc" pathLength="100" cx="85.73" cy="81.54" rx="4.11" ry="2.37"/><ellipse class="status" cx="96.56" cy="78.03" rx="1.55" ry=".89"/></g><ellipse class="ripple" cx="93.66" cy="94.09" rx="3.2" ry="1.85"/><g class="live"><path class="live-rim" d="M85.73 90.47L101.59 81.31L101.59 87.91L85.73 97.07Z"/><path class="live-edge" d="M85.99 90.51L101.32 81.66L101.32 87.86L85.99 96.71Z"/><path class="live-bar" d="M86.04 88.86L101.06 80.19"/></g><g class="plug"><g class="body"><path class="side2" d="M103.17 99.66L111.63 94.78L111.63 99.58L103.17 104.46Z"/><path class="side" d="M99.74 97.68L103.17 99.66L103.17 104.46L99.74 102.48Z"/><path class="top" d="M99.74 97.68L108.19 92.80L111.63 94.78L103.17 99.66Z"/><path class="side2" d="M111.63 105.39L124.32 98.06L124.32 104.46L111.63 111.79Z"/><path class="side" d="M101.06 99.29L111.63 105.39L111.63 111.79L101.06 105.69Z"/><path class="top" d="M101.06 99.29L113.74 91.96L124.32 98.06L111.63 105.39Z"/><path class="grip" d="M104.49 98.52L112.42 93.94L113.37 94.49L105.44 99.07Z"/><path class="seam" d="M111.47 102.55L119.40 97.97L120.35 98.52L112.42 103.10Z"/><path class="slat" d="M115.07 105.21L115.07 108.21"/><path class="slat" d="M117.97 103.53L117.97 106.53"/><path class="slat" d="M120.88 101.85L120.88 104.85"/></g></g></g></g></svg>

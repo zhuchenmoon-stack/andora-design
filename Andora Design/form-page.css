@@ -1,0 +1,88 @@
+/* Figma 349:1520. The shared controls size each row independently. */
+.form-page { container-type:inline-size; display:grid; justify-items:center; gap:var(--space-24); min-width:0; }
+.form-example {
+  --form-label-width:84px;
+  --form-column-gap:var(--space-16);
+  --form-fields-width:596px;
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  gap:var(--space-24);
+  width:min(612px,100%);
+  min-width:0;
+}
+.form-example-fields { display:grid; justify-self:center; gap:var(--space-16); width:min(var(--form-fields-width),100%); min-width:0; }
+.form-example-row { display:grid; grid-template-columns:var(--form-label-width) minmax(0,1fr); align-items:start; gap:var(--form-column-gap); }
+.form-example-label {
+  display:block;
+  padding-block:9px;
+  color:var(--text-secondary);
+  line-height:var(--line-height-14);
+  text-align:end;
+  overflow-wrap:anywhere;
+}
+.form-example-required { color:var(--red); }
+.form-example-control { min-width:0; }
+.form-example-control > .catalogue-field { width:100%; }
+.form-example-directory,.form-example-switch { display:flex; align-items:center; min-height:32px; }
+.form-example-directory { gap:var(--space-8); }
+.form-example-directory .ds-select { flex:1; min-width:0; }
+.form-example-choices { min-height:32px; padding-block:var(--space-8); gap:var(--space-8) var(--space-16); }
+.form-example-choices .choice-control { max-width:100%; }
+.form-example-switch { gap:var(--space-4); }
+.form-example-switch label { cursor:pointer; }
+.form-example-hint { margin:0 0 0 calc(32px + var(--space-4)); color:var(--text-secondary); line-height:var(--line-height-22); }
+.form-example .ds-steps-actions {
+  flex-wrap:wrap;
+  justify-content:flex-start;
+  padding-inline-start:calc(max(0px,(100% - var(--form-fields-width)) / 2) + var(--form-label-width) + var(--form-column-gap));
+}
+@container (width < 560px) {
+  .form-example-row { grid-template-columns:minmax(0,1fr); gap:var(--space-8); }
+  .form-example-label { padding-block:0; text-align:start; }
+  .form-example .ds-steps-actions { padding-inline-start:0; }
+}
+
+/* Figma 656:4027 and 656:4476 share form fields and have independent grid layouts. */
+.grid-form-preview { container:grid-form / inline-size; width:100%; min-width:0; }
+.grid-form-preview-panel { width:100%; min-width:0; }
+.ds-grid-form { display:grid; width:100%; min-width:0; margin-inline:auto; align-items:start; gap:var(--space-16); }
+.ds-grid-form .form-example-label { padding:0; }
+.ds-grid-form .ds-file-upload { width:100%; }
+.form-example-input-stack { display:flex; flex-direction:column; min-width:0; }
+.form-example-input-stack > .catalogue-field { width:100%; }
+.form-example-input-stack > .field:has(input[aria-invalid="true"]) { box-shadow:0 0 2px var(--red); }
+.form-example-error {
+  margin:0; color:var(--red); font-size:var(--font-size-12); line-height:1.5;
+  overflow-wrap:anywhere;
+}
+.ds-grid-form[data-form-layout="left"] {
+  max-width:715px;
+  grid-template-columns:132px minmax(0,1fr);
+  column-gap:var(--space-12);
+}
+.ds-grid-form[data-form-layout="left"] > .form-example-row { display:contents; }
+.ds-grid-form[data-form-layout="left"] .form-example-label { line-height:32px; }
+.ds-grid-form[data-form-layout="left"] > .ds-steps-actions { grid-column:2; justify-content:flex-start; flex-wrap:wrap; }
+.ds-grid-form[data-form-layout="top"] { max-width:1007px; grid-template-columns:repeat(2,minmax(0,1fr)); }
+.ds-grid-form[data-form-layout="top"] > .form-example-row {
+  grid-template-columns:minmax(0,1fr);
+  gap:var(--space-4);
+  min-width:0;
+}
+.ds-grid-form[data-form-layout="top"] .form-example-label {
+  text-align:start;
+  line-height:var(--line-height-22);
+}
+.ds-grid-form .form-example-row-wide { grid-column:1 / -1; }
+.ds-grid-form .form-example-heading { display:flex; align-items:center; justify-content:space-between; gap:var(--space-8); }
+
+@container grid-form (width < 720px) {
+  .ds-grid-form[data-form-layout="top"] { grid-template-columns:minmax(0,1fr); }
+}
+
+@container grid-form (width < 560px) {
+  .ds-grid-form[data-form-layout="left"] { grid-template-columns:minmax(0,1fr); }
+  .ds-grid-form[data-form-layout="left"] > .form-example-row { display:grid; }
+  .ds-grid-form[data-form-layout="left"] .form-example-label { line-height:var(--line-height-22); }
+  .ds-grid-form[data-form-layout="left"] > .ds-steps-actions { grid-column:1; }
+}

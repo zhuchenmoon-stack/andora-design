@@ -1,0 +1,26 @@
+{
+  "sourceFile": "FiJx6H7tTUkjU6tzgEBIR4",
+  "componentNode": "542:2352",
+  "formInstance": "349:2764",
+  "date": "2026-11-21",
+  "changes": [
+    "当前步骤复用数据卡片表层，并使用品牌蓝背景与白色半粗文字",
+    "当前步骤隐藏图标且左右留白均为24px",
+    "待进行步骤使用原稿双箭头并旋转-90度，颜色引用 --icon-input",
+    "已完成步骤保留原稿勾选",
+    "复用renderSteps与wireSteps同步组件库和表单页"
+  ],
+  "assets": {
+    "pending": "assets/steps/3dbe3.svg",
+    "complete": "assets/steps/64b0e.svg"
+  },
+  "verification": [
+    "深浅主题的首步、第二步和末步截图对照",
+    "所有可见图标为原始16x16",
+    "步骤条高度36px",
+    "首步不显示上一步",
+    "表单校验阻止空值前进、填写后可前进返回",
+    "返回保留字段值",
+    "窄窗口自动滚动展示当前步骤"
+  ]
+}

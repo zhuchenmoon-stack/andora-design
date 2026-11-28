@@ -1,0 +1,20 @@
+{
+  "date": "2026-10-30",
+  "scope": "local HTML design system",
+  "checks": {
+    "javascriptSyntax": "passed",
+    "sevenComponentSections": true,
+    "originalStaticExamplesInertCount": 27,
+    "brokenImages": 0,
+    "threeStateButtons": "passed",
+    "typingAndSimulatedRunAndReturn": "passed",
+    "searchFindsAiSection": "passed",
+    "topbarTypingAndCloseReset": "passed",
+    "pausedTypingFace": "translate(7 -1)",
+    "darkAndLightVisualInspection": "passed",
+    "browserConsoleErrors": [],
+    "searchReopenRestoresTyping": "passed",
+    "originalTabSelection": "passed"
+  },
+  "figmaModified": false
+}

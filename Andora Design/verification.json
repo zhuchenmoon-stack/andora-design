@@ -1,0 +1,2632 @@
+{
+  "date": "2026-10-29",
+  "reference": "Figma 79:387",
+  "geometry": {
+    "sidebar": 196,
+    "panels": [
+      [
+        "input",
+        212,
+        96,
+        1212,
+        132
+      ],
+      [
+        "search",
+        212,
+        244,
+        1212,
+        132
+      ],
+      [
+        "number",
+        212,
+        392,
+        1212,
+        132
+      ],
+      [
+        "buttons",
+        212,
+        540,
+        1212,
+        510
+      ],
+      [
+        "tags",
+        212,
+        1066,
+        1212,
+        118
+      ],
+      [
+        "tabs",
+        212,
+        1200,
+        1212,
+        132
+      ]
+    ],
+    "firstTab": 432
+  },
+  "checks": [
+    {
+      "name": "原稿六个区块的位置和尺寸",
+      "passed": true
+    },
+    {
+      "name": "侧栏宽度196px及选项卡整组位置",
+      "passed": true
+    },
+    {
+      "name": "输入框可编辑",
+      "passed": true
+    },
+    {
+      "name": "真实聚焦使用品牌描边",
+      "passed": true
+    },
+    {
+      "name": "真实悬停使用悬停描边",
+      "passed": true
+    },
+    {
+      "name": "数字增加",
+      "passed": true
+    },
+    {
+      "name": "数字减少",
+      "passed": true
+    },
+    {
+      "name": "数字下限为0",
+      "passed": true
+    },
+    {
+      "name": "选项卡点击切换",
+      "passed": true
+    },
+    {
+      "name": "选项卡键盘切换",
+      "passed": true
+    },
+    {
+      "name": "禁用按钮不可点击",
+      "passed": true
+    },
+    {
+      "name": "按钮点击产生反馈",
+      "passed": true
+    },
+    {
+      "name": "按钮随内容伸展",
+      "passed": true
+    },
+    {
+      "name": "标签随内容伸展",
+      "passed": true
+    },
+    {
+      "name": "选项卡随内容伸展",
+      "passed": true
+    },
+    {
+      "name": "浅色主题使用原始变量",
+      "passed": true
+    },
+    {
+      "name": "深色主题使用原始变量",
+      "passed": true
+    },
+    {
+      "name": "目录收起不改变侧栏宽度",
+      "passed": true
+    },
+    {
+      "name": "组件搜索过滤",
+      "passed": true
+    },
+    {
+      "name": "搜索跳转并关闭弹层",
+      "passed": true
+    },
+    {
+      "name": "窗口1024px侧栏固定且无横向溢出",
+      "passed": true
+    },
+    {
+      "name": "窗口1440px侧栏固定且无横向溢出",
+      "passed": true
+    },
+    {
+      "name": "窗口1920px侧栏固定且无横向溢出",
+      "passed": true
+    },
+    {
+      "name": "index.html?theme=dark 资源完整加载",
+      "passed": true
+    },
+    {
+      "name": "icons.html 资源完整加载",
+      "passed": true
+    },
+    {
+      "name": "tokens.html 资源完整加载",
+      "passed": true
+    },
+    {
+      "name": "31个原始颜色token",
+      "passed": true
+    },
+    {
+      "name": "81个原始图标",
+      "passed": true
+    },
+    {
+      "name": "无脚本错误",
+      "passed": true
+    }
+  ],
+  "errors": [],
+  "assetResults": [
+    {
+      "route": "index.html?theme=dark",
+      "assets": [
+        {
+          "file": "assets/6c2cc.svg",
+          "loaded": true,
+          "width": 15,
+          "height": 13
+        },
+        {
+          "file": "assets/f8c91.svg",
+          "loaded": true,
+          "width": 16,
+          "height": 16
+        },
+        {
+          "file": "assets/9f8d3.svg",
+          "loaded": true,
+          "width": 15,
+          "height": 15
+        },
+        {
+          "file": "assets/d1175.svg",
+          "loaded": true,
+          "width": 16,
+          "height": 16
+        },
+        {
+          "file": "assets/96994.svg",
+          "loaded": true,
+          "width": 14.9375,
+          "height": 14.96875
+        },
+        {
+          "file": "assets/18266.svg",
+          "loaded": true,
+          "width": 16,
+          "height": 16
+        },
+        {
+          "file": "assets/2d9da.svg",
+          "loaded": true,
+          "width": 15,
+          "height": 15
+        },
+        {
+          "file": "assets/e7fde.svg",
+          "loaded": true,
+          "width": 13.140625,
+          "height": 14.96875
+        },
+        {
+          "file": "assets/aa647.svg",
+          "loaded": true,
+          "width": 15,
+          "height": 13
+        },
+        {
+          "file": "assets/15bb9.svg",
+          "loaded": true,
+          "width": 19.984375,
+          "height": 19.78125
+        },
+        {
+          "file": "assets/888e4.svg",
+          "loaded": true,
+          "width": 20.484375,
+          "height": 20.28125
+        },
+        {
+          "file": "assets/0b9eb.svg",
+          "loaded": true,
+          "width": 8.140625,
+          "height": 6.890625
+        },
+        {
+          "file": "assets/fcc0b.svg",
+          "loaded": true,
+          "width": 12,
+          "height": 12
+        },
+        {
+          "file": "assets/32ca7.svg",
+          "loaded": true,
+          "width": 18.484375,
+          "height": 18.484375
+        },
+        {
+          "file": "assets/fc1c8.svg",
+          "loaded": true,
+          "width": 16.9375,
+          "height": 19.75
+        },
+        {
+          "file": "assets/84c89.svg",
+          "loaded": true,
+          "width": 28,
+          "height": 28
+        },
+        {
+          "file": "assets/6b2be.svg",
+          "loaded": true,
+          "width": 13.25,
+          "height": 13.25
+        },
+        {
+          "file": "assets/6b2be.svg",
+          "loaded": true,
+          "width": 13.25,
+          "height": 13.25
+        },
+        {
+          "file": "assets/6b2be.svg",
+          "loaded": true,
+          "width": 13.25,
+          "height": 13.25
+        },
+        {
+          "file": "assets/6b2be.svg",
+          "loaded": true,
+          "width": 13.25,
+          "height": 13.25
+        },
+        {
+          "file": "assets/99a27.svg",
+          "loaded": true,
+          "width": 17,
+          "height": 16.5
+        },
+        {
+          "file": "assets/99109.svg",
+          "loaded": true,
+          "width": 17,
+          "height": 16.5
+        },
+        {
+          "file": "assets/99a27.svg",
+          "loaded": true,
+          "width": 17,
+          "height": 16.5
+        },
+        {
+          "file": "assets/99109.svg",
+          "loaded": true,
+          "width": 17,
+          "height": 16.5
+        },
+        {
+          "file": "assets/f4a4e.svg",
+          "loaded": true,
+          "width": 17,
+          "height": 16.5
+        },
+        {
+          "file": "assets/99109.svg",
+          "loaded": true,
+          "width": 17,
+          "height": 16.5
+        },
+        {
+          "file": "assets/99a27.svg",
+          "loaded": true,
+          "width": 17,
+          "height": 16.5
+        },
+        {
+          "file": "assets/99109.svg",
+          "loaded": true,
+          "width": 17,
+          "height": 16.5
+        },
+        {
+          "file": "assets/8413b.svg",
+          "loaded": true,
+          "width": 16,
+          "height": 16
+        },
+        {
+          "file": "assets/8413b.svg",
+          "loaded": true,
+          "width": 16,
+          "height": 16
+        },
+        {
+          "file": "assets/8413b.svg",
+          "loaded": true,
+          "width": 16,
+          "height": 16
+        },
+        {
+          "file": "assets/90237.svg",
+          "loaded": true,
+          "width": 16,
+          "height": 16
+        },
+        {
+          "file": "assets/90237.svg",
+          "loaded": true,
+          "width": 16,
+          "height": 16
+        },
+        {
+          "file": "assets/90237.svg",
+          "loaded": true,
+          "width": 16,
+          "height": 16
+        },
+        {
+          "file": "assets/7350e.svg",
+          "loaded": true,
+          "width": 12,
+          "height": 12
+        },
+        {
+          "file": "assets/7350e.svg",
+          "loaded": true,
+          "width": 12,
+          "height": 12
+        },
+        {
+          "file": "assets/8028e.svg",
+          "loaded": true,
+          "width": 12,
+          "height": 12
+        },
+        {
+          "file": "assets/6c2cc.svg",
+          "loaded": true,
+          "width": 15,
+          "height": 13
+        },
+        {
+          "file": "assets/f4646.svg",
+          "loaded": true,
+          "width": 15,
+          "height": 13
+        },
+        {
+          "file": "assets/32ca7.svg",
+          "loaded": true,
+          "width": 18.484375,
+          "height": 18.484375
+        },
+        {
+          "file": "assets/aa1c6.svg",
+          "loaded": true,
+          "width": 18.484375,
+          "height": 18.484375
+        }
+      ]
+    },
+    {
+      "route": "icons.html",
+      "assets": [
+        {
+          "file": "assets/icons/45fc9.svg",
+          "loaded": true,
+          "width": 37,
+          "height": 37
+        },
+        {
+          "file": "assets/icons/45fc9.svg",
+          "loaded": true,
+          "width": 37,
+          "height": 37
+        },
+        {
+          "file": "assets/icons/45fc9.svg",
+          "loaded": true,
+          "width": 37,
+          "height": 37
+        },
+        {
+          "file": "assets/icons/45fc9.svg",
+          "loaded": true,
+          "width": 37,
+          "height": 37
+        },
+        {
+          "file": "assets/icons/45fc9.svg",
+          "loaded": true,
+          "width": 37,
+          "height": 37
+        },
+        {
+          "file": "assets/icons/45fc9.svg",
+          "loaded": true,
+          "width": 37,
+          "height": 37
+        },
+        {
+          "file": "assets/icons/45fc9.svg",
+          "loaded": true,
+          "width": 37,
+          "height": 37
+        },
+        {
+          "file": "assets/icons/45fc9.svg",
+          "loaded": true,
+          "width": 37,
+          "height": 37
+        },
+        {
+          "file": "assets/icons/45fc9.svg",
+          "loaded": true,
+          "width": 37,
+          "height": 37
+        },
+        {
+          "file": "assets/icons/45fc9.svg",
+          "loaded": true,
+          "width": 37,
+          "height": 37
+        },
+        {
+          "file": "assets/icons/45fc9.svg",
+          "loaded": true,
+          "width": 37,
+          "height": 37
+        },
+        {
+          "file": "assets/icons/45fc9.svg",
+          "loaded": true,
+          "width": 37,
+          "height": 37
+        },
+        {
+          "file": "assets/icons/45fc9.svg",
+          "loaded": true,
+          "width": 37,
+          "height": 37
+        },
+        {
+          "file": "assets/icons/45fc9.svg",
+          "loaded": true,
+          "width": 37,
+          "height": 37
+        },
+        {
+          "file": "assets/icons/45fc9.svg",
+          "loaded": true,
+          "width": 37,
+          "height": 37
+        },
+        {
+          "file": "assets/icons/45fc9.svg",
+          "loaded": true,
+          "width": 37,
+          "height": 37
+        },
+        {
+          "file": "assets/icons/45fc9.svg",
+          "loaded": true,
+          "width": 37,
+          "height": 37
+        },
+        {
+          "file": "assets/icons/45fc9.svg",
+          "loaded": true,
+          "width": 37,
+          "height": 37
+        },
+        {
+          "file": "assets/icons/45fc9.svg",
+          "loaded": true,
+          "width": 37,
+          "height": 37
+        },
+        {
+          "file": "assets/icons/45fc9.svg",
+          "loaded": true,
+          "width": 37,
+          "height": 37
+        },
+        {
+          "file": "assets/icons/45fc9.svg",
+          "loaded": true,
+          "width": 37,
+          "height": 37
+        },
+        {
+          "file": "assets/icons/45fc9.svg",
+          "loaded": true,
+          "width": 37,
+          "height": 37
+        },
+        {
+          "file": "assets/icons/45fc9.svg",
+          "loaded": true,
+          "width": 37,
+          "height": 37
+        },
+        {
+          "file": "assets/icons/45fc9.svg",
+          "loaded": true,
+          "width": 37,
+          "height": 37
+        },
+        {
+          "file": "assets/icons/45fc9.svg",
+          "loaded": true,
+          "width": 37,
+          "height": 37
+        },
+        {
+          "file": "assets/icons/45fc9.svg",
+          "loaded": true,
+          "width": 37,
+          "height": 37
+        },
+        {
+          "file": "assets/icons/45fc9.svg",
+          "loaded": true,
+          "width": 37,
+          "height": 37
+        },
+        {
+          "file": "assets/icons/45fc9.svg",
+          "loaded": true,
+          "width": 37,
+          "height": 37
+        },
+        {
+          "file": "assets/icons/45fc9.svg",
+          "loaded": true,
+          "width": 37,
+          "height": 37
+        },
+        {
+          "file": "assets/icons/45fc9.svg",
+          "loaded": true,
+          "width": 37,
+          "height": 37
+        },
+        {
+          "file": "assets/icons/45fc9.svg",
+          "loaded": true,
+          "width": 37,
+          "height": 37
+        },
+        {
+          "file": "assets/icons/45fc9.svg",
+          "loaded": true,
+          "width": 37,
+          "height": 37
+        },
+        {
+          "file": "assets/icons/45fc9.svg",
+          "loaded": true,
+          "width": 37,
+          "height": 37
+        },
+        {
+          "file": "assets/icons/45fc9.svg",
+          "loaded": true,
+          "width": 37,
+          "height": 37
+        },
+        {
+          "file": "assets/icons/45fc9.svg",
+          "loaded": true,
+          "width": 37,
+          "height": 37
+        },
+        {
+          "file": "assets/icons/45fc9.svg",
+          "loaded": true,
+          "width": 37,
+          "height": 37
+        },
+        {
+          "file": "assets/icons/45fc9.svg",
+          "loaded": true,
+          "width": 37,
+          "height": 37
+        },
+        {
+          "file": "assets/icons/45fc9.svg",
+          "loaded": true,
+          "width": 37,
+          "height": 37
+        },
+        {
+          "file": "assets/icons/45fc9.svg",
+          "loaded": true,
+          "width": 37,
+          "height": 37
+        },
+        {
+          "file": "assets/icons/45fc9.svg",
+          "loaded": true,
+          "width": 37,
+          "height": 37
+        },
+        {
+          "file": "assets/icons/45fc9.svg",
+          "loaded": true,
+          "width": 37,
+          "height": 37
+        },
+        {
+          "file": "assets/icons/45fc9.svg",
+          "loaded": true,
+          "width": 37,
+          "height": 37
+        },
+        {
+          "file": "assets/icons/45fc9.svg",
+          "loaded": true,
+          "width": 37,
+          "height": 37
+        },
+        {
+          "file": "assets/icons/45fc9.svg",
+          "loaded": true,
+          "width": 37,
+          "height": 37
+        },
+        {
+          "file": "assets/icons/45fc9.svg",
+          "loaded": true,
+          "width": 37,
+          "height": 37
+        },
+        {
+          "file": "assets/icons/45fc9.svg",
+          "loaded": true,
+          "width": 37,
+          "height": 37
+        },
+        {
+          "file": "assets/icons/45fc9.svg",
+          "loaded": true,
+          "width": 37,
+          "height": 37
+        },
+        {
+          "file": "assets/icons/45fc9.svg",
+          "loaded": true,
+          "width": 37,
+          "height": 37
+        },
+        {
+          "file": "assets/icons/45fc9.svg",
+          "loaded": true,
+          "width": 37,
+          "height": 37
+        },
+        {
+          "file": "assets/icons/45fc9.svg",
+          "loaded": true,
+          "width": 37,
+          "height": 37
+        },
+        {
+          "file": "assets/icons/45fc9.svg",
+          "loaded": true,
+          "width": 37,
+          "height": 37
+        },
+        {
+          "file": "assets/icons/45fc9.svg",
+          "loaded": true,
+          "width": 37,
+          "height": 37
+        },
+        {
+          "file": "assets/icons/45fc9.svg",
+          "loaded": true,
+          "width": 37,
+          "height": 37
+        },
+        {
+          "file": "assets/icons/45fc9.svg",
+          "loaded": true,
+          "width": 37,
+          "height": 37
+        },
+        {
+          "file": "assets/icons/45fc9.svg",
+          "loaded": true,
+          "width": 37,
+          "height": 37
+        },
+        {
+          "file": "assets/icons/45fc9.svg",
+          "loaded": true,
+          "width": 37,
+          "height": 37
+        },
+        {
+          "file": "assets/icons/45fc9.svg",
+          "loaded": true,
+          "width": 37,
+          "height": 37
+        },
+        {
+          "file": "assets/icons/45fc9.svg",
+          "loaded": true,
+          "width": 37,
+          "height": 37
+        },
+        {
+          "file": "assets/icons/45fc9.svg",
+          "loaded": true,
+          "width": 37,
+          "height": 37
+        },
+        {
+          "file": "assets/icons/45fc9.svg",
+          "loaded": true,
+          "width": 37,
+          "height": 37
+        },
+        {
+          "file": "assets/icons/45fc9.svg",
+          "loaded": true,
+          "width": 37,
+          "height": 37
+        },
+        {
+          "file": "assets/icons/45fc9.svg",
+          "loaded": true,
+          "width": 37,
+          "height": 37
+        },
+        {
+          "file": "assets/icons/45fc9.svg",
+          "loaded": true,
+          "width": 37,
+          "height": 37
+        },
+        {
+          "file": "assets/icons/45fc9.svg",
+          "loaded": true,
+          "width": 37,
+          "height": 37
+        },
+        {
+          "file": "assets/icons/45fc9.svg",
+          "loaded": true,
+          "width": 37,
+          "height": 37
+        },
+        {
+          "file": "assets/icons/45fc9.svg",
+          "loaded": true,
+          "width": 37,
+          "height": 37
+        },
+        {
+          "file": "assets/icons/45fc9.svg",
+          "loaded": true,
+          "width": 37,
+          "height": 37
+        },
+        {
+          "file": "assets/icons/45fc9.svg",
+          "loaded": true,
+          "width": 37,
+          "height": 37
+        },
+        {
+          "file": "assets/icons/45fc9.svg",
+          "loaded": true,
+          "width": 37,
+          "height": 37
+        },
+        {
+          "file": "assets/icons/fa130.svg",
+          "loaded": true,
+          "width": 16,
+          "height": 16
+        },
+        {
+          "file": "assets/icons/45fc9.svg",
+          "loaded": true,
+          "width": 37,
+          "height": 37
+        },
+        {
+          "file": "assets/icons/45fc9.svg",
+          "loaded": true,
+          "width": 37,
+          "height": 37
+        },
+        {
+          "file": "assets/icons/45fc9.svg",
+          "loaded": true,
+          "width": 37,
+          "height": 37
+        },
+        {
+          "file": "assets/icons/45fc9.svg",
+          "loaded": true,
+          "width": 37,
+          "height": 37
+        },
+        {
+          "file": "assets/icons/45fc9.svg",
+          "loaded": true,
+          "width": 37,
+          "height": 37
+        },
+        {
+          "file": "assets/icons/45fc9.svg",
+          "loaded": true,
+          "width": 37,
+          "height": 37
+        },
+        {
+          "file": "assets/icons/45fc9.svg",
+          "loaded": true,
+          "width": 37,
+          "height": 37
+        },
+        {
+          "file": "assets/icons/45fc9.svg",
+          "loaded": true,
+          "width": 37,
+          "height": 37
+        },
+        {
+          "file": "assets/icons/45fc9.svg",
+          "loaded": true,
+          "width": 37,
+          "height": 37
+        },
+        {
+          "file": "assets/icons/45fc9.svg",
+          "loaded": true,
+          "width": 37,
+          "height": 37
+        },
+        {
+          "file": "assets/icons/45fc9.svg",
+          "loaded": true,
+          "width": 37,
+          "height": 37
+        },
+        {
+          "file": "assets/icons/45fc9.svg",
+          "loaded": true,
+          "width": 37,
+          "height": 37
+        },
+        {
+          "file": "assets/icons/d13d7.svg",
+          "loaded": true,
+          "width": 16,
+          "height": 16
+        },
+        {
+          "file": "assets/icons/0f0cc.svg",
+          "loaded": true,
+          "width": 15,
+          "height": 15
+        },
+        {
+          "file": "assets/icons/4d7fb.svg",
+          "loaded": true,
+          "width": 15,
+          "height": 15
+        },
+        {
+          "file": "assets/icons/9f8d3.svg",
+          "loaded": true,
+          "width": 15,
+          "height": 15
+        },
+        {
+          "file": "assets/icons/9ae46.svg",
+          "loaded": true,
+          "width": 14.9375,
+          "height": 14.984375
+        },
+        {
+          "file": "assets/icons/78ae9.svg",
+          "loaded": true,
+          "width": 16,
+          "height": 16
+        },
+        {
+          "file": "assets/icons/d43db.svg",
+          "loaded": true,
+          "width": 16,
+          "height": 16
+        },
+        {
+          "file": "assets/icons/562e7.svg",
+          "loaded": true,
+          "width": 15,
+          "height": 13
+        },
+        {
+          "file": "assets/icons/9a6c8.svg",
+          "loaded": true,
+          "width": 15,
+          "height": 13
+        },
+        {
+          "file": "assets/icons/e5b5c.svg",
+          "loaded": true,
+          "width": 16,
+          "height": 16
+        },
+        {
+          "file": "assets/icons/0a5b1.svg",
+          "loaded": true,
+          "width": 15,
+          "height": 15
+        },
+        {
+          "file": "assets/icons/3bf39.svg",
+          "loaded": true,
+          "width": 13.140625,
+          "height": 15
+        },
+        {
+          "file": "assets/icons/ad2d5.svg",
+          "loaded": true,
+          "width": 15,
+          "height": 13
+        },
+        {
+          "file": "assets/icons/98fe0.svg",
+          "loaded": true,
+          "width": 15,
+          "height": 15
+        },
+        {
+          "file": "assets/icons/6f0ea.svg",
+          "loaded": true,
+          "width": 16,
+          "height": 16
+        },
+        {
+          "file": "assets/icons/90a0f.svg",
+          "loaded": true,
+          "width": 16,
+          "height": 16
+        },
+        {
+          "file": "assets/icons/4b90a.svg",
+          "loaded": true,
+          "width": 16,
+          "height": 16
+        },
+        {
+          "file": "assets/icons/52aa9.svg",
+          "loaded": true,
+          "width": 16,
+          "height": 16
+        },
+        {
+          "file": "assets/icons/13017.svg",
+          "loaded": true,
+          "width": 16,
+          "height": 16
+        },
+        {
+          "file": "assets/icons/64e67.svg",
+          "loaded": true,
+          "width": 15,
+          "height": 15
+        },
+        {
+          "file": "assets/icons/57504.svg",
+          "loaded": true,
+          "width": 16,
+          "height": 16
+        },
+        {
+          "file": "assets/icons/5afe0.svg",
+          "loaded": true,
+          "width": 15,
+          "height": 15
+        },
+        {
+          "file": "assets/icons/aebbe.svg",
+          "loaded": true,
+          "width": 13.75,
+          "height": 16
+        },
+        {
+          "file": "assets/icons/b5bf3.svg",
+          "loaded": true,
+          "width": 15,
+          "height": 15
+        },
+        {
+          "file": "assets/icons/785d1.svg",
+          "loaded": true,
+          "width": 14.984375,
+          "height": 14.96875
+        },
+        {
+          "file": "assets/icons/f5d02.svg",
+          "loaded": true,
+          "width": 14.859375,
+          "height": 15.984375
+        },
+        {
+          "file": "assets/icons/9d62f.svg",
+          "loaded": true,
+          "width": 13.65625,
+          "height": 14.984375
+        },
+        {
+          "file": "assets/icons/69e5d.svg",
+          "loaded": true,
+          "width": 14.984375,
+          "height": 13.59375
+        },
+        {
+          "file": "assets/icons/25067.svg",
+          "loaded": true,
+          "width": 14.984375,
+          "height": 13.59375
+        },
+        {
+          "file": "assets/icons/75d17.svg",
+          "loaded": true,
+          "width": 16,
+          "height": 16
+        },
+        {
+          "file": "assets/icons/e5252.svg",
+          "loaded": true,
+          "width": 14.984375,
+          "height": 15.5
+        },
+        {
+          "file": "assets/icons/0803c.svg",
+          "loaded": true,
+          "width": 15,
+          "height": 15
+        },
+        {
+          "file": "assets/icons/c962e.svg",
+          "loaded": true,
+          "width": 15,
+          "height": 15
+        },
+        {
+          "file": "assets/icons/cbc20.svg",
+          "loaded": true,
+          "width": 16,
+          "height": 16
+        },
+        {
+          "file": "assets/icons/5d58b.svg",
+          "loaded": true,
+          "width": 15,
+          "height": 15
+        },
+        {
+          "file": "assets/icons/8831d.svg",
+          "loaded": true,
+          "width": 16,
+          "height": 16
+        },
+        {
+          "file": "assets/icons/9cd3e.svg",
+          "loaded": true,
+          "width": 14.984375,
+          "height": 12.828125
+        },
+        {
+          "file": "assets/icons/4b33a.svg",
+          "loaded": true,
+          "width": 15,
+          "height": 15
+        },
+        {
+          "file": "assets/icons/a2f02.svg",
+          "loaded": true,
+          "width": 13.6875,
+          "height": 15
+        },
+        {
+          "file": "assets/icons/e41bb.svg",
+          "loaded": true,
+          "width": 16,
+          "height": 16
+        },
+        {
+          "file": "assets/icons/f0720.svg",
+          "loaded": true,
+          "width": 16,
+          "height": 16
+        },
+        {
+          "file": "assets/icons/9dbb0.svg",
+          "loaded": true,
+          "width": 15,
+          "height": 15
+        },
+        {
+          "file": "assets/icons/66410.svg",
+          "loaded": true,
+          "width": 15,
+          "height": 15
+        },
+        {
+          "file": "assets/icons/edfe8.svg",
+          "loaded": true,
+          "width": 16,
+          "height": 16
+        },
+        {
+          "file": "assets/icons/8b9f0.svg",
+          "loaded": true,
+          "width": 16,
+          "height": 16
+        },
+        {
+          "file": "assets/icons/7ed76.svg",
+          "loaded": true,
+          "width": 15,
+          "height": 15
+        },
+        {
+          "file": "assets/icons/9f719.svg",
+          "loaded": true,
+          "width": 16,
+          "height": 16
+        },
+        {
+          "file": "assets/icons/34891.svg",
+          "loaded": true,
+          "width": 14.1875,
+          "height": 14.1875
+        },
+        {
+          "file": "assets/icons/b7082.svg",
+          "loaded": true,
+          "width": 12.765625,
+          "height": 14.984375
+        },
+        {
+          "file": "assets/icons/538ff.svg",
+          "loaded": true,
+          "width": 16,
+          "height": 16
+        },
+        {
+          "file": "assets/icons/9752d.svg",
+          "loaded": true,
+          "width": 14.984375,
+          "height": 14.984375
+        },
+        {
+          "file": "assets/icons/d923c.svg",
+          "loaded": true,
+          "width": 12.5,
+          "height": 14.984375
+        },
+        {
+          "file": "assets/icons/70309.svg",
+          "loaded": true,
+          "width": 12.5,
+          "height": 14.984375
+        },
+        {
+          "file": "assets/icons/c8b0c.svg",
+          "loaded": true,
+          "width": 15,
+          "height": 15
+        },
+        {
+          "file": "assets/icons/84974.svg",
+          "loaded": true,
+          "width": 14.40625,
+          "height": 14.40625
+        },
+        {
+          "file": "assets/icons/f5589.svg",
+          "loaded": true,
+          "width": 15,
+          "height": 15
+        },
+        {
+          "file": "assets/icons/ad568.svg",
+          "loaded": true,
+          "width": 14.1875,
+          "height": 12.734375
+        },
+        {
+          "file": "assets/icons/7981e.svg",
+          "loaded": true,
+          "width": 15,
+          "height": 15
+        },
+        {
+          "file": "assets/icons/be180.svg",
+          "loaded": true,
+          "width": 16,
+          "height": 16
+        },
+        {
+          "file": "assets/icons/25e4b.svg",
+          "loaded": true,
+          "width": 13.4375,
+          "height": 13.4375
+        },
+        {
+          "file": "assets/icons/18509.svg",
+          "loaded": true,
+          "width": 15,
+          "height": 15
+        },
+        {
+          "file": "assets/icons/747a8.svg",
+          "loaded": true,
+          "width": 14.984375,
+          "height": 14.125
+        },
+        {
+          "file": "assets/icons/5ffab.svg",
+          "loaded": true,
+          "width": 14.25,
+          "height": 15
+        },
+        {
+          "file": "assets/icons/cab1e.svg",
+          "loaded": true,
+          "width": 15,
+          "height": 15
+        },
+        {
+          "file": "assets/icons/310f7.svg",
+          "loaded": true,
+          "width": 16,
+          "height": 16
+        },
+        {
+          "file": "assets/icons/88411.svg",
+          "loaded": true,
+          "width": 14.203125,
+          "height": 14.984375
+        },
+        {
+          "file": "assets/icons/4bdf5.svg",
+          "loaded": true,
+          "width": 14.984375,
+          "height": 14.625
+        },
+        {
+          "file": "assets/icons/36702.svg",
+          "loaded": true,
+          "width": 15,
+          "height": 15
+        },
+        {
+          "file": "assets/icons/860f6.svg",
+          "loaded": true,
+          "width": 14.453125,
+          "height": 14.984375
+        },
+        {
+          "file": "assets/icons/f27d7.svg",
+          "loaded": true,
+          "width": 14.984375,
+          "height": 14.625
+        },
+        {
+          "file": "assets/icons/71c8d.svg",
+          "loaded": true,
+          "width": 15,
+          "height": 15
+        },
+        {
+          "file": "assets/icons/1c3b4.svg",
+          "loaded": true,
+          "width": 15,
+          "height": 15
+        },
+        {
+          "file": "assets/icons/53d7c.svg",
+          "loaded": true,
+          "width": 13.515625,
+          "height": 15
+        },
+        {
+          "file": "assets/icons/a2a9b.svg",
+          "loaded": true,
+          "width": 15,
+          "height": 15
+        },
+        {
+          "file": "assets/icons/470b5.svg",
+          "loaded": true,
+          "width": 15,
+          "height": 15
+        },
+        {
+          "file": "assets/icons/a3d46.svg",
+          "loaded": true,
+          "width": 14,
+          "height": 14
+        },
+        {
+          "file": "assets/icons/2249c.svg",
+          "loaded": true,
+          "width": 15,
+          "height": 15
+        },
+        {
+          "file": "assets/icons/27065.svg",
+          "loaded": true,
+          "width": 15,
+          "height": 15
+        },
+        {
+          "file": "assets/icons/4e4b5.svg",
+          "loaded": true,
+          "width": 14.984375,
+          "height": 14.84375
+        },
+        {
+          "file": "assets/icons/b594d.svg",
+          "loaded": true,
+          "width": 16,
+          "height": 16
+        }
+      ]
+    },
+    {
+      "route": "tokens.html",
+      "assets": []
+    }
+  ],
+  "statePreviewUpdate": {
+    "date": "2026-10-30",
+    "passed": true,
+    "checks": [
+      "右侧状态不可点击、输入或键盘切换",
+      "右侧状态不触发反馈且排除Tab聚焦",
+      "左侧输入、数字增减、按钮及选项卡交互正常",
+      "侧栏保持196px",
+      "无脚本错误"
+    ]
+  },
+  "stepperBorderUpdate": {
+    "date": "2026-10-30",
+    "passed": true,
+    "checks": [
+      "深浅主题上下边框不被调节按钮描边覆盖",
+      "输入框和调节按钮原有位置与尺寸保持不变",
+      "左侧示例数字增减正常",
+      "右侧状态继续仅作展示"
+    ]
+  },
+  "sidebarUpdate": {
+    "date": "2026-10-30",
+    "passed": true,
+    "checks": [
+      "侧栏固定，右侧独立滚动",
+      "展开196px，收起后滑出并可重新展开",
+      "顶部按钮28×28px，距左侧10px",
+      "深浅主题下按钮悬停时背景和图标均变色",
+      "右侧状态保持静态",
+      "无脚本错误"
+    ]
+  },
+  "latestFigmaUpdate": {
+    "date": "2026-10-30",
+    "passed": true,
+    "sourceNodes": [
+      "79:387",
+      "68:732",
+      "68:758",
+      "68:765",
+      "86:372",
+      "70:1181"
+    ],
+    "checks": [
+      "右上角三个28px按钮的x坐标分别为1280、1316、1352，y坐标10",
+      "头像x坐标1396，与主题按钮相隔16px",
+      "折叠按钮28px，左/上间距10px，内部新版SVG为17.3333×15px",
+      "加减按钮单独hover时变主文字色和hover底色",
+      "深浅主题、加减点击、侧栏收起/恢复正常",
+      "右侧状态仍静态展示",
+      "所有本地资源正常加载，无脚本错误"
+    ],
+    "measurements": [
+      {
+        "theme": "dark",
+        "boxes": [
+          {
+            "id": "directory-toggle",
+            "x": 10,
+            "y": 10,
+            "w": 28,
+            "h": 28,
+            "asset": "assets/a60e2.svg",
+            "iw": 17.3125,
+            "ih": 14.96875
+          },
+          {
+            "id": "search-open",
+            "x": 1280,
+            "y": 10,
+            "w": 28,
+            "h": 28,
+            "asset": "assets/32ca7.svg",
+            "iw": 18.484375,
+            "ih": 18.484375
+          },
+          {
+            "id": "notifications-open",
+            "x": 1316,
+            "y": 10,
+            "w": 28,
+            "h": 28,
+            "asset": "assets/fc1c8.svg",
+            "iw": 16.9375,
+            "ih": 19.75
+          },
+          {
+            "id": "theme-toggle",
+            "x": 1352,
+            "y": 10,
+            "w": 28,
+            "h": 28,
+            "asset": "assets/4cb9a.svg",
+            "iw": 20,
+            "ih": 20
+          },
+          {
+            "id": "avatar",
+            "x": 1396,
+            "y": 10,
+            "w": 28,
+            "h": 28,
+            "asset": "assets/84c89.svg",
+            "iw": 28,
+            "ih": 28
+          }
+        ]
+      },
+      {
+        "theme": "light",
+        "boxes": [
+          {
+            "id": "directory-toggle",
+            "x": 10,
+            "y": 10,
+            "w": 28,
+            "h": 28,
+            "asset": "assets/a60e2.svg",
+            "iw": 17.3125,
+            "ih": 14.96875
+          },
+          {
+            "id": "search-open",
+            "x": 1280,
+            "y": 10,
+            "w": 28,
+            "h": 28,
+            "asset": "assets/32ca7.svg",
+            "iw": 18.484375,
+            "ih": 18.484375
+          },
+          {
+            "id": "notifications-open",
+            "x": 1316,
+            "y": 10,
+            "w": 28,
+            "h": 28,
+            "asset": "assets/fc1c8.svg",
+            "iw": 16.9375,
+            "ih": 19.75
+          },
+          {
+            "id": "theme-toggle",
+            "x": 1352,
+            "y": 10,
+            "w": 28,
+            "h": 28,
+            "asset": "assets/4cb9a.svg",
+            "iw": 20,
+            "ih": 20
+          },
+          {
+            "id": "avatar",
+            "x": 1396,
+            "y": 10,
+            "w": 28,
+            "h": 28,
+            "asset": "assets/84c89.svg",
+            "iw": 28,
+            "ih": 28
+          }
+        ]
+      }
+    ]
+  },
+  "sidebarIconSizing": {
+    "date": "2026-10-30",
+    "passed": true,
+    "measurements": [
+      {
+        "expanded": "true",
+        "button": [
+          28,
+          28
+        ],
+        "icon": [
+          20,
+          20
+        ]
+      },
+      {
+        "expanded": "false",
+        "button": [
+          28,
+          28
+        ],
+        "icon": [
+          20,
+          20
+        ]
+      }
+    ]
+  },
+  "navigationThemeUpdate": {
+    "date": "2026-10-30",
+    "passed": true,
+    "checks": [
+      "节点列表只在真实hover时显示底色",
+      "组件库目录收起/展开均保持选中底色",
+      "Figma太阳/月亮原始图标随主题切换",
+      "提示文字随主题切换",
+      "刷新后保存的主题与图标保持一致",
+      "无脚本错误"
+    ]
+  },
+  "colorAndOriginalAiSync": {
+    "date": "2026-10-30",
+    "passed": true,
+    "checks": [
+      {
+        "name": "dark：31个token及别名的渲染值全部匹配Figma",
+        "passed": true
+      },
+      {
+        "name": "dark：标签边框、两类图标按钮hover引用和输入间距匹配",
+        "passed": true
+      },
+      {
+        "name": "dark：本地资源完整，数字框交互及静态状态正常",
+        "passed": true
+      },
+      {
+        "name": "light：31个token及别名的渲染值全部匹配Figma",
+        "passed": true
+      },
+      {
+        "name": "light：标签边框、两类图标按钮hover引用和输入间距匹配",
+        "passed": true
+      },
+      {
+        "name": "light：本地资源完整，数字框交互及静态状态正常",
+        "passed": true
+      },
+      {
+        "name": "保留的原始SVG与用户文件逐字节一致",
+        "passed": true
+      },
+      {
+        "name": "4秒浮动、呼吸及6.4秒眨眼：四个关键时刻与原始SVG完全一致",
+        "passed": true
+      },
+      {
+        "name": "hover表情上移及过渡与原始SVG一致",
+        "passed": true
+      },
+      {
+        "name": "三态表情继续切换，未覆盖原始浮动与眨眼",
+        "passed": true
+      },
+      {
+        "name": "暂停同时控制原始CSS动画",
+        "passed": true
+      },
+      {
+        "name": "减少动态效果设置沿用原始SVG规则",
+        "passed": true
+      },
+      {
+        "name": "无脚本错误",
+        "passed": true
+      },
+      {
+        "name": "既有压缩包未修改",
+        "passed": true
+      }
+    ]
+  },
+  "iconButtonAndThemeActionUpdate": {
+    "date": "2026-10-30",
+    "passed": true,
+    "results": [
+      {
+        "theme": "dark",
+        "icon": "2ac25.svg",
+        "hoverBackground": "rgb(28, 28, 31)",
+        "hoverInk": "--text-secondary"
+      },
+      {
+        "theme": "light",
+        "icon": "2b99a.svg",
+        "hoverBackground": "rgb(236, 239, 240)",
+        "hoverInk": "--text-secondary"
+      }
+    ],
+    "errors": [],
+    "packaged": false
+  },
+  "aiPromptCarousel": {
+    "date": "2026-10-30",
+    "passed": true,
+    "phrases": [
+      "问点什么，比如「帮我分析这次报错的原因」",
+      "问点什么，比如「今天有哪些异常日志」",
+      "问点什么，比如「哪些节点的负载偏高」",
+      "问点什么，比如「帮我定位请求超时的原因」",
+      "问点什么，比如「对比昨天的接口响应时间」",
+      "问点什么，比如「过去一小时哪个接口最慢」"
+    ],
+    "checks": [
+      "6条文案循环切换",
+      "鼠标悬停暂停、离开继续",
+      "搜索弹层打开时暂停",
+      "提示文字与快捷键不重叠",
+      "入口尺寸保持380×32px",
+      "无脚本错误"
+    ],
+    "packaged": false
+  },
+  "tabSpacingUpdate": {
+    "date": "2026-10-30",
+    "passed": true,
+    "results": [
+      {
+        "theme": "dark",
+        "dims": [
+          {
+            "x": 432,
+            "width": 242,
+            "height": 32,
+            "outerRadius": "4px",
+            "outline": "1px",
+            "innerRadius": "3px",
+            "innerHeight": 30,
+            "gaps": [
+              1,
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "x": 698,
+            "width": 242,
+            "height": 32,
+            "outerRadius": "4px",
+            "outline": "1px",
+            "innerRadius": "3px",
+            "innerHeight": 30,
+            "gaps": [
+              1,
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "x": 964,
+            "width": 200,
+            "height": 32,
+            "outerRadius": "4px",
+            "outline": "1px",
+            "innerRadius": "3px",
+            "innerHeight": 30,
+            "gaps": [
+              1,
+              1,
+              1,
+              1
+            ]
+          }
+        ]
+      },
+      {
+        "theme": "light",
+        "dims": [
+          {
+            "x": 432,
+            "width": 242,
+            "height": 32,
+            "outerRadius": "4px",
+            "outline": "1px",
+            "innerRadius": "3px",
+            "innerHeight": 30,
+            "gaps": [
+              1,
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "x": 698,
+            "width": 242,
+            "height": 32,
+            "outerRadius": "4px",
+            "outline": "1px",
+            "innerRadius": "3px",
+            "innerHeight": 30,
+            "gaps": [
+              1,
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "x": 964,
+            "width": 200,
+            "height": 32,
+            "outerRadius": "4px",
+            "outline": "1px",
+            "innerRadius": "3px",
+            "innerHeight": 30,
+            "gaps": [
+              1,
+              1,
+              1,
+              1
+            ]
+          }
+        ]
+      }
+    ],
+    "packaged": false
+  },
+  "aiEntryLayoutUpdate": {
+    "date": "2026-10-30",
+    "passed": true,
+    "results": [
+      {
+        "theme": "dark",
+        "layout": {
+          "prompt": {
+            "x": 244,
+            "y": 8,
+            "width": 380,
+            "height": 32
+          },
+          "dot": {
+            "x": 212,
+            "y": 12,
+            "width": 24,
+            "height": 24
+          },
+          "text": {
+            "x": 252,
+            "y": 17,
+            "width": 364,
+            "height": 14
+          },
+          "fontWeight": "400",
+          "fontSize": "14px",
+          "color": "rgb(133, 137, 145)",
+          "dotOutside": true
+        }
+      },
+      {
+        "theme": "light",
+        "layout": {
+          "prompt": {
+            "x": 244,
+            "y": 8,
+            "width": 380,
+            "height": 32
+          },
+          "dot": {
+            "x": 212,
+            "y": 12,
+            "width": 24,
+            "height": 24
+          },
+          "text": {
+            "x": 252,
+            "y": 17,
+            "width": 364,
+            "height": 14
+          },
+          "fontWeight": "400",
+          "fontSize": "14px",
+          "color": "rgb(92, 92, 92)",
+          "dotOutside": true
+        }
+      }
+    ],
+    "checks": [
+      "DOT在边框外独立显示",
+      "文本14px Regular，引用text-secondary",
+      "6句轮播及整组hover暂停正常",
+      "搜索输入继续驱动原始DOT三态动画",
+      "无脚本错误"
+    ],
+    "packaged": false
+  },
+  "aiDemoControlsUpdate": {
+    "date": "2026-10-30",
+    "passed": true,
+    "results": [
+      {
+        "theme": "dark",
+        "styles": {
+          "header": {
+            "width": "380px",
+            "height": "32px",
+            "borderRadius": "4px",
+            "outlineWidth": "1px",
+            "outlineOffset": "-1px",
+            "backgroundColor": "rgb(19, 19, 22)"
+          },
+          "field": {
+            "width": "380px",
+            "height": "32px",
+            "borderRadius": "4px",
+            "outlineWidth": "1px",
+            "outlineOffset": "-1px",
+            "backgroundColor": "rgb(19, 19, 22)"
+          },
+          "outside": true,
+          "dotWidth": 24,
+          "weight": "400",
+          "placeholder": "rgb(133, 137, 145)",
+          "topColor": "rgb(133, 137, 145)",
+          "tabRadius": "4px",
+          "innerRadius": "3px",
+          "padding": "1px"
+        }
+      },
+      {
+        "theme": "light",
+        "styles": {
+          "header": {
+            "width": "380px",
+            "height": "32px",
+            "borderRadius": "4px",
+            "outlineWidth": "1px",
+            "outlineOffset": "-1px",
+            "backgroundColor": "rgb(249, 250, 251)"
+          },
+          "field": {
+            "width": "380px",
+            "height": "32px",
+            "borderRadius": "4px",
+            "outlineWidth": "1px",
+            "outlineOffset": "-1px",
+            "backgroundColor": "rgb(249, 250, 251)"
+          },
+          "outside": true,
+          "dotWidth": 24,
+          "weight": "400",
+          "placeholder": "rgb(92, 92, 92)",
+          "topColor": "rgb(92, 92, 92)",
+          "tabRadius": "4px",
+          "innerRadius": "3px",
+          "padding": "1px"
+        }
+      }
+    ],
+    "checks": [
+      "三种状态改为共用选项卡组件",
+      "点击和键盘切换同步驱动DOT状态",
+      "暂停动画控件已删除",
+      "下方输入框和DOT样式与顶部一致",
+      "输入和模拟运行正常",
+      "无脚本错误"
+    ],
+    "packaged": false
+  },
+  "aiInputFocusUpdate": {
+    "date": "2026-10-30",
+    "passed": true,
+    "results": [
+      {
+        "theme": "dark",
+        "passed": true
+      },
+      {
+        "theme": "light",
+        "passed": true
+      }
+    ],
+    "checks": [
+      "空输入框获得焦点立即向右看",
+      "清空且仍聚焦时继续向右看",
+      "空输入框失焦后恢复默认",
+      "运行中重新聚焦立即向右看且不被计时器覆盖",
+      "运行完成及再次聚焦正常",
+      "无脚本错误"
+    ],
+    "packaged": false
+  },
+  "primaryButtonUpdate": {
+    "date": "2026-10-30",
+    "passed": true,
+    "results": [
+      {
+        "theme": "dark",
+        "states": [
+          {
+            "node": "70:1426",
+            "bg": "rgb(56, 180, 250)",
+            "color": "rgb(255, 255, 255)",
+            "weight": "400",
+            "width": 80,
+            "height": 32,
+            "radius": "4px",
+            "border": "0px",
+            "disabled": false,
+            "inert": false
+          },
+          {
+            "node": "70:1427",
+            "bg": "rgb(8, 122, 184)",
+            "color": "rgb(255, 255, 255)",
+            "weight": "400",
+            "width": 80,
+            "height": 32,
+            "radius": "4px",
+            "border": "0px",
+            "disabled": false,
+            "inert": true
+          },
+          {
+            "node": "91:591",
+            "bg": "rgb(28, 28, 31)",
+            "color": "rgb(89, 89, 99)",
+            "weight": "400",
+            "width": 80,
+            "height": 32,
+            "radius": "4px",
+            "border": "0px",
+            "disabled": true,
+            "inert": true
+          }
+        ]
+      },
+      {
+        "theme": "light",
+        "states": [
+          {
+            "node": "70:1426",
+            "bg": "rgb(56, 180, 250)",
+            "color": "rgb(255, 255, 255)",
+            "weight": "400",
+            "width": 80,
+            "height": 32,
+            "radius": "4px",
+            "border": "0px",
+            "disabled": false,
+            "inert": false
+          },
+          {
+            "node": "70:1427",
+            "bg": "rgb(8, 122, 184)",
+            "color": "rgb(255, 255, 255)",
+            "weight": "400",
+            "width": 80,
+            "height": 32,
+            "radius": "4px",
+            "border": "0px",
+            "disabled": false,
+            "inert": true
+          },
+          {
+            "node": "91:591",
+            "bg": "rgb(243, 243, 243)",
+            "color": "rgb(154, 154, 154)",
+            "weight": "400",
+            "width": 80,
+            "height": 32,
+            "radius": "4px",
+            "border": "0px",
+            "disabled": true,
+            "inert": true
+          }
+        ]
+      }
+    ],
+    "checks": [
+      "默认、悬停、禁用三态匹配Figma",
+      "三态均为14px Regular",
+      "禁用使用bg-button-hover和text-disabled",
+      "80×32px及4px圆角正确",
+      "实际hover和点击正常，右侧状态静态展示",
+      "无脚本错误"
+    ],
+    "packaged": false
+  },
+  "navHierarchyUpdate": {
+    "date": "2026-10-30",
+    "passed": true,
+    "results": [
+      {
+        "theme": "dark",
+        "parent": {
+          "background": "rgb(28, 28, 31)",
+          "weight": "400",
+          "icons": [
+            "url(\"#theme-text-primary\")",
+            "url(\"#theme-text-primary\")"
+          ]
+        },
+        "child": {
+          "background": "rgb(38, 38, 41)",
+          "weight": "600",
+          "icons": []
+        }
+      },
+      {
+        "theme": "light",
+        "parent": {
+          "background": "rgb(236, 239, 240)",
+          "weight": "400",
+          "icons": [
+            "url(\"#theme-text-primary\")",
+            "url(\"#theme-text-primary\")"
+          ]
+        },
+        "child": {
+          "background": "rgb(213, 216, 217)",
+          "weight": "600",
+          "icons": []
+        }
+      }
+    ],
+    "checks": [
+      "一级hover底色及图标变色匹配Figma",
+      "一级Regular、选中二级Semibold",
+      "二级选中底色匹配",
+      "收起目录保留一级激活效果",
+      "已实现二级页面之间选中效果正确转移",
+      "侧栏宽度及图标资源正常",
+      "无脚本错误"
+    ],
+    "packaged": false
+  },
+  "componentContainerUpdate": {
+    "date": "2026-10-30",
+    "passed": true,
+    "results": [
+      {
+        "theme": "dark",
+        "panels": [
+          {
+            "id": "input",
+            "panel": {
+              "x": 212,
+              "y": 96,
+              "width": 1212,
+              "height": 132
+            },
+            "title": {
+              "x": 224,
+              "y": 107,
+              "width": 42,
+              "height": 14
+            },
+            "sample": {
+              "x": 302,
+              "y": 164,
+              "width": 240,
+              "height": 32
+            },
+            "bodyY": 132,
+            "bodyBackground": "rgb(19, 19, 22)",
+            "headerBackground": "rgb(23, 23, 26)",
+            "headerHeight": "36px",
+            "radius": "4px",
+            "headerRadius": "4px 4px 0px 0px",
+            "bodyRadius": "0px 0px 4px 4px",
+            "border": "rgb(35, 35, 40)",
+            "borderWidth": "1px",
+            "borderPosition": "-0.5px",
+            "borderPointer": "none",
+            "dividerColor": "rgb(35, 35, 40)",
+            "dividerWidth": "1px"
+          },
+          {
+            "id": "search",
+            "panel": {
+              "x": 212,
+              "y": 244,
+              "width": 1212,
+              "height": 132
+            },
+            "title": {
+              "x": 224,
+              "y": 255,
+              "width": 84,
+              "height": 14
+            },
+            "sample": {
+              "x": 302,
+              "y": 310,
+              "width": 240,
+              "height": 32
+            },
+            "bodyY": 280,
+            "bodyBackground": "rgb(19, 19, 22)",
+            "headerBackground": "rgb(23, 23, 26)",
+            "headerHeight": "36px",
+            "radius": "4px",
+            "headerRadius": "4px 4px 0px 0px",
+            "bodyRadius": "0px 0px 4px 4px",
+            "border": "rgb(35, 35, 40)",
+            "borderWidth": "1px",
+            "borderPosition": "-0.5px",
+            "borderPointer": "none",
+            "dividerColor": "rgb(35, 35, 40)",
+            "dividerWidth": "1px"
+          },
+          {
+            "id": "number",
+            "panel": {
+              "x": 212,
+              "y": 392,
+              "width": 1212,
+              "height": 132
+            },
+            "title": {
+              "x": 224,
+              "y": 403,
+              "width": 70,
+              "height": 14
+            },
+            "sample": {
+              "x": 536,
+              "y": 458,
+              "width": 132,
+              "height": 32
+            },
+            "bodyY": 428,
+            "bodyBackground": "rgb(19, 19, 22)",
+            "headerBackground": "rgb(23, 23, 26)",
+            "headerHeight": "36px",
+            "radius": "4px",
+            "headerRadius": "4px 4px 0px 0px",
+            "bodyRadius": "0px 0px 4px 4px",
+            "border": "rgb(35, 35, 40)",
+            "borderWidth": "1px",
+            "borderPosition": "-0.5px",
+            "borderPointer": "none",
+            "dividerColor": "rgb(35, 35, 40)",
+            "dividerWidth": "1px"
+          },
+          {
+            "id": "buttons",
+            "panel": {
+              "x": 212,
+              "y": 540,
+              "width": 1212,
+              "height": 510
+            },
+            "title": {
+              "x": 224,
+              "y": 551,
+              "width": 28,
+              "height": 14
+            },
+            "sample": {
+              "x": 648,
+              "y": 606,
+              "width": 92,
+              "height": 32
+            },
+            "bodyY": 576,
+            "bodyBackground": "rgb(19, 19, 22)",
+            "headerBackground": "rgb(23, 23, 26)",
+            "headerHeight": "36px",
+            "radius": "4px",
+            "headerRadius": "4px 4px 0px 0px",
+            "bodyRadius": "0px 0px 4px 4px",
+            "border": "rgb(35, 35, 40)",
+            "borderWidth": "1px",
+            "borderPosition": "-0.5px",
+            "borderPointer": "none",
+            "dividerColor": "rgb(35, 35, 40)",
+            "dividerWidth": "1px"
+          },
+          {
+            "id": "tags",
+            "panel": {
+              "x": 212,
+              "y": 1066,
+              "width": 1212,
+              "height": 118
+            },
+            "title": {
+              "x": 224,
+              "y": 1077,
+              "width": 28,
+              "height": 14
+            },
+            "sample": {
+              "x": 752,
+              "y": 1134,
+              "width": 46,
+              "height": 18
+            },
+            "bodyY": 1102,
+            "bodyBackground": "rgb(19, 19, 22)",
+            "headerBackground": "rgb(23, 23, 26)",
+            "headerHeight": "36px",
+            "radius": "4px",
+            "headerRadius": "4px 4px 0px 0px",
+            "bodyRadius": "0px 0px 4px 4px",
+            "border": "rgb(35, 35, 40)",
+            "borderWidth": "1px",
+            "borderPosition": "-0.5px",
+            "borderPointer": "none",
+            "dividerColor": "rgb(35, 35, 40)",
+            "dividerWidth": "1px"
+          },
+          {
+            "id": "tabs",
+            "panel": {
+              "x": 212,
+              "y": 1200,
+              "width": 1212,
+              "height": 132
+            },
+            "title": {
+              "x": 224,
+              "y": 1211,
+              "width": 42,
+              "height": 14
+            },
+            "sample": {
+              "x": 432,
+              "y": 1268,
+              "width": 242,
+              "height": 32
+            },
+            "bodyY": 1236,
+            "bodyBackground": "rgb(19, 19, 22)",
+            "headerBackground": "rgb(23, 23, 26)",
+            "headerHeight": "36px",
+            "radius": "4px",
+            "headerRadius": "4px 4px 0px 0px",
+            "bodyRadius": "0px 0px 4px 4px",
+            "border": "rgb(35, 35, 40)",
+            "borderWidth": "1px",
+            "borderPosition": "-0.5px",
+            "borderPointer": "none",
+            "dividerColor": "rgb(35, 35, 40)",
+            "dividerWidth": "1px"
+          },
+          {
+            "id": "ai-states",
+            "panel": {
+              "x": 212,
+              "y": 1348,
+              "width": 1212,
+              "height": 438
+            },
+            "title": {
+              "x": 224,
+              "y": 1359,
+              "width": 73.1875,
+              "height": 14
+            },
+            "sample": {
+              "x": 458,
+              "y": 1408,
+              "width": 720,
+              "height": 353
+            },
+            "bodyY": 1384,
+            "bodyBackground": "rgb(19, 19, 22)",
+            "headerBackground": "rgb(23, 23, 26)",
+            "headerHeight": "36px",
+            "radius": "4px",
+            "headerRadius": "4px 4px 0px 0px",
+            "bodyRadius": "0px 0px 4px 4px",
+            "border": "rgb(35, 35, 40)",
+            "borderWidth": "1px",
+            "borderPosition": "-0.5px",
+            "borderPointer": "none",
+            "dividerColor": "rgb(35, 35, 40)",
+            "dividerWidth": "1px"
+          }
+        ]
+      },
+      {
+        "theme": "light",
+        "panels": [
+          {
+            "id": "input",
+            "panel": {
+              "x": 212,
+              "y": 96,
+              "width": 1212,
+              "height": 132
+            },
+            "title": {
+              "x": 224,
+              "y": 107,
+              "width": 42,
+              "height": 14
+            },
+            "sample": {
+              "x": 302,
+              "y": 164,
+              "width": 240,
+              "height": 32
+            },
+            "bodyY": 132,
+            "bodyBackground": "rgb(249, 250, 251)",
+            "headerBackground": "rgb(255, 255, 255)",
+            "headerHeight": "36px",
+            "radius": "4px",
+            "headerRadius": "4px 4px 0px 0px",
+            "bodyRadius": "0px 0px 4px 4px",
+            "border": "rgb(229, 234, 242)",
+            "borderWidth": "1px",
+            "borderPosition": "-0.5px",
+            "borderPointer": "none",
+            "dividerColor": "rgb(229, 234, 242)",
+            "dividerWidth": "1px"
+          },
+          {
+            "id": "search",
+            "panel": {
+              "x": 212,
+              "y": 244,
+              "width": 1212,
+              "height": 132
+            },
+            "title": {
+              "x": 224,
+              "y": 255,
+              "width": 84,
+              "height": 14
+            },
+            "sample": {
+              "x": 302,
+              "y": 310,
+              "width": 240,
+              "height": 32
+            },
+            "bodyY": 280,
+            "bodyBackground": "rgb(249, 250, 251)",
+            "headerBackground": "rgb(255, 255, 255)",
+            "headerHeight": "36px",
+            "radius": "4px",
+            "headerRadius": "4px 4px 0px 0px",
+            "bodyRadius": "0px 0px 4px 4px",
+            "border": "rgb(229, 234, 242)",
+            "borderWidth": "1px",
+            "borderPosition": "-0.5px",
+            "borderPointer": "none",
+            "dividerColor": "rgb(229, 234, 242)",
+            "dividerWidth": "1px"
+          },
+          {
+            "id": "number",
+            "panel": {
+              "x": 212,
+              "y": 392,
+              "width": 1212,
+              "height": 132
+            },
+            "title": {
+              "x": 224,
+              "y": 403,
+              "width": 70,
+              "height": 14
+            },
+            "sample": {
+              "x": 536,
+              "y": 458,
+              "width": 132,
+              "height": 32
+            },
+            "bodyY": 428,
+            "bodyBackground": "rgb(249, 250, 251)",
+            "headerBackground": "rgb(255, 255, 255)",
+            "headerHeight": "36px",
+            "radius": "4px",
+            "headerRadius": "4px 4px 0px 0px",
+            "bodyRadius": "0px 0px 4px 4px",
+            "border": "rgb(229, 234, 242)",
+            "borderWidth": "1px",
+            "borderPosition": "-0.5px",
+            "borderPointer": "none",
+            "dividerColor": "rgb(229, 234, 242)",
+            "dividerWidth": "1px"
+          },
+          {
+            "id": "buttons",
+            "panel": {
+              "x": 212,
+              "y": 540,
+              "width": 1212,
+              "height": 510
+            },
+            "title": {
+              "x": 224,
+              "y": 551,
+              "width": 28,
+              "height": 14
+            },
+            "sample": {
+              "x": 648,
+              "y": 606,
+              "width": 92,
+              "height": 32
+            },
+            "bodyY": 576,
+            "bodyBackground": "rgb(249, 250, 251)",
+            "headerBackground": "rgb(255, 255, 255)",
+            "headerHeight": "36px",
+            "radius": "4px",
+            "headerRadius": "4px 4px 0px 0px",
+            "bodyRadius": "0px 0px 4px 4px",
+            "border": "rgb(229, 234, 242)",
+            "borderWidth": "1px",
+            "borderPosition": "-0.5px",
+            "borderPointer": "none",
+            "dividerColor": "rgb(229, 234, 242)",
+            "dividerWidth": "1px"
+          },
+          {
+            "id": "tags",
+            "panel": {
+              "x": 212,
+              "y": 1066,
+              "width": 1212,
+              "height": 118
+            },
+            "title": {
+              "x": 224,
+              "y": 1077,
+              "width": 28,
+              "height": 14
+            },
+            "sample": {
+              "x": 752,
+              "y": 1134,
+              "width": 46,
+              "height": 18
+            },
+            "bodyY": 1102,
+            "bodyBackground": "rgb(249, 250, 251)",
+            "headerBackground": "rgb(255, 255, 255)",
+            "headerHeight": "36px",
+            "radius": "4px",
+            "headerRadius": "4px 4px 0px 0px",
+            "bodyRadius": "0px 0px 4px 4px",
+            "border": "rgb(229, 234, 242)",
+            "borderWidth": "1px",
+            "borderPosition": "-0.5px",
+            "borderPointer": "none",
+            "dividerColor": "rgb(229, 234, 242)",
+            "dividerWidth": "1px"
+          },
+          {
+            "id": "tabs",
+            "panel": {
+              "x": 212,
+              "y": 1200,
+              "width": 1212,
+              "height": 132
+            },
+            "title": {
+              "x": 224,
+              "y": 1211,
+              "width": 42,
+              "height": 14
+            },
+            "sample": {
+              "x": 432,
+              "y": 1268,
+              "width": 242,
+              "height": 32
+            },
+            "bodyY": 1236,
+            "bodyBackground": "rgb(249, 250, 251)",
+            "headerBackground": "rgb(255, 255, 255)",
+            "headerHeight": "36px",
+            "radius": "4px",
+            "headerRadius": "4px 4px 0px 0px",
+            "bodyRadius": "0px 0px 4px 4px",
+            "border": "rgb(229, 234, 242)",
+            "borderWidth": "1px",
+            "borderPosition": "-0.5px",
+            "borderPointer": "none",
+            "dividerColor": "rgb(229, 234, 242)",
+            "dividerWidth": "1px"
+          },
+          {
+            "id": "ai-states",
+            "panel": {
+              "x": 212,
+              "y": 1348,
+              "width": 1212,
+              "height": 438
+            },
+            "title": {
+              "x": 224,
+              "y": 1359,
+              "width": 73.1875,
+              "height": 14
+            },
+            "sample": {
+              "x": 458,
+              "y": 1408,
+              "width": 720,
+              "height": 353
+            },
+            "bodyY": 1384,
+            "bodyBackground": "rgb(249, 250, 251)",
+            "headerBackground": "rgb(255, 255, 255)",
+            "headerHeight": "36px",
+            "radius": "4px",
+            "headerRadius": "4px 4px 0px 0px",
+            "bodyRadius": "0px 0px 4px 4px",
+            "border": "rgb(229, 234, 242)",
+            "borderWidth": "1px",
+            "borderPosition": "-0.5px",
+            "borderPointer": "none",
+            "dividerColor": "rgb(229, 234, 242)",
+            "dividerWidth": "1px"
+          }
+        ]
+      }
+    ],
+    "checks": [
+      "7个容器标题栏和内容区颜色统一匹配稿件",
+      "36px标题栏、4px圆角及1px居中描边正确",
+      "原有全部区块尺寸、标题与组件位置保持一致",
+      "输入、数字增减、按钮和AI交互正常",
+      "右侧状态继续仅作展示",
+      "无脚本错误",
+      "未修改压缩包"
+    ],
+    "packaged": false
+  }
+}

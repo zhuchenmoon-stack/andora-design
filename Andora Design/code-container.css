@@ -1,0 +1,51 @@
+/* Figma 175:499: fixed width, zero row gap, intrinsic text width; sample height follows line count. */
+#components #code-container .panel-body{flex-wrap:nowrap}
+#code-container .specimen-live{min-width:0;width:100%}
+.code-container-example{width:100%;min-width:0;display:flex;overflow-x:auto;padding:1px;scrollbar-width:thin;scrollbar-color:var(--button-border) transparent}
+.ds-codebox{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;flex:none;width:632px;max-width:none;height:calc(var(--code-line-count,6) * var(--line-height-22) + 2 * var(--space-16));margin:0 auto;padding:var(--space-16) 0;gap:0;background:var(--bg-codebox);color:var(--text-primary);border-radius:var(--radius-control);outline:1px solid var(--bg-card-border);outline-offset:0;position:relative;overflow:visible}
+.ds-codebox:focus-visible{outline:1px solid var(--color-brand);outline-offset:2px}
+.ds-codebox-line{display:block;flex:none;width:max-content;max-width:none;height:22px;margin:0;padding:0;white-space:pre;font-family:"Avenir Next",var(--font-family-ui);font-size:var(--font-size-14);font-weight:var(--font-weight-regular);line-height:var(--line-height-22);color:var(--text-primary)}
+.ds-codebox-line-number {
+  display:inline-block;
+  width:calc(var(--code-line-number-digits) * 1ch + var(--space-8) + var(--space-12));
+  padding-inline:var(--space-8) var(--space-12);
+  color:var(--text-tertiary);
+  font-family:var(--font-family-mono);
+  font-size:var(--font-size-12);
+  text-align:end;
+  user-select:none;
+}
+.ds-codebox-line-number::before { content:attr(data-number); }
+.ds-codebox-syntax{font-family:inherit}
+.ds-codebox-indent,.ds-codebox-comment-marker{font-family:"Avenir Next",var(--font-family-ui)}
+.ds-codebox-tag,.ds-codebox-keyword{color:var(--chart-color-red-100)}
+.ds-codebox-string{color:var(--chart-color-cyan-100)}
+.ds-codebox-comment{color:var(--text-tertiary)}
+.ds-codebox-highlight{position:relative;display:flex;align-items:center;flex:none;align-self:stretch;width:100%;height:22px;background:var(--chart-color-blue-20)}
+.ds-codebox-highlight::before{content:"";position:absolute;left:0;top:0;bottom:0;width:2px;background:var(--chart-color-blue-100);pointer-events:none}
+/* The outer gallery viewport scrolls at small widths; the fixed frame and text never reflow. */
+
+.ds-codebox--diff {
+  align-items:stretch; width:100%; height:auto; padding:0; overflow-x:auto;
+  scrollbar-width:thin; scrollbar-color:var(--button-border) transparent;
+}
+.ds-codebox--diff:focus-visible { outline-offset:-1px; }
+.ds-codebox-diff-file {
+  display:flex; flex-wrap:wrap; gap:var(--space-8); padding:var(--space-8) var(--space-12);
+  border-block-end:1px solid var(--bg-card-border); overflow-wrap:anywhere;
+  font-size:var(--font-size-12); line-height:var(--line-height-22);
+}
+.ds-codebox-diff-file span { color:var(--text-secondary); }
+.ds-codebox--diff table {
+  width:max-content; min-width:100%; border-collapse:collapse;
+  font:var(--font-size-12)/var(--line-height-22) var(--font-family-mono); white-space:pre;
+}
+.ds-codebox--diff td { padding-inline:var(--space-4); }
+.ds-codebox--diff td:nth-child(-n+3) { width:1%; text-align:end; color:var(--text-secondary); }
+.ds-codebox--diff td:first-child { padding-inline-start:var(--space-12); }
+.ds-codebox--diff td:last-child { padding-inline-end:var(--space-12); }
+.ds-codebox--diff [data-change="section"] { color:var(--text-secondary); background:var(--color-overlay-4); }
+.ds-codebox--diff [data-change="added"] { background:var(--green-8); }
+.ds-codebox--diff [data-change="removed"] { background:var(--red-8); }
+.ds-codebox--diff [data-change="added"] td:nth-child(3) { color:var(--green-text); }
+.ds-codebox--diff [data-change="removed"] td:nth-child(3) { color:var(--red-text); }

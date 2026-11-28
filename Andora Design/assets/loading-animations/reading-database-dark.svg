@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="ldb" data-theme="dark" width="500" height="500" viewBox="0 0 200 200" role="img" aria-label="正在读取数据库" stroke-linejoin="round" stroke-linecap="round"><defs><pattern id="ldb-hatch" width="1.6" height="4" patternUnits="userSpaceOnUse"><path d="M0.4 0V4" stroke-width="0.5" style="stroke: var(--hatch);"/></pattern><radialGradient id="ldb-fadeGrad" cx="50%" cy="56%" r="50%"><stop offset="0.5" stop-color="#fff"/><stop offset="1" stop-color="#000"/></radialGradient><mask id="ldb-fade"><rect width="200" height="200" fill="url(#ldb-fadeGrad)"/></mask></defs><style>  .ldb {
+    --top: #FFFFFF;
+    --side: #F5F5F5;       /* #0B0B0B @ 4% over white */
+    --side2: #EBEBEB;
+    --hole: #EFEFEF;
+    --stroke: #B2B2B2;
+    --ground: rgba(11, 11, 11, 0.08);
+    --hatch: rgba(11, 11, 11, 0.1);
+    --rivet: #8A8A8A;
+    --led-off: #E0E0E0;
+    --accent: #EE994A;
+    --ok: #5BB977;
+  }
+  .ldb[data-theme='dark'] {
+    --top: #161616;
+    --side: #1F1F1F;       /* #FFFFFF @ 4% over top */
+    --side2: #1A1A1A;
+    --hole: #111111;
+    --stroke: #4D4D4D;
+    --ground: rgba(255, 255, 255, 0.07);
+    --hatch: rgba(255, 255, 255, 0.08);
+    --rivet: #8A8A8A;
+    --led-off: #2E2E2E;
+  }
+  .ldb .ground path { fill: none; stroke: var(--ground); stroke-width: .5; }
+  .ldb .obj path, .ldb .obj ellipse { stroke: var(--stroke); stroke-width: .8; }
+  .ldb .top { fill: var(--top); }
+  .ldb .side { fill: var(--side); }
+  .ldb .side2 { fill: var(--side2); }
+  .ldb .hole { fill: var(--hole); }
+  .ldb .obj .rivet { fill: var(--rivet); stroke: none; }
+  .ldb .obj .slat { fill: none; stroke: var(--stroke); stroke-width: .5; opacity: .7; }
+  .ldb .obj .seam { fill: none; stroke: var(--stroke); stroke-width: .45; opacity: .65; }
+  .ldb .obj .seg { fill: var(--accent); stroke: none; opacity: 0; }
+  .ldb .obj .seg.g1 { animation: g1 4s cubic-bezier(.45,0,.55,1) infinite; }
+  .ldb .obj .seg.g2 { animation: g2 4s cubic-bezier(.45,0,.55,1) infinite; }
+  .ldb .obj .seg.g3 { animation: g3 4s cubic-bezier(.45,0,.55,1) infinite; }
+  @keyframes g1 { 0%, 14% { opacity: 0; } 22%, 34% { opacity: .22; } 44%, 100% { opacity: 0; } }
+  @keyframes g2 { 0%, 36% { opacity: 0; } 44%, 54% { opacity: .22; } 64%, 100% { opacity: 0; } }
+  @keyframes g3 { 0%, 56% { opacity: 0; } 63%, 72% { opacity: .22; } 80%, 100% { opacity: 0; } }
+  .ldb .obj .sweepgrp { animation: sweep 4s cubic-bezier(.45,0,.55,1) infinite; }
+  .ldb .obj .sweep { fill: none; stroke: var(--accent); stroke-width: 1.1; }
+  .ldb .obj .sweep-halo { fill: none; stroke: var(--accent); stroke-width: 3.2; opacity: .18; }
+  @keyframes sweep {
+    0%, 6% { transform: translateY(0); opacity: 0; }
+    10% { opacity: 1; }
+    68% { transform: translateY(12.4px); opacity: 1; }
+    75%, 100% { transform: translateY(12.4px); opacity: 0; }
+  }
+  .ldb .obj .rowwrap { opacity: 0; }
+  .ldb .obj .rowwrap.r1 { animation: r1 4s cubic-bezier(.45,0,.55,1) infinite; }
+  .ldb .obj .rowwrap.r2 { animation: r2 4s cubic-bezier(.45,0,.55,1) infinite; }
+  .ldb .obj .rowwrap.r3 { animation: r3 4s cubic-bezier(.45,0,.55,1) infinite; }
+  @keyframes r1 {
+    0%, 28% { opacity: 0; transform: translateY(1.8px); }
+    33%, 78% { opacity: 1; transform: translateY(0); }
+    84%, 100% { opacity: 0; transform: translateY(0); }
+  }
+  @keyframes r2 {
+    0%, 44% { opacity: 0; transform: translateY(1.8px); }
+    49%, 78% { opacity: 1; transform: translateY(0); }
+    84%, 100% { opacity: 0; transform: translateY(0); }
+  }
+  @keyframes r3 {
+    0%, 60% { opacity: 0; transform: translateY(1.8px); }
+    65%, 78% { opacity: 1; transform: translateY(0); }
+    84%, 100% { opacity: 0; transform: translateY(0); }
+  }
+  .ldb .obj .rowcap { fill: var(--accent); stroke: none; opacity: .9; }
+  .ldb .obj .arc { fill: none; stroke: var(--accent); stroke-width: 1.2; stroke-dasharray: 24 76;
+    animation: spin 2s linear infinite; }
+  @keyframes spin { to { stroke-dashoffset: -100; } }
+  .ldb .obj .status { fill: var(--ok); stroke: none; animation: blink 2s ease-in-out infinite; }
+  @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
+  .ldb .led { fill: var(--led-off); animation: led 2s ease-in-out infinite; animation-delay: var(--l); }
+  @keyframes led { 0%, 100% { fill: var(--led-off); } 20%, 45% { fill: var(--accent); } 65% { fill: var(--led-off); } }
+  /* content on the console top uses a finer hairline */
+  .ldb .obj .fine path, .ldb .obj .fine ellipse { stroke-width: .45; }
+  .ldb * { transition: fill .3s ease, stroke .3s ease; }
+  @media (prefers-reduced-motion: reduce) {
+    .ldb * { animation: none !important; }
+    .ldb .obj .sweepgrp { opacity: 0; }
+    .ldb .obj .rowwrap { opacity: 1; }
+    .ldb .obj .seg.g1, .ldb .obj .seg.g2, .ldb .obj .seg.g3 { opacity: .13; }
+  }
+</style><g class="ground" mask="url(#ldr-fade)"><path d="M34.27 118.45L58.17 132.25L44.23 140.30L20.33 126.50Z" fill="url(#ldr-hatch)" style="stroke: none;"/><path d="M157.76 125.35L171.71 133.40L145.81 148.35L131.87 140.30Z" fill="url(#ldr-hatch)" style="stroke: none;"/><path d="M100.00 78.20L163.74 115.00L100.00 151.80L36.26 115.00Z"/><g><path d="M153.78 42.55L-25.49 146.05"/><path d="M46.22 42.55L225.49 146.05"/></g><g><path d="M225.49 83.95L46.22 187.45"/><path d="M-25.49 83.95L153.78 187.45"/></g></g><g class="obj"><path class="side" d="M47.14 97.75L47.28 98.54L47.68 99.31L48.33 100.01L49.21 100.63L95.02 127.07L96.09 127.58L97.31 127.96L98.63 128.19L100.00 128.27L101.37 128.19L102.69 127.96L103.91 127.58L104.98 127.07L150.79 100.63L151.67 100.01L152.32 99.31L152.72 98.54L152.86 97.75L152.86 115.00L152.72 115.79L152.32 116.56L151.67 117.26L150.79 117.88L104.98 144.32L103.91 144.83L102.69 145.21L101.37 145.44L100.00 145.52L98.63 145.44L97.31 145.21L96.09 144.83L95.02 144.32L49.21 117.88L48.33 117.26L47.68 116.56L47.28 115.79L47.14 115.00Z"/><path class="top" d="M150.79 94.88L151.67 95.49L152.32 96.19L152.72 96.96L152.86 97.75L152.72 98.54L152.32 99.31L151.67 100.01L150.79 100.63L104.98 127.07L103.91 127.58L102.69 127.96L101.37 128.19L100.00 128.27L98.63 128.19L97.31 127.96L96.09 127.58L95.02 127.07L49.21 100.63L48.33 100.01L47.68 99.31L47.28 98.54L47.14 97.75L47.28 96.96L47.68 96.19L48.33 95.49L49.21 94.88L95.02 68.42L96.09 67.92L97.31 67.54L98.63 67.31L100.00 67.23L101.37 67.31L102.69 67.54L103.91 67.92L104.98 68.42Z"/><path class="rivet" d="M99.20 71.07L100.80 71.07L100.80 71.99L99.20 71.99Z"/><path class="rivet" d="M53.79 97.29L55.38 97.29L55.38 98.21L53.79 98.21Z"/><path class="rivet" d="M99.20 123.51L100.80 123.51L100.80 124.43L99.20 124.43Z"/><ellipse class="status" cx="145.41437217445596" cy="97.75" rx="1.5492454999999998" ry="0.8944814999999999"/><path class="slat" d="M85.06 130.81L85.96 127.36"/><path class="slat" d="M86.46 131.62L87.35 128.17"/><path class="slat" d="M87.85 132.42L88.75 128.97"/><path class="slat" d="M89.24 133.23L90.14 129.78"/><path class="slat" d="M90.64 134.03L91.53 130.58"/><path class="slat" d="M92.03 134.84L92.93 131.39"/><circle class="led" cx="107.96743371481683" cy="133.975" r="0.8" style="--l: 0s;"/><circle class="led" cx="109.95929214352104" cy="132.825" r="0.8" style="--l: 0.12s;"/><circle class="led" cx="111.95115057222526" cy="131.675" r="0.8" style="--l: 0.24s;"/><circle class="led" cx="113.94300900092946" cy="130.525" r="0.8" style="--l: 0.36s;"/><circle class="led" cx="115.93486742963367" cy="129.375" r="0.8" style="--l: 0.48s;"/><g class="fine"><path class="side" d="M81.24 86.80L81.24 100.80A11.36 6.56 0 0 0 103.96 100.80L103.96 86.80A11.36 6.56 0 0 1 81.24 86.80Z"/><path class="seg g1" d="M81.24 86.80A11.36 6.56 0 0 0 103.96 86.80L103.96 91.47A11.36 6.56 0 0 1 81.24 91.47Z"/><path class="seg g2" d="M81.24 91.47A11.36 6.56 0 0 0 103.96 91.47L103.96 96.14A11.36 6.56 0 0 1 81.24 96.14Z"/><path class="seg g3" d="M81.24 96.14A11.36 6.56 0 0 0 103.96 96.14L103.96 100.80A11.36 6.56 0 0 1 81.24 100.80Z"/><path class="seam" d="M81.24 91.47A11.36 6.56 0 0 0 103.96 91.47"/><path class="seam" d="M81.24 96.14A11.36 6.56 0 0 0 103.96 96.14"/><ellipse class="top" cx="92.60" cy="86.80" rx="11.36" ry="6.56"/><ellipse class="arc" pathLength="100" cx="92.60" cy="86.80" rx="7.20" ry="4.16"/><g class="sweepgrp"><path class="sweep-halo" d="M81.24 86.80A11.36 6.56 0 0 0 103.96 86.80"/><path class="sweep" d="M81.24 86.80A11.36 6.56 0 0 0 103.96 86.80"/></g><g class="rowwrap r1"><path class="side2" d="M109.78 104.04L117.18 99.77L117.18 101.56L109.78 105.84Z"/><path class="side" d="M106.61 102.21L109.78 104.04L109.78 105.84L106.61 104.01Z"/><path class="top" d="M106.61 102.21L114.01 97.93L117.18 99.77L109.78 104.04Z"/><path class="rowcap" d="M108.03 102.12L109.09 101.50L110.99 102.60L109.94 103.21Z"/></g><g class="rowwrap r2"><path class="side2" d="M114.54 106.78L121.94 102.51L121.94 104.31L114.54 108.58Z"/><path class="side" d="M111.36 104.95L114.54 106.78L114.54 108.58L111.36 106.75Z"/><path class="top" d="M111.36 104.95L118.77 100.68L121.94 102.51L114.54 106.78Z"/><path class="rowcap" d="M112.79 104.86L113.85 104.25L115.75 105.35L114.70 105.96Z"/></g><g class="rowwrap r3"><path class="side2" d="M119.29 109.53L126.69 105.26L126.69 107.06L119.29 111.33Z"/><path class="side" d="M116.12 107.70L119.29 109.53L119.29 111.33L116.12 109.50Z"/><path class="top" d="M116.12 107.70L123.52 103.43L126.69 105.26L119.29 109.53Z"/><path class="rowcap" d="M117.55 107.61L118.61 107.00L120.51 108.10L119.45 108.71Z"/></g></g></g></svg>

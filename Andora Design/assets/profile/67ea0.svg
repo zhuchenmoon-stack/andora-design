@@ -1,0 +1,26 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="&#233;&#187;&#152;&#232;&#174;&#164;&#229;&#164;&#180;&#229;&#131;&#143;">
+<g id="&#231;&#148;&#168;&#230;&#136;&#183;&#229;&#164;&#180;&#229;&#131;&#143;">
+<circle cx="14" cy="14" r="14" fill="url(#paint0_linear_0_4)"/>
+<circle cx="14" cy="14" r="13.5" stroke="#0B0B0B" stroke-opacity="0.04"/>
+</g>
+<g id="Mask group">
+<mask id="mask0_0_4" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="0" y="0" width="28" height="28">
+<circle id="Ellipse 1" cx="14" cy="14" r="14" fill="white"/>
+</mask>
+<g mask="url(#mask0_0_4)">
+<path id="Vector" d="M21.2975 18.8683L17.4312 17.3631C17.4312 17.3631 16.6938 17.0772 16.4074 16.796C16.2233 16.6152 16.2366 16.1887 16.3995 15.644C16.5624 15.0992 18.5445 12.8852 18.5445 10.8741C18.5445 7.76825 16.5004 5.25 13.9792 5.25C11.4581 5.25 9.41416 7.76825 9.41416 10.8743C9.41416 12.8005 11.1804 15.0969 11.3983 15.5143C11.6164 15.9317 11.5633 16.5678 11.3911 16.7605C11.1326 17.0499 10.1878 17.34 10.1878 17.34L6.70229 18.8918C5.88803 19.184 5.25 19.9512 5.25 20.8168V21.2273C5.25 22.172 6.01801 22.75 6.96191 22.75H12.8079H14.8116H21.0379C21.982 22.75 22.75 22.172 22.75 21.2273V20.8168C22.75 19.951 22.112 19.1604 21.2975 18.8683Z" fill="url(#paint1_linear_0_4)"/>
+</g>
+</g>
+</g>
+<defs>
+<linearGradient id="paint0_linear_0_4" x1="3.9375" y1="3.5" x2="24.5" y2="28" gradientUnits="userSpaceOnUse">
+<stop stop-color="#8084FD"/>
+<stop offset="1" stop-color="#4195DE"/>
+</linearGradient>
+<linearGradient id="paint1_linear_0_4" x1="14" y1="5.25" x2="14" y2="22.75" gradientUnits="userSpaceOnUse">
+<stop stop-color="white" stop-opacity="0.64"/>
+<stop offset="1" stop-color="white" stop-opacity="0"/>
+</linearGradient>
+</defs>
+</svg>

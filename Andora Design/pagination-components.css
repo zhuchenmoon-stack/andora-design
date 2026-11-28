@@ -1,0 +1,21 @@
+/* Figma 201:418: 32px / 28px, an 8px group gap and 4px between page controls. */
+#pagination .panel-body { flex-wrap:nowrap; }
+#pagination .specimen-live { min-width:0; max-width:100%; }
+.pagination-scroll { width:max-content; min-width:0; max-width:calc(100% + var(--space-8)); overflow-x:auto; padding:var(--space-4); margin:calc(-1 * var(--space-4)); scrollbar-width:thin; scrollbar-color:var(--button-border) transparent; }
+.ds-pagination { --pagination-size:32px; display:flex; align-items:center; gap:var(--space-8); width:max-content; height:var(--pagination-size); font-family:var(--font-family-ui); font-size:var(--font-size-14); line-height:var(--line-height-14); }
+.ds-pagination[data-size="small"] { --pagination-size:28px; }
+.ds-pagination .pagination-size { height:var(--pagination-size); min-width:0; padding:0 var(--space-4) 0 var(--space-8); gap:var(--space-8); border:1px solid var(--button-border); background:transparent; box-shadow:none; color:var(--text-primary); }
+.ds-pagination .pagination-size:hover, .ds-pagination .pagination-size[aria-expanded="true"] { background:transparent; border-color:var(--button-border-hover); }
+.pagination-pages { display:flex; align-items:center; gap:var(--space-4); height:100%; }
+/* The new component uses a local 6px radius; the shared 4px radius stays unchanged. */
+.pagination-item { display:inline-flex; flex:none; align-items:center; justify-content:center; height:var(--pagination-size); min-width:var(--pagination-size); padding:0 var(--space-8); border:0; border-radius:6px; background:transparent; box-shadow:inset 0 0 0 1px var(--button-border); color:var(--text-secondary); font-weight:var(--font-weight-regular); }
+.pagination-item:not(:disabled):not([aria-current]):hover { background:var(--color-overlay-4); box-shadow:inset 0 0 0 1px var(--button-border-hover); }
+.pagination-item[aria-current="page"] { background:var(--color-brand); color:var(--color-ff); box-shadow:inset 0 0 0 1px var(--color-overlay-4); }
+.pagination-item:disabled { background:var(--color-overlay-4); box-shadow:inset 0 0 0 1px var(--button-border); }
+.pagination-number { display:block; flex:none; height:14px; line-height:var(--line-height-14); white-space:nowrap; }
+.pagination-item[data-page="2"]:not([aria-current]) .pagination-number { height:15px; }
+.pagination-arrow { width:var(--pagination-size); padding:0; }
+.pagination-asset { display:flex; flex:none; align-items:center; justify-content:center; width:16px; height:16px; }
+.pagination-asset.is-rotated { transform:rotate(-90deg); }
+.pagination-gap { display:inline-flex; flex:none; align-items:center; justify-content:center; width:var(--pagination-size); height:var(--pagination-size); }
+.pagination-size-popup .select-option[aria-checked="true"] { background:var(--color-overlay-8); }

@@ -1,0 +1,63 @@
+# Andora 设计系统 AI 前端接入说明
+
+## 置顶规则 · AI 页面开发前必读
+
+使用 Andora 设计系统设计或实现页面前，按以下顺序完成三步。
+
+1. **先读取布局。** 了解页面结构、排版和间距，读完「布局」中的基础规范与间距规范。[布局](index.html?view=layout)
+2. **再读取颜色 token。** 核对语义颜色及浅色、深色主题的取值。[颜色变量](index.html?view=tokens) · [tokens.css](tokens.css)
+3. **必须完整、逐项遍历整个组件库。** 浏览「通用组件」「内容展示」「智能体对话」和「加载动画」的全部条目，确认有哪些组件及变体可复用。[通用组件](index.html?view=components) · [内容展示](index.html?view=data-display) · [智能体对话](index.html?view=agent-components) · [加载动画](index.html?view=loading-animations)
+
+完成以上三步后再开始页面设计或实现。
+
+使用目标项目已有的框架和目录约定。这里的原生 HTML、CSS 和 JavaScript 是可运行的参考实现，为 React、Vue、Angular、Svelte、Next.js 和 Nuxt 等项目提供设计变量、组件结构、交互和素材。接入后的通用组件放在目标项目的共享组件层，页面只传入业务数据和操作。
+
+## 预览与开发约定
+
+- 同时遵守目标项目的开发约定和本目录的项目约定。[AGENTS.md](AGENTS.md)
+- 可直接打开预览，也可在本目录运行 `npm start` 后访问本地页面。用 `theme=light` 或 `theme=dark` 查看对应主题。[预览入口](index.html)
+- 遍历目录后，按任务定位要复用的组件、状态和图标。任务附有 Figma 设计稿时，按当前画板及组件变体核对视觉，从相应 HTML 示例确认交互。[组件说明与 Figma 映射](components.json) · [图标清单](icons.json)
+
+## 按需要复用
+
+下表的路径相对于本说明所在目录。
+
+| 需求 | 已有实现 |
+| --- | --- |
+| 主题、间距、字号、圆角和动效 | `tokens.css`、`spacing.css`、`foundation-tokens.css` |
+| 按钮、输入、开关、卡片 | `component-catalogue.js/css` 中的 `catalogueButton`、`catalogueField`、`catalogueSwitch`、`catalogueContentCard`。输入行为见 `wireCatalogueField` |
+| 下拉选择、操作菜单、顶部筛选 | `select-components.js/css` 中的 `selectControl` 和 `createSelect`，以及 `action-menu.js/css`、`top-filters.js/css` |
+| 页眉、侧栏和滚动布局 | `index.html`、`styles.css`、`page-layout.js/css`，导航项见 `renderSidebarNavItem` |
+| 弹窗、对话框和抽屉 | `app.js` 中的 `modalMarkup`、`openConfirmation`、`createDrawer`，搭配对应样式 |
+| 表格和翻页 | `table-components.js/css`、`pagination-components.js/css` |
+| 数据卡片和图表 | `data-card.js/css`、`charts.js/css`、`series-charts.js`、`chart-axes.js`、`chart-tooltip.js`、`chart-colors.css`。饼图和环图共用 `renderPieChart` |
+| 图标和插画 | `icons.json`、`icon-catalog.js`、`assets/`。按图标名定位现有 SVG |
+
+## 迁移到目标框架
+
+- **先查目标项目的共享组件。** 已有匹配的组件时直接复用。缺少某种尺寸、状态或内容位置时，给共用组件增加必要参数。首次迁移时，参考上表把原有渲染结构做成框架组件，再接入页面。
+- **复用样式和变量。** 按 `index.html` 的相对顺序引入需要的样式，保留选择器依赖的类名、父子结构及状态属性。目标应用已有全局样式时，在设计系统的使用范围内检查级联。浅色和深色通过 `data-theme="light"` 或 `data-theme="dark"` 切换，弹窗、对话框和抽屉的遮罩使用 `--color-overlay-bg`。图表配色独立于界面主题。
+- **把状态和事件交给框架。** 从原有渲染函数和交互脚本提取可复用逻辑，用框架的属性、事件和生命周期管理状态。需要沿用命令式接口时，在组件挂载后初始化，并在卸载时清理监听器、观察器和浮层。整页入口脚本用于查看参考实现。弹出到组件树外的下拉框或弹窗也要继承主题变量。
+- **保留可访问性和素材。** 沿用语义元素、键盘操作、焦点反馈及相关 `aria-*` 属性。图标沿用已有 SVG，并检查素材路径和深浅主题染色。采用原有 `data-ink` 机制时，同时保留对应的 SVG 滤镜定义。
+- **按页面实际需求组装。** 侧栏和页眉复用公共布局，悬停侧栏浮在内容上方，开关前后右侧内容位置和宽度一致。图表用传入的数据渲染，参考页中的样例比例只用于演示。
+
+例如，迁移一个带搜索和状态筛选的表单时，先检查目标项目的搜索框和下拉框。需要新增封装时，用 `catalogueField('search', …)` 对照输入、清空和聚焦状态，用 `selectControl` 与 `createSelect` 对照下拉结构、选中状态和键盘行为。把封装后的组件放到共享层，由表单传入当前查询条件并处理变更。
+
+## 交付前检查
+
+- 从目标项目的实际入口打开页面，核对组件尺寸、间距、图标、主题和窄窗口布局。
+- 按任务核对默认、悬停、聚焦、选中、禁用、报错等适用状态，验证键盘导航、浮层关闭和焦点恢复。
+- 在最终说明列出复用了哪些组件、变量和素材，哪些部分按目标框架做了封装，以及实际验证结果。
+
+## 给 AI 的任务模板
+
+把本说明和设计系统目录放到 AI 能读取的工作区，再把方括号里的内容换成自己的任务。
+
+```text
+先读取 Andora 设计系统的 AI-FRONTEND-GUIDE.md 和目标项目的开发约定。
+按置顶规则依次读取布局、颜色 token，再完整逐项遍历组件库，包括通用组件和内容展示。
+使用 [框架或目标项目现有框架] 实现 [页面或组件]。
+设计参考为 [Figma 链接、截图或设计系统预览页]，业务数据和交互要求为 [简述]。
+先找到匹配的共享组件、样式、主题变量和素材，再用目标框架完成接入。
+从实际页面入口验证视觉、深浅主题、窄窗口和适用交互，说明复用来源及验证结果。
+```

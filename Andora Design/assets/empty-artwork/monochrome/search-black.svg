@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="150" height="150" viewBox="0 0 150 150" role="img" aria-labelledby="title">
+  <title id="title">搜索内容为空</title>
+  <defs>
+    <mask id="behind-lens" maskUnits="userSpaceOnUse" x="0" y="0" width="150" height="150">
+      <path fill="#fff" d="M0 0h150v150H0z"/>
+      <circle cx="96" cy="90" r="21.7" fill="#000"/>
+      <path d="m109 104 17 17" stroke="#000" stroke-width="8" stroke-linecap="round"/>
+    </mask>
+  </defs>
+  <g fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round">
+    <path d="m18 102 29 17m10 6 11 6m38 1 8-5" opacity=".17" stroke-width="1"/>
+    <g mask="url(#behind-lens)">
+      <path d="m29 32 9-5q2.1-1.2 4.6.2L92 55.7q4 2.3 4 7v43.9q0 4-3.2 5.8l-8.7 5" fill="#000" fill-opacity=".04" stroke-opacity=".50" stroke-width="1.2"/>
+      <path d="M30 32q-4-2.3-4 2.3v44.9q0 4.5 4 6.8l50 28.9q5 2.9 5-3V66.7q0-3.3-3-5.1Z" fill="#000" fill-opacity=".035" stroke-opacity=".80" stroke-width="1.45"/>
+      <path d="m85 66 10-5.8" stroke-opacity=".35" stroke-width="1"/>
+      <path d="m35 45 42 24.2" stroke-opacity=".25" stroke-width="1"/>
+      <path d="m35 55 3 1.73m6 3.47 22 12.7m-31-8 3 1.73m6 3.47 27 15.6m-36-10.8 3 1.73m6 3.47 17 9.8" stroke-opacity=".55" stroke-width="1.16"/>
+    </g>
+    <path d="m112.5 103 16.4 16.4a3.8 3.8 0 0 1-5.4 5.4l-16.4-16.4" fill="#000" fill-opacity=".07" stroke-opacity=".79" stroke-width="1.4"/>
+    <circle cx="96" cy="90" r="21" fill="#000" fill-opacity=".035" stroke-opacity=".88" stroke-width="1.5"/>
+    <circle cx="96" cy="90" r="16.4" stroke-opacity=".38" stroke-width="1.05"/>
+    <path d="M91 90h10" stroke-opacity=".76" stroke-width="1.65"/>
+  </g>
+</svg>

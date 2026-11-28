@@ -1,0 +1,47 @@
+/* Figma 357:3036. The dashed outline is outside the 100px thumbnail. */
+.image-upload-examples { display:flex; flex-direction:column; align-items:flex-start; gap:20px; min-width:0; max-width:100%; }
+.ds-image-upload { display:flex; flex-wrap:wrap; align-items:center; gap:var(--space-24); max-width:100%; }
+.ds-image-upload-thumb {
+  position:relative;
+  display:grid;
+  place-items:center;
+  flex:none;
+  width:100px;
+  height:100px;
+  outline:1px dashed var(--button-border);
+  border-radius:var(--radius-control);
+  background:var(--color-overlay-4);
+}
+.ds-image-upload-photo { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; border-radius:inherit; }
+.ds-image-upload:is([data-uploaded="true"],[data-upload-state="uploading"]) .ds-image-upload-placeholder { display:none; }
+.ds-image-upload[data-upload-state="uploading"] .ds-image-upload-thumb { background:var(--bg-info); }
+.ds-image-upload-uploading .ds-upload-progress { flex-direction:column; gap:var(--space-8); }
+.ds-image-upload[data-upload-state="error"] .ds-image-upload-thumb {
+  background:var(--red-4);
+  outline-color:var(--red);
+}
+.ds-image-upload[data-upload-state="error"] .ds-image-upload-hint { color:var(--red); }
+.ds-image-upload-actions {
+  position:absolute;
+  inset:0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:var(--space-8);
+  border-radius:inherit;
+  background:var(--color-overlay-bg2);
+  opacity:0;
+  pointer-events:none;
+}
+.ds-image-upload-thumb:is(:focus-within,[data-actions-visible]) .ds-image-upload-actions { opacity:1; pointer-events:auto; }
+@media (hover:hover) {
+  .ds-image-upload-thumb:hover .ds-image-upload-actions { opacity:1; pointer-events:auto; }
+}
+.ds-image-upload-actions .icon-button:not(:disabled):is(:hover,:focus-visible) { background:var(--ff-overlay-12); }
+.ds-image-upload-actions .icon-button:not(:disabled):is(:hover,:focus-visible) img[data-ink] { filter:url(#theme-color-ff); }
+.ds-image-upload-controls { display:flex; flex-direction:column; align-items:flex-start; gap:var(--space-4); min-width:0; max-width:100%; }
+.ds-image-upload-hint { margin:0; width:246px; max-width:100%; color:var(--text-secondary); font-size:var(--font-size-14); line-height:var(--line-height-22); overflow-wrap:anywhere; }
+.ds-image-upload-dialog { width:960px; height:640px; }
+.ds-image-upload-dialog .ds-modal { width:100%; height:100%; }
+.ds-image-upload-dialog .ds-modal-body { position:relative; flex:1; overflow:hidden; }
+.ds-image-upload-enlarged { position:absolute; inset:var(--space-16); width:calc(100% - 2 * var(--space-16)); height:calc(100% - 2 * var(--space-16)); object-fit:scale-down; object-position:center; border-radius:var(--radius-control); }

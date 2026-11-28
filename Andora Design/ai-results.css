@@ -1,0 +1,81 @@
+/* Figma 405:257 / 434:6659: shared conversation, result cards and chart views. */
+.workspace:has(> #main > #ai-results-view:not([hidden])) { container-type:size; --content-scrollbar-width:0px; --content-padding-bottom:var(--space-16); }
+#ai-results-view { container:ai-results-page / inline-size; }
+.ai-results-layout {
+  --ai-results-top:calc(var(--content-area-top) + var(--content-padding-top));
+  --ai-results-height:calc(100cqh - var(--ai-results-top) - var(--content-padding-bottom));
+  display:grid; grid-template-columns:var(--ai-conversation-width) minmax(0,1fr); gap:var(--space-12); align-items:start;
+}
+.ai-results-conversation-slot {
+  min-width:0; position:sticky; top:var(--ai-results-top);
+  height:min(772px,var(--ai-results-height));
+}
+.ai-results-center { container:ai-results-content / inline-size; width:100%; }
+.ai-results-center > .ds-content-card-body { display:flex; flex-direction:column; gap:var(--space-24); padding-top:var(--space-8); }
+.ai-results-center > .ds-content-card-body > section { display:flex; flex-direction:column; gap:var(--space-8); min-width:0; }
+.ai-results-loading {
+  min-height:var(--ai-results-height); padding:var(--space-16);
+  display:grid; grid-template-columns:minmax(0,1fr); align-content:center; justify-items:center; gap:14px;
+}
+.ai-results-loading-art {
+  --loading-animation-size:400px;
+  display:grid; justify-items:center; width:100%;
+}
+.ai-results-loading > p { margin:0; font-size:var(--font-size-14); line-height:var(--line-height-16); text-align:center; }
+.ai-results-section-heading { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:var(--space-8) 10px; min-height:32px; }
+.ai-results-section-heading h3 { margin:0; flex:1; font-size:var(--font-size-14); font-weight:var(--font-weight-semibold); line-height:32px; }
+.ai-results-section-heading > span { color:var(--text-secondary); font-size:var(--font-size-14); line-height:32px; text-align:right; }
+.ai-results-history { --pagination-size:28px; }
+.ai-results-parsed { display:flex; align-items:center; flex-wrap:wrap; gap:var(--space-8); padding-top:var(--space-8); }
+.ai-results-parsed .tag-info { padding-block:7px; }
+.ai-results-parsed[data-fixture] .tag:first-child { min-width:min(257px,100%); }
+.ai-results-source { min-width:0; }
+.ai-results-source .code-container-example { padding:0; border:1px solid var(--bg-card-border); border-radius:var(--radius-control); background:var(--bg-codebox); }
+.ai-results-source .ds-codebox { min-width:100%; width:max-content; height:184px; padding:15px 20px; margin:0; outline:0; }
+.ai-results-metrics { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:var(--space-12); }
+.ai-results-center .ai-results-metric { --data-card-gradient-angle:115.537deg; }
+.ai-results-metric.is-error { --data-card-gradient-start:var(--chart-color-orange-100); --data-card-gradient-end:var(--chart-color-red-100); }
+.ai-results-metric.is-interface-count { --data-card-gradient-start:var(--chart-color-blue-100); --data-card-gradient-end:var(--chart-color-purple-100); }
+.ai-results-metric .ds-data-card-title { padding-right:48px; }
+.ai-results-metric.is-primary-share .ds-data-card-title { font-weight:700; }
+.ai-results-metric .ds-data-card-icon { display:none; }
+.ai-results-metric.is-error .ds-data-card-value { color:var(--red); }
+.ai-results-metric-detail { color:var(--text-secondary); font-size:var(--font-size-14); line-height:var(--line-height-14); overflow-wrap:anywhere; }
+.ai-results-metric .button[data-result-action] { position:absolute; right:12px; top:16px; min-width:0; padding:0 2px 0 4px; gap:2px; color:var(--text-secondary); }
+.ai-results-metric [data-result-action]:hover { color:var(--text-primary); background:var(--color-overlay-8); }
+.ai-results-metric [data-result-action] img { width:16px; height:16px; transform:rotate(-90deg); filter:url(#theme-text-secondary); }
+.ai-results-metric [data-result-action]:hover img { filter:url(#theme-text-primary); }
+.ai-results-legend { display:flex; flex-wrap:wrap; gap:var(--space-16); padding:var(--space-8) 0; color:var(--text-secondary); font-size:var(--font-size-14); line-height:var(--line-height-14); }
+.ai-results-legend > span { display:flex; align-items:center; gap:var(--space-4); }
+.ai-results-legend i { width:12px; height:12px; border-radius:var(--radius-xs); background:var(--chart-color-blue-100); }
+.ai-results-legend i[data-tone="green"] { background:var(--chart-color-green-100); }
+.ai-results-legend i[data-tone="purple"] { background:var(--chart-color-purple-100); }
+.ai-results-plot { min-width:0; }
+.ai-results-plot .ds-table-frame { max-width:none; }
+.ai-results-plot .ds-table { min-width:560px; }
+.ai-results-plot .ai-result-route-col { width:48%; }
+.ai-results-trend .ds-area-axes { --axis-label-width:min(42px,42cqw); }
+.ai-results-trend .ds-chart-axis-x-mark:last-child .ds-chart-axis-x-line { left:0; }
+.ai-results-trend .ds-area-axes .ds-chart-axis-y-line { inset-inline-start:0; background-image:url("assets/ai-results/trend/eb719.svg"); }
+.ai-results-trend .ds-area-axes .ds-chart-axis-y-line.is-baseline { inset-inline-start:8px; background-image:url("assets/ai-results/trend/fd9f3.svg"); }
+.ai-results-mini-trend { padding-block-end:2px; }
+.ai-results-layout:has(.ai-results-trend) .ai-results-mini-trend { padding-inline:var(--space-8); }
+.ai-results-suggestions { display:flex; flex-wrap:wrap; align-items:center; gap:var(--space-8); }
+.ai-results-suggestions .button { max-width:100%; height:auto; min-height:32px; padding-block:8px; white-space:normal; }
+@container ai-results-content (max-width:630px) {
+  .ai-results-metric { padding:16px 12px 12px; }
+  .ai-results-metric .ds-data-card-title { padding:0; margin-bottom:22px; }
+  .ai-results-metric .button[data-result-action] { top:34px; right:8px; }
+  .ai-results-metric .ds-data-card-value strong { font-size:26px; }
+}
+@container ai-results-page (max-width:840px) {
+  .ai-results-layout { grid-template-columns:minmax(0,1fr); }
+  .ai-results-conversation-slot { position:static; }
+}
+@container ai-results-content (max-width:460px) {
+  .ai-results-metrics { grid-template-columns:1fr; }
+  .ai-results-metric .ds-data-card-title { padding-right:40px; margin:0; }
+  .ai-results-metric .button[data-result-action] { top:12px; }
+  .ai-results-section-heading .tabs, .ai-results-query-tabs .tabs { max-width:100%; overflow:auto; scrollbar-width:none; }
+  .ai-results-section-heading > span { line-height:22px; }
+}

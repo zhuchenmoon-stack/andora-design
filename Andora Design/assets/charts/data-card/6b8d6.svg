@@ -1,0 +1,47 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="&#229;&#141;&#161;&#231;&#137;&#135;&#229;&#134;&#133;ICON">
+<g id="Rectangle 51">
+</g>
+<path id="bg" d="M12.43 18.0323C12.43 18.68 12.9628 19.205 13.6201 19.205H18.3802C19.0375 19.205 19.5703 18.68 19.5703 18.0323V11.2892C19.5703 11.1273 19.7035 10.996 19.8678 10.996H22.6474C23.7077 10.996 24.2386 9.73286 23.4889 8.9941L16.8416 2.4436C16.3769 1.98563 15.6234 1.98563 15.1586 2.4436L8.51134 8.9941C7.76166 9.73287 8.29261 10.996 9.35283 10.996H12.1325C12.2968 10.996 12.43 11.1273 12.43 11.2892V18.0323Z" fill="#3DBB95"/>
+<foreignObject x="-8" y="5" width="48" height="34"><div xmlns="http://www.w3.org/1999/xhtml" style="backdrop-filter:blur(5px);clip-path:url(#bgblur_0_0_10_clip_path);height:100%;width:100%"></div></foreignObject><g id="glass" filter="url(#filter0_in_0_10)" data-figma-bg-blur-radius="10">
+<use xlink:href="#stroke0_0_10" fill="url(#paint0_linear_0_10)"/>
+<use xlink:href="#stroke0_0_10" fill="#3DBB95" fill-opacity="0.3"/>
+<mask id="stroke1_0_10" fill="white">
+<path d="M2 18.5C2 16.567 3.2536 15 4.8 15H27.2C28.7464 15 30 16.567 30 18.5V25.5C30 27.433 28.7464 29 27.2 29H4.8C3.2536 29 2 27.433 2 25.5V18.5Z"/>
+</mask>
+<path d="M4.8 29H27.2C28.7464 29 30 27.433 30 25.5V18.5C30 16.567 28.7464 15 27.2 15H4.8C3.2536 15 2 16.567 2 18.5V25.5C2 27.433 3.2536 29 4.8 29Z" stroke-width="0.8" stroke="white" stroke-opacity="0.24" mask="url(#stroke1_0_10)"/>
+</g>
+<rect id="Rectangle 53" x="8" y="20" width="15.8933" height="1.25821" rx="0.629105" fill="white" fill-opacity="0.64"/>
+<rect id="Rectangle 54" x="10.7419" y="22.6583" width="10.7269" height="1.26627" rx="0.633133" fill="white" fill-opacity="0.24"/>
+</g>
+<defs>
+<filter id="filter0_in_0_10" x="-8" y="5" width="48" height="34" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset dy="1"/>
+<feGaussianBlur stdDeviation="2"/>
+<feComposite in2="hardAlpha" operator="arithmetic" k2="-1" k3="1"/>
+<feColorMatrix type="matrix" values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.04 0"/>
+<feBlend mode="normal" in2="shape" result="effect1_innerShadow_0_10"/>
+<feTurbulence type="fractalNoise" baseFrequency="10 10" stitchTiles="stitch" numOctaves="3" result="noise" seed="4151" />
+<feColorMatrix in="noise" type="luminanceToAlpha" result="alphaNoise" />
+<feComponentTransfer in="alphaNoise" result="coloredNoise1">
+<feFuncA type="discrete" tableValues="0 0 0 0 0 0 0 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 "/>
+</feComponentTransfer>
+<feComposite operator="in" in2="effect1_innerShadow_0_10" in="coloredNoise1" result="noise1Clipped" />
+<feFlood flood-color="rgba(255, 255, 255, 0.04)" result="color1Flood" />
+<feComposite operator="in" in2="noise1Clipped" in="color1Flood" result="color1" />
+<feMerge result="effect2_noise_0_10">
+<feMergeNode in="effect1_innerShadow_0_10" />
+<feMergeNode in="color1" />
+</feMerge>
+</filter>
+<clipPath id="bgblur_0_0_10_clip_path" transform="translate(8 -5)"><path d="M2 18.5C2 16.567 3.2536 15 4.8 15H27.2C28.7464 15 30 16.567 30 18.5V25.5C30 27.433 28.7464 29 27.2 29H4.8C3.2536 29 2 27.433 2 25.5V18.5Z"/>
+</clipPath><linearGradient id="paint0_linear_0_10" x1="5.5" y1="16.5" x2="28" y2="28" gradientUnits="userSpaceOnUse">
+<stop stop-color="white" stop-opacity="0.24"/>
+<stop offset="1" stop-color="white" stop-opacity="0"/>
+</linearGradient>
+<path id="stroke0_0_10" d="M2 18.5C2 16.567 3.2536 15 4.8 15H27.2C28.7464 15 30 16.567 30 18.5V25.5C30 27.433 28.7464 29 27.2 29H4.8C3.2536 29 2 27.433 2 25.5V18.5Z"/>
+</defs>
+</svg>

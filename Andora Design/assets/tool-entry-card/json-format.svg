@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="80" height="80" viewBox="0 0 320 320" fill="none" stroke-linecap="round" stroke-linejoin="round" role="img" aria-labelledby="json-format-card-title json-format-card-desc">
+  <title id="json-format-card-title">JSON 格式化</title>
+  <desc id="json-format-card-desc">折角文件上的花括号与缩进字段表示 JSON 的层级。</desc>
+  <g id="json-format-card-scene" transform="translate(160 160) scale(1.06) translate(-160 -160)">
+  <defs><radialGradient id="json-format-card-fade" cx="159" cy="213" r="128" gradientUnits="userSpaceOnUse"><stop offset=".18" stop-color="#E0E1E2"/><stop offset="1" stop-color="#E0E1E2" stop-opacity="0"/></radialGradient></defs>
+  <path d="M39 143.72l240 138.56M39 282.28l240 -138.56" stroke="url(#json-format-card-fade)" stroke-width="1"/>
+  <g id="json-format-card-folded-page" transform="matrix(.8660254 -.5 0 1 88 144)">
+    <path d="M0 0l-8-8h140l8 8Z" fill="#FDFDFD" stroke="#97999C" stroke-width="2.62"/>
+    <path d="M0 0l-8-8v119l8 8Z" fill="#EBECEE" stroke="#97999C" stroke-width="2.62"/>
+    <path d="M0 0h140l27 29v90H0Z" fill="#FFFFFF" stroke="#97999C" stroke-width="2.62"/>
+    <path d="M140 0v29h27Z" fill="#F5F5F5" stroke="#97999C" stroke-width="2.62"/>
+  </g>
+  <g id="json-format-card-structured-fields" transform="matrix(.8660254 -.5 0 1 88 144)">
+    <path d="M39 25c-9 0-11 3-11 10v9c0 6-3 8-7 9 4 1 7 3 7 9v9c0 7 2 10 11 10" stroke="#848789" stroke-width="3.5"/>
+    <path d="M51 39h52m-33 16h47" stroke="#ACAFB1" stroke-width="3.59"/>
+    <path d="M70 71h28" stroke="#E9903D" stroke-width="3.59"/>
+  </g>
+  </g>
+</svg>

@@ -1,0 +1,88 @@
+#search-dialog {
+  width:min(640px,calc(100vw - 2 * var(--space-16)));
+}
+#search-dialog:modal {
+  --dialog-top:max(var(--space-16),calc(50dvh - 289px));
+  display:flex;
+  flex-direction:column;
+  gap:var(--space-8);
+}
+#search-dialog::backdrop { background:var(--color-overlay-bg2); }
+
+#search-dialog .system-search-field,
+.system-search-results {
+  border-radius:var(--radius-control);
+  box-shadow:inset 0 0 0 1px var(--bg-card-border),0 0 6px var(--modal-shadow);
+}
+#search-dialog .system-search-field {
+  flex:none;
+  width:100%;
+  height:52px;
+  gap:var(--space-8);
+  padding-inline:var(--space-12);
+  border:0;
+  background:var(--bg-canvas);
+}
+.system-search-field > input {
+  font-size:var(--font-size-16);
+  line-height:var(--line-height-24);
+}
+.system-search-close {
+  display:grid;
+  place-items:center;
+  flex:none;
+  width:var(--space-16);
+  height:var(--space-16);
+}
+.system-search-close img { pointer-events:none; }
+
+.system-search-results {
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  min-height:0;
+  max-height:288px;
+  overflow:hidden;
+  background:var(--bg-card);
+  outline:1px solid var(--bg-card-border);
+  outline-offset:-1px;
+  box-shadow:0 0 6px var(--modal-shadow);
+}
+.system-search-viewport {
+  min-height:0;
+  overflow:auto;
+  overscroll-behavior:contain;
+  scrollbar-width:none;
+}
+.system-search-viewport::-webkit-scrollbar { display:none; }
+.system-search-scrollbar {
+  position:absolute;
+  z-index:1;
+  inset-block:var(--space-4);
+  inline-size:10px;
+  touch-action:none;
+}
+.system-search-scrollbar:focus-visible { outline:1px solid var(--color-brand); outline-offset:-1px; }
+.system-search-list .ds-list-row {
+  min-height:48px;
+  padding-inline-end:var(--space-12);
+  cursor:pointer;
+}
+.system-search-list .ds-list-row:last-child { box-shadow:none; }
+.system-search-list .ds-list-row[aria-selected="true"] { background:var(--color-overlay-2); }
+.system-search-list .ds-list-trailing {
+  flex:1;
+  min-width:0;
+  justify-content:flex-end;
+  color:var(--text-tertiary);
+  font-size:var(--font-size-14);
+  line-height:var(--line-height-24);
+  text-align:end;
+  overflow-wrap:anywhere;
+}
+.system-search-empty {
+  margin:0;
+  padding:var(--space-12);
+  color:var(--text-secondary);
+  line-height:var(--line-height-24);
+}

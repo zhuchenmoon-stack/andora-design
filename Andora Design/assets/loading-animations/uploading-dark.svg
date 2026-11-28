@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="lup" data-theme="dark" width="500" height="500" viewBox="0 0 200 200" role="img" aria-label="正在上传文件" stroke-linejoin="round" stroke-linecap="round"><defs><pattern id="lup-hatch" width="1.6" height="4" patternUnits="userSpaceOnUse"><path d="M0.4 0V4" stroke-width="0.5" style="stroke: var(--hatch);"/></pattern><radialGradient id="lup-fadeGrad" cx="50%" cy="56%" r="50%"><stop offset="0.5" stop-color="#fff"/><stop offset="1" stop-color="#000"/></radialGradient><mask id="lup-fade"><rect width="200" height="200" fill="url(#lup-fadeGrad)"/></mask></defs><style>
+  .lup {
+    --top: #FFFFFF;
+    --side: #F5F5F5;       /* #0B0B0B @ 4% over white */
+    --side2: #EBEBEB;
+    --hole: #EFEFEF;
+    --stroke: #B2B2B2;
+    --ground: rgba(11, 11, 11, 0.08);
+    --hatch: rgba(11, 11, 11, 0.1);
+    --rivet: #8A8A8A;
+    --led-off: #E0E0E0;
+    --accent: #EE994A;
+    --ok: #5BB977;
+    --ink: #8A8A8A;
+    --line: #CFCFCF;
+    --shadow: rgba(11, 11, 11, 0.06);
+  }
+  .lup[data-theme='dark'] {
+    --top: #161616;
+    --side: #1F1F1F;       /* #FFFFFF @ 4% over top */
+    --side2: #1A1A1A;
+    --hole: #121212;
+    --stroke: #4D4D4D;
+    --ground: rgba(255, 255, 255, 0.07);
+    --hatch: rgba(255, 255, 255, 0.08);
+    --rivet: #8A8A8A;
+    --led-off: #2E2E2E;
+    --ink: #8A8A8A;
+    --line: #3A3A3A;
+    --shadow: rgba(0, 0, 0, 0.35);
+  }
+  .lup .ground path { fill: none; stroke: var(--ground); stroke-width: .5; }
+  .lup .obj > path, .lup .obj > ellipse { stroke: var(--stroke); stroke-width: .8; }
+  /* content on the console top uses a finer hairline */
+  .lup .obj .fine :where(path, ellipse) { stroke: var(--stroke); stroke-width: .45; }
+  .lup .top { fill: var(--top); }
+  .lup .side { fill: var(--side); }
+  .lup .side2 { fill: var(--side2); }
+  .lup .hole { fill: var(--hole); }
+  .lup .obj .rivet { fill: var(--rivet); stroke: none; }
+  .lup .obj .slat { fill: none; stroke: var(--stroke); stroke-width: .5; opacity: .7; }
+  .lup .obj .status { fill: var(--ok); stroke: none; animation: lup-blink 2s ease-in-out infinite; }
+  @keyframes lup-blink { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
+  .lup .led { fill: var(--led-off); animation: lup-led 2s ease-in-out infinite; animation-delay: var(--l); }
+  @keyframes lup-led { 0%, 100% { fill: var(--led-off); } 20%, 45% { fill: var(--accent); } 65% { fill: var(--led-off); } }
+
+  /* upload pad */
+  .lup .obj .fine .ring-track { fill: none; opacity: .4; stroke-dasharray: 1.4 2.6; }
+  .lup .obj .fine .arc { fill: none; stroke: var(--accent); stroke-width: .8; stroke-dasharray: 24 76;
+    animation: lup-spin 2s linear infinite; }
+  @keyframes lup-spin { to { stroke-dashoffset: -100; } }
+  .lup .obj .fine .fshadow { fill: var(--shadow); stroke: none; transform-box: fill-box; transform-origin: center;
+    animation: lup-shadow 4s cubic-bezier(0.45, 0, 0.55, 1) infinite both; }
+  @keyframes lup-shadow {
+    0% { opacity: 0; transform: scale(1); }
+    7%, 14% { opacity: 1; transform: scale(1); }
+    56% { opacity: .35; transform: scale(.5); }
+    64%, 100% { opacity: 0; transform: scale(.5); }
+  }
+
+  /* data stream */
+  .lup .stream { animation: lup-stream 4s cubic-bezier(0.45, 0, 0.55, 1) infinite both; }
+  @keyframes lup-stream { 0%, 14% { opacity: 0; } 20%, 52% { opacity: 1; } 60%, 100% { opacity: 0; } }
+  .lup .obj .fine .bit { fill: var(--accent); stroke: none; opacity: 0;
+    animation: lup-bit 1.2s cubic-bezier(0.45, 0, 0.55, 1) infinite; animation-delay: var(--d); }
+  @keyframes lup-bit { 0% { transform: translateY(0); opacity: 0; } 20% { opacity: 1; } 75% { opacity: .8; } 100% { transform: translateY(-18.00px); opacity: 0; } }
+  .lup .obj .fine .ripple { fill: none; stroke: var(--accent); stroke-width: .6; opacity: 0;
+    transform-box: fill-box; transform-origin: center; animation: lup-ripple 1.2s ease-out infinite; }
+  @keyframes lup-ripple { 0% { opacity: .8; transform: scale(.6); } 100% { opacity: 0; transform: scale(2.1); } }
+
+  /* paper */
+  .lup .fold { fill: var(--side); }
+  .lup .obj .fine .chip { fill: var(--accent); stroke: none; opacity: .85; }
+  .lup .obj .fine .ink, .lup .obj .fine .txt { fill: none; stroke-width: .6; }
+  .lup .obj .fine .ink { stroke: var(--ink); }
+  .lup .obj .fine .txt { stroke: var(--line); }
+  .lup .file { animation: lup-file 4s cubic-bezier(0.45, 0, 0.55, 1) infinite both; }
+  @keyframes lup-file {
+    0% { opacity: 0; transform: translateY(-9.00px); }
+    7%, 14% { opacity: 1; transform: translateY(0); }
+    56% { opacity: 1; transform: translateY(-24.00px); }
+    64%, 100% { opacity: 0; transform: translateY(-31.50px); }
+  }
+
+  /* progress bar */
+  .lup .obj .fine .bar .track { fill: none; stroke: var(--line); stroke-width: .9; }
+  .lup .obj .fine .bar .fill { fill: none; stroke: var(--accent); stroke-width: .9; stroke-dasharray: 100;
+    animation: lup-progress 4s cubic-bezier(0.45, 0, 0.55, 1) infinite both; }
+  @keyframes lup-progress {
+    0%, 14% { stroke-dashoffset: 100; stroke: var(--accent); opacity: 1; }
+    58% { stroke-dashoffset: 0; stroke: var(--accent); opacity: 1; }
+    64%, 88% { stroke-dashoffset: 0; stroke: var(--ok); opacity: 1; }
+    95%, 100% { stroke-dashoffset: 0; stroke: var(--ok); opacity: 0; }
+  }
+
+  /* done badge */
+  .lup .ok-top { fill: var(--ok); }
+  .lup .badge .side { fill: var(--ok); filter: brightness(.88); }
+  .lup .obj .fine .badge :where(path, ellipse) { stroke: var(--ok); }
+  .lup .obj .fine .check { fill: none; stroke: #FFFFFF; stroke-width: .7; }
+  .lup .badge { animation: lup-badge 4s cubic-bezier(0.45, 0, 0.55, 1) infinite both; }
+  @keyframes lup-badge {
+    0%, 62% { opacity: 0; transform: translateY(-6.00px); }
+    69%, 88% { opacity: 1; transform: translateY(0); }
+    95%, 100% { opacity: 0; transform: translateY(-4.50px); }
+  }
+
+  .lup * { transition: fill .3s ease, stroke .3s ease; }
+  @media (prefers-reduced-motion: reduce) {
+    .lup * { animation: none !important; }
+    .lup .stream, .lup .badge { opacity: 0; }
+    .lup .obj .fine .bar .fill { stroke-dashoffset: 40; }
+  }
+</style><g class="ground" mask="url(#lup-fade)"><path d="M34.27 118.45L58.17 132.25L44.23 140.30L20.33 126.50Z" fill="url(#lup-hatch)" style="stroke: none;"/><path d="M157.76 125.35L171.71 133.40L145.81 148.35L131.87 140.30Z" fill="url(#lup-hatch)" style="stroke: none;"/><path d="M100.00 78.20L163.74 115.00L100.00 151.80L36.26 115.00Z"/><g><path d="M153.78 42.55L-25.49 146.05"/><path d="M46.22 42.55L225.49 146.05"/></g><g><path d="M225.49 83.95L46.22 187.45"/><path d="M-25.49 83.95L153.78 187.45"/></g></g><g class="obj"><path class="side" d="M47.14 97.75L47.28 98.54L47.68 99.31L48.33 100.01L49.21 100.63L95.02 127.07L96.09 127.58L97.31 127.96L98.63 128.19L100.00 128.27L101.37 128.19L102.69 127.96L103.91 127.58L104.98 127.07L150.79 100.63L151.67 100.01L152.32 99.31L152.72 98.54L152.86 97.75L152.86 115.00L152.72 115.79L152.32 116.56L151.67 117.26L150.79 117.88L104.98 144.32L103.91 144.83L102.69 145.21L101.37 145.44L100.00 145.52L98.63 145.44L97.31 145.21L96.09 144.83L95.02 144.32L49.21 117.88L48.33 117.26L47.68 116.56L47.28 115.79L47.14 115.00Z"/><path class="top" d="M150.79 94.88L151.67 95.49L152.32 96.19L152.72 96.96L152.86 97.75L152.72 98.54L152.32 99.31L151.67 100.01L150.79 100.63L104.98 127.07L103.91 127.58L102.69 127.96L101.37 128.19L100.00 128.27L98.63 128.19L97.31 127.96L96.09 127.58L95.02 127.07L49.21 100.63L48.33 100.01L47.68 99.31L47.28 98.54L47.14 97.75L47.28 96.96L47.68 96.19L48.33 95.49L49.21 94.88L95.02 68.42L96.09 67.92L97.31 67.54L98.63 67.31L100.00 67.23L101.37 67.31L102.69 67.54L103.91 67.92L104.98 68.42Z"/><path class="rivet" d="M99.20 71.07L100.80 71.07L100.80 71.99L99.20 71.99Z"/><path class="rivet" d="M53.79 97.29L55.38 97.29L55.38 98.21L53.79 98.21Z"/><path class="rivet" d="M99.20 123.51L100.80 123.51L100.80 124.43L99.20 124.43Z"/><ellipse class="status" cx="145.41437217445596" cy="97.75" rx="1.5492454999999998" ry="0.8944814999999999"/><path class="slat" d="M85.06 130.81L85.96 127.36"/><path class="slat" d="M86.46 131.62L87.35 128.17"/><path class="slat" d="M87.85 132.42L88.75 128.97"/><path class="slat" d="M89.24 133.23L90.14 129.78"/><path class="slat" d="M90.64 134.03L91.53 130.58"/><path class="slat" d="M92.03 134.84L92.93 131.39"/><circle class="led" cx="107.96743371481683" cy="133.975" r="0.8" style="--l: 0s;"/><circle class="led" cx="109.95929214352104" cy="132.825" r="0.8" style="--l: 0.12s;"/><circle class="led" cx="111.95115057222526" cy="131.675" r="0.8" style="--l: 0.24s;"/><circle class="led" cx="113.94300900092946" cy="130.525" r="0.8" style="--l: 0.36s;"/><circle class="led" cx="115.93486742963367" cy="129.375" r="0.8" style="--l: 0.48s;"/><g class="fine"><g class="bar"><path class="side2" d="M138.36 90.60L112.38 105.60L112.38 107.40L138.36 92.40Z"/><path class="side" d="M109.27 103.80L112.38 105.60L112.38 107.40L109.27 105.60Z"/><path class="top" d="M135.25 88.80L138.36 90.60L112.38 105.60L109.27 103.80Z"/><path class="track" d="M112.12 103.95L135.51 90.45"/><path class="fill" pathLength="100" d="M112.12 103.95L135.51 90.45"/></g><path class="side" d="M67.77 93.75L67.77 98.25A18.37 10.61 0 0 0 104.51 98.25L104.51 93.75A18.37 10.61 0 0 1 67.77 93.75Z"/><ellipse class="top" cx="86.14" cy="93.75" rx="18.37" ry="10.61"/><ellipse class="hole" cx="86.14" cy="93.75" rx="7.72" ry="4.45"/><ellipse class="ring-track" cx="86.14" cy="93.75" rx="13.23" ry="7.64"/><ellipse class="arc" cx="86.14" cy="93.75" rx="13.23" ry="7.64" pathLength="100"/><ellipse class="fshadow" cx="86.14" cy="93.75" rx="9.92" ry="5.73"/><g class="stream"><ellipse class="ripple" cx="86.14" cy="93.75" rx="7.72" ry="4.45"/><path class="bit" style="--d: -0.8s;" d="M80.74 90.75L82.84 91.95L80.74 93.15L78.64 91.95Z"/><path class="bit" style="--d: 0s;" d="M86.14 90.75L88.24 91.95L86.14 93.15L84.04 91.95Z"/><path class="bit" style="--d: -0.4s;" d="M91.54 90.75L93.64 91.95L91.54 93.15L89.44 91.95Z"/></g><g class="file"><path class="side" d="M73.41 92.25L84.33 98.55L84.33 99.60L73.41 93.30Z"/><path class="side2" d="M95.76 91.95L84.33 98.55L84.33 99.60L95.76 93.00Z"/><path class="top" d="M87.96 83.85L95.76 88.35L95.76 91.95L84.33 98.55L73.41 92.25Z"/><path class="fold" d="M95.76 88.35L92.64 90.15L95.76 91.95Z"/><path class="chip" d="M87.83 85.43L90.69 87.08L88.35 88.43L85.49 86.78Z"/><path class="ink" d="M83.55 87.90L89.78 91.50"/><path class="txt" d="M81.21 89.25L89.52 94.05"/><path class="txt" d="M78.87 90.60L87.18 95.40"/><path class="txt" d="M76.53 91.95L81.73 94.95"/></g><g class="badge"><path class="side" d="M80.82 89.40L80.82 90.75A5.33 3.08 0 0 0 91.47 90.75L91.47 89.40A5.33 3.08 0 0 1 80.82 89.40Z"/><ellipse class="ok-top" cx="86.14" cy="89.40" rx="5.33" ry="3.08"/><g transform="matrix(0.866 0.5 -0.866 0.5 100 88.90)"><path class="check" d="M-9.45 8.65L-7.95 10.07L-5.40 7.08"/></g></g></g></g></svg>

@@ -1,0 +1,7 @@
+{
+  "name": "figma-design-system-html",
+  "version": "1.0.0",
+  "private": true,
+  "description": "设计系统-组件库 · 原生 HTML / CSS / JavaScript",
+  "scripts": { "start": "node server.mjs", "dev": "node server.mjs" }
+}

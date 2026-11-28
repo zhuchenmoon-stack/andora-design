@@ -1,0 +1,55 @@
+{
+  "sourceFile": "FiJx6H7tTUkjU6tzgEBIR4",
+  "node": "175:499",
+  "addedTokens": [
+    {
+      "id": "VariableID:171:476",
+      "name": "--color-overlay-bg",
+      "values": {
+        "5:0": {
+          "r": 0,
+          "g": 0,
+          "b": 0,
+          "a": 0.6399999856948853
+        },
+        "5:1": {
+          "r": 0,
+          "g": 0,
+          "b": 0,
+          "a": 0.6399999856948853
+        }
+      }
+    },
+    {
+      "id": "VariableID:175:495",
+      "name": "--bg-codebox",
+      "values": {
+        "5:0": {
+          "r": 0.9305254220962524,
+          "g": 0.9354454278945923,
+          "b": 0.942005455493927,
+          "a": 1
+        },
+        "5:1": {
+          "r": 0.06114284321665764,
+          "g": 0.06392897665500641,
+          "b": 0.07097625732421875,
+          "a": 1
+        }
+      }
+    }
+  ],
+  "uiTokenCount": 61,
+  "verification": {
+    "lightAndDark": true,
+    "default632x164": true,
+    "rowPositionsAnd22pxLeading": true,
+    "highlightFillsResizedContainer": true,
+    "intrinsicTextWidthsPreserved": true,
+    "syntaxVariableBindingsMatchFigma": true,
+    "colorLibrary61Cards": true,
+    "narrowGalleryScrollsWithoutCodeWrapping": true,
+    "noScriptErrors": true,
+    "highlightStrokeExcludedFromLayout": true
+  }
+}

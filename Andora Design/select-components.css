@@ -1,0 +1,56 @@
+/* Figma 542:2429 + 241:3273: select trigger and expanded menu. */
+.select-examples{display:flex;flex-wrap:wrap;justify-content:center;gap:24px;max-width:100%}
+.select-example{display:flex;flex-direction:column;gap:8px;max-width:100%}
+.select-example-label{color:var(--text-secondary);font-size:var(--font-size-14);line-height:var(--line-height-14)}
+.ds-select{position:relative;width:240px;max-width:100%}
+.ds-select.is-multiple{width:320px}
+.ds-select[data-size="small"]{width:170px}
+.ds-select.ds-select-fit-options{display:inline-grid;width:max-content}
+.ds-select-fit-options > .ds-select-trigger,.select-width-options{grid-area:1 / 1;min-width:0}
+/* Reserve the menu padding, checkmark, gap and option padding for the widest label. */
+.select-width-options{display:grid;visibility:hidden;pointer-events:none;padding-inline:28px;font-size:var(--font-size-14);line-height:var(--line-height-16)}
+.select-width-options > span{grid-area:1 / 1;white-space:nowrap}
+.ds-select-trigger{display:flex;align-items:center;justify-content:space-between;width:100%;height:32px;padding:0;padding-inline:7px 3px;border:1px solid var(--button-border);border-radius:var(--radius-control);background:transparent;text-align:left}
+.ds-select[data-size="small"]>.ds-select-trigger{height:28px}
+.ds-select-trigger:hover:not(:disabled):not([aria-expanded=true],[data-validation-focus]:focus){border-color:var(--button-border-hover)}
+.ds-select-trigger:is([aria-expanded=true],[data-validation-focus]:focus){border-color:var(--color-brand);box-shadow:var(--shadow-focus)}
+.ds-select-trigger:disabled{background:var(--color-overlay-4);color:var(--text-disabled)}
+.ds-select-value{display:flex;gap:4px;align-items:center;min-width:0;overflow:hidden;white-space:nowrap;font-size:var(--font-size-14);line-height:var(--line-height-16);color:var(--text-tertiary)}
+.ds-select-value.has-value{color:var(--text-primary)}
+.ds-select-trigger:disabled .ds-select-value{color:var(--text-disabled)}
+.ds-select-value .tag{height:20px;padding:0 4px;line-height:var(--line-height-14);flex:none;color:var(--text-primary)}
+.select-more{display:inline-flex;align-items:center;height:20px;padding:0 4px;color:var(--text-secondary);flex:none}
+.ds-select-arrow{display:flex;align-items:center;justify-content:center;width:16px;height:16px;flex:none}
+.ds-select-arrow img{transform:rotate(-90deg)}
+.ds-select-clear{position:absolute;inset-inline-end:var(--space-8);inset-block-start:50%;transform:translateY(-50%);width:16px;height:16px;display:flex;align-items:center;justify-content:center}
+.ds-select-popup{position:fixed;display:flex;align-items:flex-start;gap:4px;z-index:60;max-width:calc(100vw - 16px);overflow:auto;padding:2px}
+.select-menu{width:164px;flex:none;padding:4px;border-radius:var(--radius-control);background:var(--bg-dropdown);backdrop-filter:blur(6px);box-shadow:var(--shadow-popover);outline:1px solid var(--color-overlay-8);outline-offset:-1px}
+.pagination-size-popup .select-menu{width:var(--select-menu-width,164px)}
+.ds-select-popup[data-select-popup]{width:max-content;--select-menu-limit:calc(100vw - 20px);--select-main-width:min(var(--select-menu-width,164px),var(--select-menu-limit))}
+.ds-select-popup[data-select-popup]:has(.select-child-menu){--select-main-width:min(164px,calc((100vw - 24px) / 2));--select-menu-limit:calc(100vw - 24px - var(--select-main-width))}
+[data-select-popup] .select-menu{width:var(--select-main-width)}
+[data-select-popup][data-fit-menu] > .select-menu{width:max-content;max-width:var(--select-menu-limit)}
+[data-select-popup] .select-child-menu{width:max-content;min-width:min(var(--select-content-min),var(--select-menu-limit));max-width:var(--select-menu-limit)}
+[data-select-popup="cascade"] .select-child-menu{--select-content-min:140px}
+[data-select-popup="cascade-multiple"] .select-child-menu{--select-content-min:164px}
+.ds-select-popup[data-select-popup]:has([data-select-level="2"]){--select-column-width:calc((100vw - 28px) / 3);--select-main-width:min(164px,var(--select-column-width));--select-menu-limit:var(--select-column-width)}
+[data-select-popup] [data-select-level="2"] .select-option{padding-inline-end:8px}
+.select-menu [role=menu]{display:flex;flex-direction:column;gap:4px}
+.select-option-row{position:relative;display:flex;height:32px;border-radius:var(--radius-inner)}
+.select-option-row:hover,.ds-select-popup:not(.using-pointer) .select-option-row:has(:focus-visible),.select-option-row.branch-open{background:var(--color-overlay-4)}
+.ds-select-popup.using-pointer button:focus-visible{outline:none}
+.select-option{display:flex;align-items:center;gap:4px;flex:1;min-width:0;height:32px;padding:0 16px 0 8px;text-align:left;font-size:var(--font-size-14);line-height:var(--line-height-14);border-radius:var(--radius-inner)}
+.select-option>span:last-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+[data-select-popup] .select-option{padding-inline:4px 24px}
+[data-select-popup].is-multiple .select-option{padding-left:8px}
+.select-tick{display:flex;align-items:center;justify-content:center;width:16px;height:16px;flex:0 0 16px}
+.select-tick img,.select-expand img{width:16px;height:16px}
+.select-check img{display:block}
+.select-option-row:hover .select-check .choice-box{border-color:var(--button-border-hover)}
+.select-expand{position:absolute;right:4px;top:8px;width:16px;height:16px;display:flex;align-items:center;justify-content:center}
+.select-expand img{transform:rotate(-90deg)}
+.select-menu-search{width:100%;margin-bottom:var(--space-4)}
+.select-empty{display:flex;align-items:center;justify-content:center;width:100%;color:var(--text-tertiary);padding:var(--space-16) var(--space-8);margin:0;text-align:center;line-height:var(--line-height-22)}
+#components #select .panel-body{flex-wrap:nowrap}
+#select .specimen-live{min-width:0;width:100%}
+.select-example{min-width:0}

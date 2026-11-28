@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="80" height="80" viewBox="0 0 320 320" fill="none" stroke-linecap="round" stroke-linejoin="round" role="img" aria-labelledby="timestamp-convert-dark-card-title timestamp-convert-dark-card-desc">
+  <title id="timestamp-convert-dark-card-title">时间戳转换</title>
+  <desc id="timestamp-convert-dark-card-desc">等轴表盘上的回转箭头表示时间转换。</desc>
+  <g id="timestamp-convert-dark-card-scene" transform="translate(160 160) scale(1.08) translate(-160 -160)">
+  <defs><radialGradient id="timestamp-convert-dark-card-fade" cx="159" cy="192" r="128" gradientUnits="userSpaceOnUse"><stop offset=".18" stop-color="#3B3C40"/><stop offset="1" stop-color="#3B3C40" stop-opacity="0"/></radialGradient></defs>
+  <path d="M39 122.72l240 138.56M39 261.28l240 -138.56" stroke="url(#timestamp-convert-dark-card-fade)" stroke-width="1"/>
+  <g id="timestamp-convert-dark-card-dial">
+    <path d="M70 148v17a90 51.96 0 0 0 180 0v-17Z" fill="#232427" stroke="#898C91" stroke-width="2.75"/>
+    <ellipse cx="160" cy="148" rx="90" ry="51.96" fill="#1B1C1F" stroke="#898C91" stroke-width="2.75"/>
+    <path d="M101 148h9m50-37v6m59 31h-9m-59 31v-6" stroke="#808389" stroke-width="2.84"/>
+    <path d="M130 138l30 10 21-23" stroke="#B0B3B6" stroke-width="4.58"/>
+    <ellipse cx="160" cy="148" rx="4.5" ry="2.65" fill="#B0B3B6"/>
+  </g>
+  <g id="timestamp-convert-dark-card-conversion-arrow">
+    <path d="M253 189c-10 19-39 34-70 38m9-7-10 7 12 3" stroke="#F0A051" stroke-width="3.93"/>
+  </g>
+  </g>
+</svg>

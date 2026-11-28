@@ -1,0 +1,130 @@
+{
+  "source": {
+    "fileKey": "FiJx6H7tTUkjU6tzgEBIR4",
+    "nodeId": "79:389",
+    "newIconContext": "work/design-system-html/icon-context-209-737.jsx"
+  },
+  "previousCount": 96,
+  "currentCount": 97,
+  "added": [
+    {
+      "name": "开始",
+      "nodeId": "209:737",
+      "assets": [
+        "assets/icons/936fe.svg"
+      ]
+    }
+  ],
+  "renamed": [],
+  "removed": [],
+  "buttonReplacement": {
+    "components": [
+      "126:800",
+      "126:826"
+    ],
+    "sizes": [
+      32,
+      28
+    ],
+    "iconSize": 14,
+    "states": [
+      "默认",
+      "悬停",
+      "禁用"
+    ]
+  },
+  "previousSync": {
+    "source": {
+      "fileKey": "FiJx6H7tTUkjU6tzgEBIR4",
+      "nodeId": "79:389",
+      "metadata": "work/design-system-html/icon-board-metadata-20261101.xml",
+      "stepIconsManifest": "work/design-system-html/steps-assets-20261103.json"
+    },
+    "previousCount": 95,
+    "currentCount": 96,
+    "added": [
+      {
+        "nodeId": "161:420",
+        "name": "输入框内关闭"
+      }
+    ],
+    "renamed": [],
+    "removed": [],
+    "verification": {
+      "all96ArchiveFilesMatchOriginals": true,
+      "newIconSearchAndDetails": true,
+      "inputClearGeometry": "16px slot / 9px original SVG",
+      "lightAndDark": true
+    },
+    "previousSync": {
+      "previousCount": 81,
+      "currentCount": 85,
+      "added": [
+        {
+          "nodeId": "86:380",
+          "name": "白天模式"
+        },
+        {
+          "nodeId": "86:352",
+          "name": "黑夜模式"
+        },
+        {
+          "nodeId": "91:581",
+          "name": "添加"
+        },
+        {
+          "nodeId": "111:311",
+          "name": "关闭"
+        }
+      ],
+      "renamed": [
+        {
+          "nodeId": "33:1531",
+          "previousName": "Group 76",
+          "name": "设置"
+        },
+        {
+          "nodeId": "33:1551",
+          "previousName": "Group 77",
+          "name": "邮件"
+        },
+        {
+          "nodeId": "46:79",
+          "previousName": "Group 94",
+          "name": "解锁"
+        },
+        {
+          "nodeId": "46:80",
+          "previousName": "Group 95",
+          "name": "锁定"
+        }
+      ],
+      "removed": [],
+      "verification": {
+        "lightAndDark": true,
+        "all85AssetsLoaded": true,
+        "allPreviewsCentered": true,
+        "updatedSearchAndDetailTitles": true,
+        "updatedSvgCopyAndDownload": true,
+        "all85ArchiveFilesMatchOriginals": true
+      }
+    }
+  },
+  "verification": {
+    "all97ArchiveFilesMatchOriginals": true,
+    "newIconSearchAndDetails": true,
+    "copyAndDownload": true,
+    "lightAndDark": true,
+    "buttonAssets": "Original 14px SVGs; normal/hover/disabled and both sizes checked",
+    "buttonSizes": [
+      [
+        72,
+        32
+      ],
+      [
+        64,
+        28
+      ]
+    ]
+  }
+}
