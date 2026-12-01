@@ -22,10 +22,11 @@ function renderAiChat() {
     .replace('<button ',`<button data-ai-chat-action="${id}" `);
   return `<div class="ai-chat-flow">
     <form class="ai-chat-composer" data-node-id="434:7617">
+      <span class="ds-data-card-background ds-data-card-background--ai-dialog" data-chart-color-mode="141:10" aria-hidden="true"></span>
       <log-ai-dot state="default" aria-hidden="true"></log-ai-dot>
       ${catalogueField('input',false,{label:'输入问题',id:'ai-chat-question',placeholder:'请输入问题来使用小易',clearable:false})}
       ${catalogueButton({id:'ai-ask',title:'询问',label:'询问',type:'primary'},false,false,{demo:false,submit:true})}
-      ${catalogueButton({id:'ai-close',title:'关闭小易对话',label:'关闭小易对话',type:'icon-button large ai-chat-close',icon:'ai-chat/c0249',ink:'icon-input'},false,false,{demo:false})}
+      ${catalogueButton({id:'ai-close',title:'关闭小易对话',label:'关闭小易对话',type:'icon-button large ai-chat-close',icon:closeIconAssets.large,ink:'icon-input'},false,false,{demo:false})}
     </form>
     <section class="ai-chat-panel ai-chat-recent" aria-labelledby="ai-chat-recent-title" data-node-id="434:7633">
       <h2 id="ai-chat-recent-title">最近</h2>

@@ -18,7 +18,7 @@ function wireSystemSearch(dialog) {
   });
   const entries=[...components,...pages];
   const label='搜索组件、规范或页面';
-  const closeButton=`<button type="button" class="system-search-close inline-icon-button" aria-label="关闭通用搜索">${specimenAsset('log-search/d1e23','icon-input')}</button>`;
+  const closeButton=`<button type="button" class="system-search-close inline-icon-button" aria-label="关闭通用搜索">${specimenAsset(closeIconAssets.large,'icon-input')}</button>`;
 
   dialog.innerHTML=`
     ${catalogueField('search',false,{

@@ -18,7 +18,7 @@ function conversationButton(label,action,{icon,type='',small=true,disabled=false
 function renderConversationReview(id) {
   const [source,region,metric]=conversationReviewFields.map(field=>selectControl(`${id}-review-${field.id}`,field.label));
   const tag=label=>catalogueTag(catalogueTagVariants[0],false,{label,info:true});
-  return `<section class="ds-ai-review" role="dialog" aria-labelledby="${id}-review-title" data-node-id="422:1383">
+  return `<section class="ds-ai-review" role="dialog" aria-labelledby="${id}-review-title" data-node-id="542:3906">
     <div class="ds-ai-review-body">
       <h3 id="${id}-review-title" tabindex="-1">已拆解自然语言</h3>
       <div class="ds-ai-review-fields">
@@ -41,17 +41,18 @@ function renderConversationReview(id) {
 
 function renderAiConversation(id) {
   const controls=`${conversationButton('添加附件','attach',{icon:'ai-conversation/fa31f',type:'icon-button large',small:false})}<div class="ds-ai-composer-actions">${selectControl(`${id}-model`,'选择模型')}${conversationButton('发送','send',{type:'primary',disabled:true})}</div>`;
-  return `<section class="ds-ai-conversation" id="${escapeHTML(id)}" aria-label="AI 对话框" data-node-id="411:1512">
+  return `<section class="ds-ai-conversation" id="${escapeHTML(id)}" aria-label="AI 对话框" data-node-id="542:3479" data-chart-color-fallback="141:9">
+    <span class="ds-data-card-background" aria-hidden="true"></span>
     <header class="ds-ai-header"><log-ai-dot state="default" aria-hidden="true"></log-ai-dot><strong>你的日志分析助手</strong>${conversationButton('新对话','new',{type:'left-icon',icon:'ai-conversation/d6929'})}</header>
     <div class="ds-ai-history"><div class="ds-ai-messages" role="log" aria-label="对话记录" aria-live="polite" tabindex="0"></div></div>
     <form class="ds-ai-composer">${catalogueField('textarea',false,{id:`${id}-question`,label:'继续追问',placeholder:'继续追问',clearable:false,footer:controls})}<input type="file" multiple hidden aria-label="添加附件"></form>
-    <div class="ds-ai-review-overlay" data-node-id="430:6641" hidden>${renderConversationReview(escapeHTML(id))}</div>
+    <div class="ds-ai-review-overlay" data-node-id="542:3905" hidden>${renderConversationReview(escapeHTML(id))}</div>
   </section>`;
 }
 
 function renderAiAnalysisCard(result,{index,selected=false,unavailable=false}={}) {
   const count=typeof result.total==='number'?result.total.toLocaleString('en-US'):escapeHTML(result.total);
-  return `<button type="button" class="ds-ai-result" data-node-id="446:2529"${index===undefined?'':` data-conversation-action="result-${index}"`} aria-pressed="${selected}"${unavailable?' aria-disabled="true"':''}>
+  return `<button type="button" class="ds-ai-result" data-node-id="542:3991"${index===undefined?'':` data-conversation-action="result-${index}"`} aria-pressed="${selected}"${unavailable?' aria-disabled="true"':''}>
     <span class="ds-data-card-background" aria-hidden="true"></span>
     <span class="ds-ai-result-icon">${specimenAsset('ai-conversation/68bb8','icon-canvas')}</span>
     <span class="ds-ai-result-content">
@@ -290,7 +291,7 @@ function wireAiConversation(root,{onSubmit,onNew,onResult,previewScrollbar=false
     renderMessages();
     parseTimer=setTimeout(()=>{
       showReviewOverlay(true);
-      root.dataset.nodeId='422:1180';
+      root.dataset.nodeId='542:3838';
       if(root.getClientRects().length)reviewTitle.focus({preventScroll:true});
     },aiChatParseDuration);
   }
@@ -301,7 +302,7 @@ function wireAiConversation(root,{onSubmit,onNew,onResult,previewScrollbar=false
     reviewTime.close();
     closeActiveSelect();
     showReviewOverlay(false);
-    root.dataset.nodeId='411:1512';
+    root.dataset.nodeId='542:3479';
     renderMessages();
   }
   function cancelReview() {

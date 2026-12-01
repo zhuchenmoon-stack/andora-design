@@ -1,6 +1,16 @@
-/* Figma AI 对话框 411:1513. The width is shared with both host layouts. */
+/* Figma AI 对话框 542:3478. The width is shared with both host layouts. */
 :root { --ai-conversation-width:396px; }
-.ds-ai-conversation { --ai-scrollbar-width:4px; position:relative; isolation:isolate; display:flex; flex:none; flex-direction:column; width:var(--ai-conversation-width); height:100%; min-height:0; outline:1px solid var(--bg-card-border); outline-offset:-1px; border-radius:var(--radius-control); background:var(--bg-card); overflow:hidden; }
+.ds-ai-conversation { --ai-scrollbar-width:4px; position:relative; isolation:isolate; display:flex; flex:none; flex-direction:column; width:var(--ai-conversation-width); height:100%; min-height:0; border-radius:var(--radius-control); overflow:hidden; }
+.ds-ai-conversation > .ds-data-card-background {
+  --data-card-gradient-start:var(--chart-color-green-100);
+  --data-card-gradient-end:var(--chart-color-blue-100);
+  --data-card-gradient-angle:95.89586deg;
+  --data-card-gradient-inset:6.39% 1.71% 2.3% 2.76%;
+  --data-card-tint-radius:6px;
+  --data-card-surface:var(--bg-ai-card);
+  --data-card-stroke:var(--color-overlay-2);
+  border-radius:6px;
+}
 .ds-ai-header { display:flex; align-items:center; gap:var(--space-8); flex:none; padding:var(--space-12); background:linear-gradient(97.537deg,var(--chart-color-blue-20) .74464%,var(--chart-color-purple-10)); }
 .ds-ai-header log-ai-dot { --ai-dot-size:24px; flex:none; }
 .ds-ai-header log-ai-dot::part(artwork) { transform:scale(1.28); }
@@ -40,7 +50,7 @@
 .ds-ai-message.is-user { align-items:flex-end; }
 .ds-ai-return { display:flex; flex-direction:column; gap:var(--space-12); min-width:0; color:var(--text-primary); }
 .ds-ai-message-text { font-size:14px; line-height:22px; overflow-wrap:anywhere; }
-.ds-ai-message.is-user .ds-ai-message-text { width:fit-content; max-width:min(100%,328px); padding:8px; border-radius:var(--radius-control); background:var(--bg-info); white-space:pre-wrap; }
+.ds-ai-message.is-user .ds-ai-message-text { width:fit-content; max-width:min(100%,328px); padding:8px; border-radius:var(--radius-control); background:var(--color-brand-8); white-space:pre-wrap; }
 .ds-ai-message-tools { display:flex; align-items:center; gap:4px; min-height:24px; opacity:0; pointer-events:none; }
 .ds-ai-message:hover .ds-ai-message-tools,.ds-ai-message:focus-within .ds-ai-message-tools { opacity:1; pointer-events:auto; }
 .ds-ai-message-tools time { display:inline-flex; align-items:center; gap:var(--space-4); margin-inline-start:var(--space-4); color:var(--text-tertiary); font-size:14px; line-height:14px; white-space:nowrap; }
@@ -54,7 +64,8 @@
 .ds-ai-result {
   --data-card-gradient-inset:7px 5px 5px 8px;
   --data-card-tint:var(--color-brand-48);
-  --data-card-stroke:var(--color-overlay-4);
+  --data-card-surface:var(--bg-card);
+  --data-card-stroke:var(--color-overlay-8);
   position:relative; isolation:isolate;
   display:flex; align-items:center; width:100%; min-width:0; height:56px; gap:var(--space-12);
   padding:0 var(--space-8) 0 var(--space-12);

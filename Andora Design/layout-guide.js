@@ -71,6 +71,7 @@
     ${layoutGuideCard('layout-grid','12 列栅格',`
       <p class="layout-guide-copy">列宽随可用空间均分，列与列之间的槽宽固定为 <strong>12px</strong>。让内容块的左右边缘对齐列边界。空间不足时，增加跨列数或改为整行排列。</p>
       ${arrangements.map(gridPanel).join('')}
+      <p class="layout-guide-copy"><strong>表格和表单</strong>　默认填满所在容器的可用宽度。按页面分配的宽度伸缩，组件库里的示例宽度只用于预览。空间不足时，表格在自身容器内横向滚动，多列表单按需换行或改为单列。</p>
       <p class="layout-guide-copy layout-guide-note"><strong>设计交付</strong>　标注适配宽度、固定区与伸缩区、内容最大宽度、页面留白和槽宽，并注明各区块的起始列与跨列数。 <a href="https://ant.design/docs/spec/layout-cn/" target="_blank" rel="noopener noreferrer">参考 Ant Design 布局规范</a></p>
     `,catalogueTabs({
       labels:arrangements.map(({label})=>label),label:'栅格组合',small:true,

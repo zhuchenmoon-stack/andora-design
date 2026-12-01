@@ -1,4 +1,6 @@
-<svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
-<path d="M6.7875 1.5375C7.8375 0.4875 8.625 0.4875 9.675 1.5375L10.4625 2.325C11.5125 3.375 11.5125 4.1625 10.4625 5.2125L5.2125 10.4625C4.1625 11.5125 3.375 11.5125 2.325 10.4625L1.5375 9.675C0.4875 8.625 0.4875 7.8375 1.5375 6.7875L6.7875 1.5375Z" stroke-linecap="round" stroke-linejoin="round" stroke="#149E32"/>
-<path d="M3.375 5.475L6.525 8.625M5.475 3.375L8.625 6.525M5.475 5.475H5.48025M6.525 6.525H6.53025" stroke-linecap="round" stroke-linejoin="round" stroke="#149E32"/>
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="11.5" height="11.5" viewBox="0 0 11.5 11.5" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Group 108">
+<path id="Vector" d="M6.5375 1.2875C7.5875 0.2375 8.375 0.2375 9.425 1.2875L10.2125 2.075C11.2625 3.125 11.2625 3.9125 10.2125 4.9625L4.9625 10.2125C3.9125 11.2625 3.125 11.2625 2.075 10.2125L1.2875 9.425C0.2375 8.375 0.2375 7.5875 1.2875 6.5375L6.5375 1.2875Z" stroke-linecap="round" stroke-linejoin="round" stroke="#149E32"/>
+<path id="Vector_2" d="M3.125 5.225L6.275 8.375M5.225 3.125L8.375 6.275M5.225 5.225H5.23025M6.275 6.275H6.28025" stroke-linecap="round" stroke-linejoin="round" stroke="#149E32"/>
+</g>
 </svg>

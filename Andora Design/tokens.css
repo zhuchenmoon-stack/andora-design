@@ -93,6 +93,7 @@
   --ff-overlay-8: rgba(255, 255, 255, 0.08);
   --ff-overlay-16: rgba(255, 255, 255, 0.16);
   --data-card-64: rgba(255, 255, 255, 0.64);
+  --bg-ai-card: rgba(255, 255, 255, 0.96);
   --ai-card-selected: #6c8094;
   --color-overlay-32: rgba(11, 11, 11, 0.32);
   --color-overlay-48: rgba(11, 11, 11, 0.48);
@@ -144,8 +145,8 @@
   --bg-dropdown: rgba(30, 32, 34, 0.88);
   --bg-notice: var(--bg-info);
   --bg-codebox: #101012;
-  --red-text: #fc5f5f;
-  --red-icon: #ffcbcb;
+  --red-text: #e13636;
+  --red-icon: #ffe7e7;
   --red: #fc5f5f;
   --red-96: rgba(252, 95, 95, 0.96);
   --red-80: rgba(252, 95, 95, 0.8);
@@ -155,8 +156,8 @@
   --red-16: rgba(252, 95, 95, 0.16);
   --red-8: rgba(252, 95, 95, 0.08);
   --red-4: rgba(252, 95, 95, 0.04);
-  --yellow-text: #e7ac3d;
-  --yellow-icon: #feeac3;
+  --yellow-text: #ab7817;
+  --yellow-icon: #fff7e9;
   --yellow: #e7ac3d;
   --yellow-96: rgba(231, 172, 61, 0.96);
   --yellow-80: rgba(231, 172, 61, 0.8);
@@ -166,8 +167,8 @@
   --yellow-16: rgba(231, 172, 61, 0.16);
   --yellow-8: rgba(231, 172, 61, 0.08);
   --yellow-4: rgba(231, 172, 61, 0.04);
-  --green-text: #2cd350;
-  --green-icon: #bbfbc9;
+  --green-text: #149e32;
+  --green-icon: #e4ffea;
   --green: #2cd350;
   --green-96: rgba(44, 211, 80, 0.96);
   --green-80: rgba(44, 211, 80, 0.8);
@@ -186,7 +187,7 @@
   --color-ff-64: rgba(255, 255, 255, 0.64);
   --bg-info: #1e2022;
   --bg-button-info: #2a3038;
-  --modal-siderbar-selected: #313438;
+  --modal-siderbar-selected: var(--card-hover);
   --button-inverse-bg: #ffffff;
   --button-inverse-text: #0e0e0e;
   --button-inverse-bg-hover: #eaeaea;
@@ -197,6 +198,7 @@
   --ff-overlay-8: rgba(255, 255, 255, 0.08);
   --ff-overlay-16: rgba(255, 255, 255, 0.16);
   --data-card-64: color-mix(in srgb, var(--bg-card) 82%, transparent);
+  --bg-ai-card: color-mix(in srgb, var(--bg-card) 96%, transparent);
   --ai-card-selected: #2e343a;
   --color-overlay-32: rgba(255, 255, 255, 0.32);
   --color-overlay-48: rgba(255, 255, 255, 0.48);

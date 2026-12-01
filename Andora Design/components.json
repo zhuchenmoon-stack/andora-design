@@ -1,7 +1,7 @@
 {
   "sourceFile": "FiJx6H7tTUkjU6tzgEBIR4",
   "sourceNode": "79:387",
-  "updated": "2026-11-21",
+  "updated": "2026-11-30",
   "presentation": "12-column packed grid; interactive 32px / 28px button sizes with disabled specimens below; read-only 20px tags with 12px original icons; semantic tables with frozen columns",
   "groups": [
     {
@@ -69,7 +69,8 @@
         "small-value",
         "chart-tooltip",
         "general-tooltip-example",
-        "info-bar"
+        "info-bar",
+        "important-info-bar"
       ]
     },
     {
@@ -199,7 +200,10 @@
       "kind": "button",
       "type": "text-button text-right",
       "label": "文字按钮",
-      "icon": "inside-stroke/b3b88"
+      "icon": "inside-stroke/b3b88",
+      "variants": {
+        "leftIcon": "542:1957"
+      }
     },
     {
       "id": "dropdown",
@@ -263,18 +267,30 @@
       "title": "输入框",
       "node": "542:1592",
       "kind": "input",
-      "errorNode": "371:729",
+      "errorNode": "542:1607",
       "variants": {
+        "default": "542:1593",
+        "hover": "542:1595",
+        "typing": "542:1597",
+        "filled": "542:1603",
+        "disabled": "542:1605",
+        "small": "652:2366",
         "steppers": "680:6710",
         "stepHover": "680:6733"
       }
     },
     {
       "id": "search",
-      "title": "带图标输入框",
-      "node": "241:2592",
+      "title": "输入框-左侧图标",
+      "node": "542:1609",
       "kind": "input",
-      "aliases": ["搜索框"]
+      "aliases": ["带图标输入框", "搜索框"],
+      "variants": {
+        "default": "542:1610",
+        "hover": "542:1617",
+        "typing": "542:1624",
+        "disabled": "542:1635"
+      }
     },
     {
       "id": "textarea",
@@ -427,7 +443,7 @@
     {
       "id": "tags",
       "title": "标签",
-      "node": "542:1962",
+      "node": "775:5478",
       "kind": "tag"
     },
     {
@@ -479,20 +495,30 @@
       "id": "ai-conversation",
       "title": "AI 对话框",
       "kind": "ai-conversation",
-      "node": "411:1513"
+      "node": "542:3478"
     },
     {
       "id": "ai-result-card",
       "title": "AI 结果卡片",
       "kind": "ai-result-card",
-      "node": "446:2529"
+      "node": "542:3991"
     },
     {
       "id": "select",
       "title": "下拉选择框",
-      "node": "150:3284",
+      "node": "542:2429",
       "kind": "select",
-      "popupNode": "241:3273"
+      "popupNode": "241:3273",
+      "variants": {
+        "default": "542:2430",
+        "hover": "542:2435",
+        "open": "542:2440",
+        "singleSelected": "542:2445",
+        "disabled": "542:2450",
+        "multipleSelected": "542:2455",
+        "multipleOpen": "542:2465",
+        "small": "652:2361"
+      }
     },
     {
       "id": "image-upload",
@@ -665,6 +691,12 @@
       "title": "信息条",
       "node": "542:3940",
       "kind": "info-bar"
+    },
+    {
+      "id": "important-info-bar",
+      "title": "重要信息条",
+      "node": "775:4548",
+      "kind": "important-info-bar"
     }
   ],
   "layoutSourceNode": "130:1122",
@@ -922,6 +954,11 @@
       600
     ],
     [
+      "important-info-bar",
+      12,
+      860
+    ],
+    [
       "avatar-dropdown",
       3,
       220
@@ -1130,9 +1167,10 @@
     "itemHeight": 32,
     "itemGap": 4,
     "checkboxMixedNode": "314:734",
-    "clearIconNode": "161:420",
+    "clearIconNode": "548:694",
     "clearIconSlot": 16,
-    "clearIconArtwork": 9,
+    "clearIconArtwork": 7.75,
+    "clearIconEndInset": 4,
     "hoverFill": "transparent",
     "hoverBorder": "--button-border-hover",
     "cascadeTracking": "pointer and keyboard; close child menu on leaf rows",
@@ -1154,10 +1192,10 @@
     "popupHover": "--color-overlay-8"
   },
   "searchIconSpec": {
-    "sourceNode": "241:2592",
+    "sourceNode": "542:1609",
     "slotSize": 16,
-    "normalAsset": "assets/91314.svg",
-    "disabledAsset": "assets/5d21f.svg",
+    "normalAsset": "assets/fields/search-leading.svg",
+    "disabledAsset": "assets/fields/search-leading.svg",
     "appliesTo": [
       "search",
       "icon-library-search",
@@ -1894,22 +1932,36 @@
   },
   "tagTypographySpec": {
     "nodes": {
-      "tag": "542:1962",
+      "tag": "775:5478",
       "iconTag": "542:1973"
     },
     "appliesTo": "All five color variants, with or without icons",
     "font": "PingFang SC",
-    "weight": 400,
-    "fontSize": 14,
+    "weight": 600,
+    "fontSize": 12,
     "lineHeight": 14,
-    "latinLineHeight": 16,
+    "latinLineHeight": 14,
     "height": 20,
+    "radius": 4,
     "paddingInline": 4,
-    "insideStroke": 1,
-    "colorStrokeOpacity": 0.64,
+    "insideStroke": 0,
+    "backgrounds": {
+      "default": "--bg-info",
+      "brand": "--color-brand-16",
+      "yellow": "--yellow-16",
+      "red": "--red-16",
+      "green": "--green-16"
+    },
+    "textColors": {
+      "default": "--text-secondary",
+      "brand": "--color-brand",
+      "yellow": "--yellow-text",
+      "red": "--red-text",
+      "green": "--green-text"
+    },
     "iconSlot": 12,
     "iconGap": 2,
-    "sourceDate": "2026-11-21"
+    "sourceDate": "2026-11-30"
   },
   "timePickerSpec": {
     "triggerNode": "300:729",
@@ -2230,13 +2282,13 @@
     }
   },
   "aiConversationSpec": {
-    "node": "411:1513",
+    "node": "542:3478",
     "variants": [
-      "411:1512",
-      "411:1514",
-      "411:1626",
-      "411:1871",
-      "422:1180"
+      "542:3479",
+      "542:3563",
+      "542:3643",
+      "542:3751",
+      "542:3838"
     ],
     "size": [
       396,
@@ -2247,16 +2299,29 @@
       "ai-results"
     ],
     "layout": "Fixed 396px conversation; the catalogue example uses the conversation's own controls; flex column; header and composer hug contents; message area fills and scrolls; right-aligned content-sized model select; 208px image preview preserving intrinsic ratio",
+    "background": {
+      "surface": "--bg-ai-card",
+      "stroke": "--color-overlay-2",
+      "cssBackdropBlur": 24,
+      "gradient": [
+        "--chart-color-green-100",
+        "--chart-color-blue-100"
+      ],
+      "gradientAngle": 95.89586,
+      "tintInset": "6.39% 1.71% 2.3% 2.76%",
+      "chartColorFallback": "141:9"
+    },
     "userBubble": {
       "maxWidth": 328,
       "padding": 8,
+      "background": "--color-brand-8",
       "align": "end",
       "wrap": "hug content within the available width"
     },
     "assistantReply": {
       "nodes": [
-        "411:1456",
-        "411:2105"
+        "542:3521",
+        "542:3605"
       ],
       "contentGap": 12,
       "toolsGap": 4,
@@ -2264,14 +2329,16 @@
       "bodyColor": "--text-primary"
     },
     "analysisCard": {
-      "node": "446:2529",
+      "node": "542:3991",
       "instances": [
-        "446:2548",
-        "446:2567"
+        "542:3532",
+        "542:3610",
+        "542:3690",
+        "542:3798"
       ]
     },
     "messageScrollbar": {
-      "node": "423:1701",
+      "node": "542:3642",
       "thumbWidth": 4,
       "thumbRadius": 2,
       "thumbColor": "--button-border",
@@ -2279,12 +2346,12 @@
       "track": "transparent"
     },
     "reviewPanel": {
-      "node": "422:1383",
+      "node": "542:3906",
       "width": "fill the overlay between its 12px side insets",
       "placement": "at the bottom of the conversation overlay with a 12px inset",
       "height": "hug contents and scroll the body if it exceeds the available height",
       "overlay": {
-        "node": "430:6641",
+        "node": "542:3905",
         "scope": "fill the AI conversation's width and height",
         "background": "--color-overlay-bg"
       },
@@ -2294,10 +2361,10 @@
     }
   },
   "aiResultCardSpec": {
-    "node": "446:2529",
+    "node": "542:3991",
     "variants": {
-      "default": "446:2528",
-      "selected": "446:2530"
+      "default": "542:3992",
+      "selected": "542:4010"
     },
     "referenceSize": [
       325,
@@ -2311,8 +2378,8 @@
     "blur": 24,
     "default": {
       "tint": "--color-brand-48",
-      "surface": "--data-card",
-      "stroke": "--color-overlay-4"
+      "surface": "--bg-card",
+      "stroke": "--color-overlay-8"
     },
     "selected": {
       "tint": "--color-brand",
@@ -2362,10 +2429,13 @@
     "padding": 12,
     "gap": 8,
     "minHeight": 52,
+    "borderWidth": 1,
+    "borderAlign": "inside",
+    "borderOpacity": 0.32,
     "borders": {
-      "blue": "--color-brand-64",
-      "yellow": "--yellow-64",
-      "red": "--red-64"
+      "blue": "--color-brand-32",
+      "yellow": "--yellow-32",
+      "red": "--red-32"
     },
     "fontSize": 14,
     "lineHeight": 22,
@@ -2377,6 +2447,46 @@
       "--red-4"
     ],
     "button": "catalogueButton, 28px, vertically centered",
+    "event": "infobaraction with {message,tone}"
+  },
+  "importantInfoBarSpec": {
+    "node": "775:4548",
+    "variants": {
+      "green": "775:4547",
+      "yellow": "775:4549",
+      "red": "775:4563"
+    },
+    "referenceWidth": 812,
+    "minHeight": 48,
+    "radius": 4,
+    "paddingInline": 12,
+    "gap": 8,
+    "fontSize": 16,
+    "lineHeight": 24,
+    "textColor": "--text-primary",
+    "background": {
+      "surface": "--data-card-64",
+      "stroke": "--color-overlay-4",
+      "cssBackdropBlur": 12,
+      "tintInset": "15.93% 0 4.9%",
+      "tints": {
+        "green": "--green",
+        "yellow": "--yellow",
+        "red": "--red"
+      }
+    },
+    "icon": {
+      "node": "726:828",
+      "asset": "assets/icons/todo.svg",
+      "size": 16,
+      "colors": {
+        "green": "--green-text",
+        "yellow": "--yellow-text",
+        "red": "--red-text"
+      }
+    },
+    "button": "catalogueButton, 28px text-right, vertically centered",
+    "render": "renderImportantInfoBar",
     "event": "infobaraction with {message,tone}"
   },
   "aiResultsPageSpec": {

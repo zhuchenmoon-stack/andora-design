@@ -592,10 +592,10 @@
     ]
   },
   {
-    "name": "关闭",
-    "nodeId": "111:311",
+    "name": "关闭-大",
+    "nodeId": "548:693",
     "assets": [
-      "assets/icons/677dc.svg"
+      "assets/icons/close-large.svg"
     ]
   },
   {
@@ -606,10 +606,13 @@
     ]
   },
   {
-    "name": "输入框内关闭",
-    "nodeId": "161:420",
+    "name": "关闭-小",
+    "nodeId": "548:694",
     "assets": [
-      "assets/a4de7.svg"
+      "assets/icons/close-small.svg"
+    ],
+    "aliases": [
+      "输入框内关闭"
     ]
   },
   {

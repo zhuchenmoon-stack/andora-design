@@ -17,7 +17,7 @@ const emptyArtworkExamples=[
 const cataloguePagesWithRail={components:'通用组件目录','data-display':'内容展示目录'};
 const dataDisplayCards=new Set([
   'data-button','tags','icon-tags','table-actions','table','scroll-table','batch-table','table-bulk',
-  'small-value','chart-tooltip','code-container','content-card','info-bar','tool-entry-card','personal-card','accordion','list','description-list','settings-list',
+  'small-value','chart-tooltip','code-container','content-card','info-bar','important-info-bar','tool-entry-card','personal-card','accordion','list','description-list','settings-list',
   'left-label-form','top-label-form','empty-artwork','multi-select-list','title-description'
 ]);
 const agentCards=new Set(['ai-conversation','ai-result-card']);
@@ -35,14 +35,14 @@ const sections = [
   {id:'icon-primary',title:'图标主要按钮',node:'241:2733',kind:'button',type:'primary left-icon',label:'运行',icon:'icons/7d3bd'},
   {id:'icon-label',title:'图标按钮',node:'126:800',kind:'button',type:'left-icon',label:'运行',icon:'icons/43cc1'},
   {id:'data-button',title:'数据按钮',node:'223:2337',kind:'data-button'},
-  {id:'text-icon',title:'带图标文字按钮',node:'241:2840',kind:'button',type:'text-button text-right',label:'文字按钮',icon:'inside-stroke/b3b88'},
+  {id:'text-icon',title:'带图标文字按钮',node:'241:2840',kind:'button',type:'text-button text-right',label:'文字按钮',icon:'inside-stroke/b3b88',variants:{leftIcon:'542:1957'}},
   {id:'dropdown',title:'下拉按钮',node:'241:2798',kind:'button',type:'right-icon',label:'按钮',icon:'inside-stroke/1053d',aliases:['下拉操作框','无图标'],variants:{noIcons:'341:1105'}},
   {id:'split-button',title:'带更多选项的按钮',node:'520:6421',kind:'split-button'},
   {id:'bottom-button-group',title:'底部按钮组合',node:'697:6736',kind:'bottom-button-group'},
   {id:'small-icon',title:'小图标按钮',node:'241:2754',kind:'button',type:'icon-button',label:'收起侧边栏',icon:'inside-stroke/695e0'},
   {id:'large-icon',title:'大图标按钮',node:'241:2776',kind:'button',type:'icon-button large',label:'搜索',icon:'inside-stroke/9c030'},
-  {id:'input',title:'输入框',node:'542:1592',kind:'input',variants:{steppers:'680:6710',stepHover:'680:6733'}},
-  {id:'search',title:'带图标输入框',node:'241:2592',kind:'input',aliases:['搜索框']},
+  {id:'input',title:'输入框',node:'542:1592',kind:'input',variants:{default:'542:1593',disabled:'542:1605',steppers:'680:6710',stepHover:'680:6733'}},
+  {id:'search',title:'输入框-左侧图标',node:'542:1609',kind:'input',aliases:['带图标输入框','搜索框'],variants:{default:'542:1610',disabled:'542:1635'}},
   {id:'textarea',title:'文本域',node:'671:6349',kind:'textarea',aliases:['多行输入框'],variants:{default:'671:6348',typing:'671:6360',limited:'676:6367'}},
   {id:'verification-code',title:'验证码输入',node:'676:6536',kind:'verification',aliases:['数字验证码','OTP'],variants:{default:'676:6535',typing:'676:6537',filled:'676:6549'}},
   {id:'number',title:'数字输入框',node:'126:708',kind:'number'},
@@ -55,6 +55,7 @@ const sections = [
   {id:'time-select',title:'时间选择下拉框',node:'300:729',kind:'time-select',aliases:['时间选择框']},
   {id:'notifications',title:'右上角通知',node:'542:2837',kind:'notifications'},
   {id:'info-bar',title:'信息条',node:'542:3940',kind:'info-bar'},
+  {id:'important-info-bar',title:'重要信息条',node:'775:4548',kind:'important-info-bar'},
   {id:'radio',title:'单选框',node:'125:629',kind:'choice'},
   {id:'switch',title:'开关',node:'241:3602',kind:'switch'},
   {id:'side-navigation',title:'侧边导航',node:'542:1679',kind:'navigation',aliases:['一级导航','二级导航']},
@@ -79,7 +80,7 @@ const sections = [
   {id:'small-value',title:'小单值',node:'247:5840',kind:'small-value'},
   {id:'chart-tooltip',title:'tooltip-图表',node:'247:6115',kind:'chart-tooltip'},
   {id:'general-tooltip-example',title:'tooltip-通用',node:'344:1423',kind:'general-tooltip'},
-  {id:'tags',title:'标签',node:'542:1962',kind:'tag',aliases:['TAG']},
+  {id:'tags',title:'标签',node:'775:5478',kind:'tag',aliases:['TAG']},
   {id:'icon-tags',title:'带图标标签',node:'542:1973',kind:'icon-tag',aliases:['TAG-带ICON','TAG-带 ICON']},
   {id:'table-actions',title:'表格内按钮',node:'149:398',kind:'table-actions'},
   {id:'table',title:'表格',node:'241:2997',kind:'table'},
@@ -91,8 +92,8 @@ const sections = [
   {id:'avatar-dropdown',title:'头像下拉框',node:'645:2293',kind:'avatar-dropdown'},
   {id:'personal-card',title:'个人卡片',node:'330:2863',kind:'personal-card'},
   {id:'confirmation',title:'对话框',node:'608:2825',kind:'confirmation'},
-  {id:'ai-conversation',title:'AI 对话框',node:'411:1513',kind:'ai-conversation'},
-  {id:'ai-result-card',title:'AI 结果卡片',node:'446:2529',kind:'ai-result-card'},
+  {id:'ai-conversation',title:'AI 对话框',node:'542:3478',kind:'ai-conversation'},
+  {id:'ai-result-card',title:'AI 结果卡片',node:'542:3991',kind:'ai-result-card'},
   {id:'empty-artwork',title:'空状态',node:'493:4840',kind:'empty-artwork',aliases:['缺省图标',...emptyArtworkExamples.map(([,title])=>title)]}
 ];
 function renderSidebarNavItem(label,icon,attributes='',{example=false,chevron=false}={}) {
@@ -671,7 +672,10 @@ const verticalStepSymbols={
   current:'M12.5 8.61225C12.3821 9.44422 12.0347 10.2269 11.4968 10.8725C10.959 11.518 10.2519 12.001 9.45484 12.2671C8.65782 12.5333 7.80242 12.5721 6.98456 12.3793C6.1667 12.1865 5.41874 11.7696 4.82457 11.1754C4.2304 10.5813 3.81352 9.8333 3.62069 9.01544C3.42786 8.19758 3.4667 7.34218 3.73286 6.54516C3.99902 5.74814 4.48197 5.04104 5.12755 4.50317C5.77312 3.96529 6.55578 3.61792 7.38775 3.5'
 };
 function renderVerticalStepMarker(state) {
-  if(state==='pending')return specimenAsset('steps/vertical/marker-pending','none','ds-vertical-step-marker');
+  if(state==='pending')return `<svg class="ds-vertical-step-marker" width="16" height="16" viewBox="0 0 16 16" fill="none">
+    <circle cx="8" cy="8" r="6" fill="var(--color-overlay-12)"/>
+    <circle cx="8" cy="8" r="7" stroke="var(--color-overlay-4)" stroke-width="2"/>
+  </svg>`;
   const spinning=state==='current';
   return `<svg class="ds-vertical-step-marker" width="16" height="16" viewBox="0 0 16 16" fill="none">
     <circle cx="8" cy="8" r="7.5" fill="var(--step-marker-color,var(--color-brand))"/>
@@ -810,6 +814,10 @@ function renderCatalogueCard(s) {
       ?catalogueButton({...s,title:`${s.title}（带 ICON）`,type:'text-button left-icon',icon:s.leadingIcon.asset})
         .replace('<button ',`<button data-node-id="${s.leadingIcon.node}" `)
       :'';
+    const backButton=s.variants?.leftIcon
+      ?renderBackButton(s.label,{title:`${s.title}（左侧图标）`,demo:true})
+        .replace('<button ',`<button data-node-id="${s.variants.leftIcon}" `)
+      :'';
     const extraSmall=s.id==='text-button'
       ?catalogueButton({...s,title:'超小号文字按钮',label:'超小号文字按钮'},false,false,{size:'extra-small'})
         .replace('<button ','<button data-node-id="498:7735" ')
@@ -819,7 +827,7 @@ function renderCatalogueCard(s) {
       {node:'499:8414',title:'悬浮图标（小）',icon:'inside-stroke/233d0'}
     ].map(({node,title,icon})=>catalogueButton({...s,title,icon},false,false,{floating:true})
       .replace('<button ',`<button data-node-id="${node}" `)).join(''):'';
-    live=`<div class="specimen-sizes">${sizes.map(small=>catalogueButton(s,false,small)).join('')}${loading}${leadingIcon}${extraSmall}${floating}</div>`;
+    live=`<div class="specimen-sizes">${sizes.map(small=>catalogueButton(s,false,small)).join('')}${loading}${leadingIcon}${backButton}${extraSmall}${floating}</div>`;
     disabled=`<div class="specimen-sizes">${disabledSizes.map(small=>catalogueButton(s,true,small)).join('')}</div>`;
   }
   if(s.kind==='data-button')live=`<div class="specimen-data-buttons">${renderDataButton(s.title,31,{demo:true})}${renderDataButton(s.title,31,{hover:true,demo:true})}</div>`;
@@ -828,8 +836,8 @@ function renderCatalogueCard(s) {
     ${renderSplitButton({label:s.title,node:'524:7549',small:true,demo:true})}
   </div>`;
   if(s.kind==='input'){
-    live=catalogueField(s.id);
-    disabled=catalogueField(s.id,true);
+    live=catalogueField(s.id,false,{node:s.variants?.default});
+    disabled=catalogueField(s.id,true,{node:s.variants?.disabled});
     if(s.id==='input')live=`<div class="input-specimens">
       ${live}
       ${catalogueField('input',false,{label:'输入框（错误示例）',value:'这里是错误样式',readOnly:true,error:true})}
@@ -861,6 +869,7 @@ function renderCatalogueCard(s) {
   }
   if(s.kind==='notifications')live=renderNotificationExamples();
   if(s.kind==='info-bar')live=renderInfoBarExamples();
+  if(s.kind==='important-info-bar')live=renderImportantInfoBarExamples();
   if(s.kind==='number')live=catalogueNumber();
   if(s.kind==='slider'){
     // The examples use different ranges to place 56 and 64 at the same point on the track.
@@ -922,7 +931,11 @@ function renderCatalogueCard(s) {
   if(s.kind==='small-value')live=renderSmallValue();
   if(s.kind==='chart-tooltip')live=`<div class="tooltip-specimens">${renderChartTooltip([{label:'周一 20:00-21:00',value:2781}])}${renderChartTooltip([{label:'数值一',value:10982},{label:'数值二',value:3671,tone:'yellow'}])}</div>`;
   if(s.kind==='general-tooltip')live=renderGeneralTooltipExamples();
-  if(s.kind==='tag'||s.kind==='icon-tag')live=`<div class="specimen-tags" role="group" aria-label="${s.title}的五种只读样式">${catalogueTagVariants.map(v=>catalogueTag(v,s.kind==='icon-tag')).join('')}</div>`;
+  if(s.kind==='tag'||s.kind==='icon-tag'){
+    const withIcon=s.kind==='icon-tag';
+    const tags=catalogueTagVariants.map(variant=>catalogueTag(variant,withIcon,{label:withIcon?variant.label:variant.plainLabel}));
+    live=`<div class="specimen-tags" role="group" aria-label="${s.title}的五种只读样式">${tags.join('')}</div>`;
+  }
   if(s.kind==='table-actions')live='<div class="ds-table-actions"><button type="button" class="table-action" data-demo-action="查看详情">查看详情</button><button type="button" class="table-action danger" data-demo-action="删除">删除</button></div>';
   if(s.kind==='table')live=catalogueTable(s.id==='scroll-table');
   if(s.kind==='batch-table')live=catalogueBulkTable('variant',true,false);
@@ -973,7 +986,7 @@ const catalogueLayout = [
   ['textarea',12,660],['verification-code',6,412],['risk-filter',6,525],['slider',6,346],['ai-result-card',4,357],['radio',4,300],['switch',2,140],['small-value',2,200],['chart-tooltip',3,242],['general-tooltip-example',3,272],['side-navigation',4,220],
   ['tabs',6,300],['underline-tabs',6,234],['top-filters',6,516],['breadcrumbs',6,343],['steps',12,506],['pagination',6,412],['code-container',6,664],['content-card',6,632],
   ['ai-conversation',4,428],['modals',6,510],['drawer',6,240],['confirmation',6,460],['table',6,724],['scroll-table',6,724],['batch-table',12,724],['table-bulk',12,1000],
-  ['info-bar',6,600],['tool-entry-card',6,426],['avatar-dropdown',3,220],['personal-card',9,800],['accordion',12,672],['list',12,675],['anchor',12,584],
+  ['info-bar',6,600],['important-info-bar',12,860],['tool-entry-card',6,426],['avatar-dropdown',3,220],['personal-card',9,800],['accordion',12,672],['list',12,675],['anchor',12,584],
   ['description-list',12,1200],['settings-list',6,575],['left-label-form',12,747],['top-label-form',12,1039],
   ['multi-select-list',12,0],['title-description',12,0],['empty-artwork',12,0],
   ['bottom-button-group',12,440]
@@ -1027,7 +1040,9 @@ function wireComponentCatalogue() {
   const anchorExample=$('#anchor .anchor-example');
   wireAnchorNavigation($('.ds-anchor-nav',anchorExample),$('.anchor-example-scroll',anchorExample));
   $$('#components .ds-list-frame').forEach(wireDataList);
-  $$('.info-bar-examples .ds-info-bar').forEach(root=>wireInfoBar(root,{onAction:()=>toast('去处理 · 示例操作')}));
+  $$('.info-bar-examples .ds-info-bar').forEach(root=>wireInfoBar(root,{
+    onAction:()=>toast(root.querySelector('[data-info-bar-action]').getAttribute('aria-label')+' · 示例操作')
+  }));
   $$('.ds-switch:not(:disabled)').forEach(wireCatalogueSwitch);
   $$('[data-hover-asset]').forEach(button=>{
     const icon=$('img',button),normal=icon.getAttribute('src');

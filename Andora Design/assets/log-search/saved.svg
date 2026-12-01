@@ -1,8 +1,6 @@
-<svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
-<g id="&#230;&#150;&#135;&#228;&#187;&#182;&#229;&#164;&#185;">
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="13.25" height="13.2321" viewBox="0 0 13.25 13.2321" fill="none" xmlns="http://www.w3.org/2000/svg">
 <g id="Folder">
-<path id="Stroke 1" fill-rule="evenodd" clip-rule="evenodd" d="M13.1071 9.47814C13.1071 11.7613 11.7613 13.1071 9.47814 13.1071H4.51229C2.22335 13.1071 0.875 11.7613 0.875 9.47814V4.5008C0.875 2.2208 1.71349 0.875 3.99732 0.875H5.27356C5.73174 0.875638 6.1631 1.09068 6.4375 1.4576L7.0201 2.23228C7.29577 2.59856 7.72714 2.81425 8.18531 2.81489H9.99119C12.2801 2.81489 13.125 3.98009 13.125 6.30987L13.1071 9.47814Z" stroke="#808288" stroke-linecap="round" stroke-linejoin="round"/>
-<path id="Stroke 3" d="M4.21307 8.6683H9.78706" stroke="#808288" stroke-linecap="round" stroke-linejoin="round"/>
-</g>
+<path id="Stroke 1" d="M12.7321 9.10314C12.7321 11.3863 11.3863 12.7321 9.10314 12.7321H4.13729C1.84835 12.7321 0.5 11.3863 0.5 9.10314V4.1258C0.5 1.8458 1.33849 0.5 3.62232 0.5H4.89856C5.35674 0.500638 5.7881 0.715685 6.0625 1.0826L6.6451 1.85728C6.92077 2.22356 7.35214 2.43925 7.81031 2.43989H9.61619C11.9051 2.43989 12.75 3.60509 12.75 5.93487L12.7321 9.10314Z" stroke-linecap="round" stroke-linejoin="round" stroke="#808288"/>
+<path id="Stroke 3" d="M3.83807 8.29329H9.41206" stroke-linecap="round" stroke-linejoin="round" stroke="#808288"/>
 </g>
 </svg>

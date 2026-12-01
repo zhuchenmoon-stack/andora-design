@@ -1,13 +1,13 @@
 # Andora UI
 
-Andora 设计系统的本地安装包。包含完整的组件目录、布局规范、主题变量、图标、图表、加载动画、示例页面和接入文档。
+Andora 设计系统的 npm 安装包。包含完整的组件目录、布局规范、主题变量、图标、图表、加载动画、示例页面和接入文档。
 
 ## 本地安装
 
-在组件库的 `npm/` 目录运行 `npm pack`，然后在使用组件的项目中安装生成的包。
+在使用组件的项目中安装并启动预览：
 
 ```bash
-npm install /path/to/andora-ui-0.2.0.tgz
+npm install andora-ui
 npm exec -- andora-ui
 ```
 
@@ -57,4 +57,4 @@ const environment = mountSelect(document.querySelector('#environment'), {
 
 ## 构建
 
-运行 `npm run build` 可从设计系统源码生成 `dist/`。运行 `npm pack` 时会自动构建完整设计系统和独立组件入口。
+在组件库的 `npm/` 目录运行 `npm run build` 可从设计系统源码生成 `dist/`。运行 `npm pack` 时会自动构建完整设计系统和独立组件入口，也可以直接安装生成的 `.tgz` 文件。

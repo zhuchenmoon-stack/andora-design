@@ -10,13 +10,13 @@ const logSearchShortcutItems=[
   ['guide','搜索指南'],['properties','搜索属性'],['config','搜索配置'],['saved','已存搜索'],['monitor','新建监控']
 ];
 
-function logSearchTextButton(label,icon) {
-  return catalogueButton({type:'text-button left-icon',title:label,label,icon},false,false,{demo:false});
+function logSearchTextButton(label,icon,ink) {
+  return catalogueButton({type:'text-button left-icon',title:label,label,icon,ink},false,false,{demo:false});
 }
 function renderLogSearchShortcuts({includeMonitor=false,node}={}) {
   const items=includeMonitor?logSearchShortcutItems:logSearchShortcutItems.slice(0,4);
   return `<div class="log-search-shortcuts" role="group" aria-label="搜索快捷操作" data-node-id="${node}">
-    ${items.map(([icon,label])=>logSearchTextButton(label,'log-search/'+icon)).join('')}
+    ${items.map(([icon,label])=>logSearchTextButton(label,'log-search/'+icon,'text-secondary')).join('')}
   </div>`;
 }
 function wireLogSearchShortcuts(group,{fillQuery,getEditor}) {

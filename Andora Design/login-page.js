@@ -30,7 +30,7 @@ function renderLoginPage() {
   const password=catalogueField('password',false,{id:'login-password',label:'密码',placeholder:'请输入密码',required:true,autocomplete:'current-password'});
   const remember=catalogueChoice('checkbox',{label:'7 天内自动登录',id:'login-remember',name:'login-remember'});
   const forgot=catalogueButton({title:'忘记密码',label:'忘记密码',type:'text-button'},false,false,{demo:false,size:'extra-small'});
-  const back=catalogueButton({title:'返回上一页',label:'返回',type:'text-button left-icon login-back',icon:'log-search-results/67fda'},false,true,{demo:false});
+  const back=renderBackButton('返回',{title:'返回上一页',className:'login-back'});
   const submit=catalogueButton({title:'登录',label:'登录',type:'primary login-submit',loadingLabel:'登录中'},false,false,{demo:false,submit:true});
   const sso=catalogueButton({title:'企业 SSO 登录',label:'企业 SSO 登录',type:'regular login-sso'},false,false,{demo:false});
   return `<section class="login-page" aria-label="登录页">

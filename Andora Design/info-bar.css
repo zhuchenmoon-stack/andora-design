@@ -4,10 +4,10 @@
   padding:var(--space-12); border-radius:var(--radius-control);
   background:var(--info-bar-background,var(--bg-info)); color:var(--text-primary); text-align:left;
 }
-.ds-info-bar[data-tone="blue"] { --info-bar-background:var(--color-brand-4); --info-bar-border:var(--color-brand-64); }
-.ds-info-bar[data-tone="yellow"] { --info-bar-background:var(--yellow-4); --info-bar-border:var(--yellow-64); }
-.ds-info-bar[data-tone="red"] { --info-bar-background:var(--red-4); --info-bar-border:var(--red-64); }
-.ds-info-bar:not([data-tone="neutral"]) { box-shadow:inset 0 0 0 1px var(--info-bar-border); }
+.ds-info-bar[data-tone="blue"] { --info-bar-background:var(--color-brand-4); --info-bar-border:var(--color-brand-32); }
+.ds-info-bar[data-tone="yellow"] { --info-bar-background:var(--yellow-4); --info-bar-border:var(--yellow-32); }
+.ds-info-bar[data-tone="red"] { --info-bar-background:var(--red-4); --info-bar-border:var(--red-32); }
+.ds-info-bar:not(.ds-important-info-bar,[data-tone="neutral"]) { box-shadow:inset 0 0 0 1px var(--info-bar-border); }
 .ds-info-bar p { flex:1; min-width:0; margin:0; font:var(--font-weight-regular) var(--font-size-14)/var(--line-height-22) var(--font-family-ui); overflow-wrap:anywhere; }
 .ds-info-bar-icon { display:flex; justify-content:center; align-items:center; flex:0 0 16px; height:16px; }
 .ds-info-bar-icon img { display:block; flex:none; }
@@ -19,3 +19,19 @@
 
 .ds-info-bar img[data-ink="yellow"] { filter:url(#theme-yellow); }
 .ds-info-bar img[data-ink="red"] { filter:url(#theme-red); }
+
+.important-info-bar-examples { max-width:812px; gap:20px; }
+.ds-important-info-bar {
+  --data-card-tint:var(--green);
+  --data-card-gradient-inset:15.93% 0 4.9%;
+  --data-card-tint-radius:6px;
+  --data-card-surface:var(--data-card-64);
+  --data-card-stroke:var(--color-overlay-4);
+  --data-card-blur:12px;
+  position:relative; isolation:isolate; min-height:48px;
+  padding-block:var(--space-4); background:transparent;
+}
+.ds-important-info-bar[data-tone="yellow"] { --data-card-tint:var(--yellow); }
+.ds-important-info-bar[data-tone="red"] { --data-card-tint:var(--red); }
+.ds-important-info-bar > .ds-data-card-background::before { border:1px solid var(--data-card-stroke); }
+.ds-important-info-bar p { font-size:var(--font-size-16); line-height:var(--line-height-24); }

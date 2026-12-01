@@ -17,6 +17,14 @@
 }
 .ds-data-card--plain { border:1px solid var(--button-border); background:var(--bg-card); }
 .ds-data-card-background { position:absolute; inset:0; z-index:-1; border-radius:inherit; overflow:hidden; pointer-events:none; }
+/* Figma 光影弹窗: the AI dialogs use the same translucent surface as data cards. */
+.ds-data-card-background--ai-dialog {
+  --data-card-gradient-start:var(--chart-color-green-100);
+  --data-card-gradient-end:var(--chart-color-blue-100);
+  --data-card-gradient-inset:6.4% 1.71% 2.3% 2.76%;
+  --data-card-gradient-angle:102deg;
+  --data-card-tint-radius:6px;
+}
 .ds-data-card-background--selected,
 .ds-risk-filter > :has(input:checked) > .ds-data-card-background {
   --data-card-gradient-inset:5px 6px 3px;
@@ -31,6 +39,40 @@
 .ds-data-card-background::after {
   content:""; position:absolute; inset:0; border:1px solid var(--data-card-stroke,var(--bg-card-border)); border-radius:inherit;
   background:var(--data-card-surface,var(--data-card)); backdrop-filter:blur(var(--data-card-blur,24px)); box-shadow:inset 0 0 12px var(--color-overlay-4);
+}
+/* Only the gradient layer of the AI dialogs breathes. */
+@property --ai-dialog-glow-start {
+  syntax:"<color>";
+  inherits:false;
+  initial-value:transparent;
+}
+@property --ai-dialog-glow-end {
+  syntax:"<color>";
+  inherits:false;
+  initial-value:transparent;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ds-data-card-background--ai-dialog::before {
+    --data-card-gradient-start:var(--ai-dialog-glow-start);
+    --data-card-gradient-end:var(--ai-dialog-glow-end);
+    animation:ai-dialog-breathe 8s ease-in-out infinite;
+  }
+}
+@keyframes ai-dialog-breathe {
+  0%, 100% {
+    --ai-dialog-glow-start:var(--chart-color-green-100);
+    --ai-dialog-glow-end:var(--chart-color-blue-100);
+    opacity:1;
+  }
+  34% {
+    --ai-dialog-glow-start:var(--chart-color-orange-100);
+    --ai-dialog-glow-end:var(--chart-color-red-100);
+  }
+  50% { opacity:.72; }
+  67% {
+    --ai-dialog-glow-start:var(--chart-color-red-100);
+    --ai-dialog-glow-end:var(--chart-color-purple-100);
+  }
 }
 .ds-data-card-title {
   margin:0; padding-right:64px; color:var(--text-secondary);

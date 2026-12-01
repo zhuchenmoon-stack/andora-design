@@ -51,7 +51,7 @@ function personalCardMarkup({id='personal-card'}={}) {
       <div class="ds-profile-content" id="${id}-content"><div></div></div>
       <div class="ds-profile-scrollbar" role="scrollbar" aria-label="个人卡片内容滚动条" aria-controls="${id}-content" aria-orientation="vertical" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0" hidden><span aria-hidden="true"></span></div>
     </div>
-    <button type="button" class="icon-button ds-modal-close ds-profile-close" data-profile-close aria-label="关闭个人卡片">${specimenAsset('d1e23','icon-canvas')}</button>
+    <button type="button" class="icon-button ds-modal-close ds-profile-close" data-profile-close aria-label="关闭个人卡片">${specimenAsset(closeIconAssets.large,'icon-canvas')}</button>
   </section>`;
 }
 function personalCardExamples() {

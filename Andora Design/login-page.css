@@ -48,7 +48,6 @@
 .login-form { display:flex; flex-direction:column; gap:var(--space-16); width:min(360px,100%); min-width:0; }
 .login-heading { margin-block-end:var(--space-8); }
 .login-heading .login-back { margin-block-end:var(--space-12); }
-.login-back img { transform:rotate(-90deg); }
 .login-heading h1 {
   margin:0; color:var(--text-primary);
   font-size:var(--font-size-20); line-height:var(--line-height-28); font-weight:var(--font-weight-semibold);

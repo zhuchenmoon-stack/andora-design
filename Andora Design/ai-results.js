@@ -72,7 +72,7 @@
   root.innerHTML=`<div class="ai-results-layout"><div class="ai-results-conversation-slot">${renderAiConversation('ai-results-conversation')}</div>${catalogueContentCard({title:defaultQuery.title,actions:'<nav class="ai-results-history pagination-pages" aria-label="切换分析结果"></nav>',body,className:'ai-results-center',node:'411:2630'})}</div>`;
   const resultsPanel=$('.ai-results-center',root);
   const [resultsHeader,resultsBody]=resultsPanel.children;
-  resultsPanel.insertAdjacentHTML('beforeend',`<div class="ai-results-loading" data-node-id="465:5657" hidden>
+  resultsPanel.insertAdjacentHTML('beforeend',`<div class="ai-results-loading ds-loading-caption-layout" data-node-id="465:5657" hidden>
     <div class="ai-results-loading-art ds-loading-animation" data-node-id="465:5659" aria-hidden="true">
       <img src="assets/loading-animations/dashboard-light.svg" data-preview-theme="light" data-ink="none" alt="" loading="lazy" width="500" height="500">
       <img src="assets/loading-animations/dashboard-dark.svg" data-preview-theme="dark" data-ink="none" alt="" loading="lazy" width="500" height="500">

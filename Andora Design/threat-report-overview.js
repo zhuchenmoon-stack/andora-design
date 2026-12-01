@@ -139,12 +139,9 @@ function renderInvestigationOverview({example,telemetry,evidence,available,hypot
       })}</li>`;
     }).join('')}
   </ul>`;
-  const reviewButton=(target,label)=>catalogueButton({title:label,label,type:'regular'},false,true,{demo:false})
-    .replace('<button ',`<button data-report-destination="${target}" `);
   const supported=hypotheses.filter(hasCompleteHypothesisEvidence).length;
-  const banner=renderInfoBar(supported?`结论待审查：${supported} 条假设有证据支持`:'结论待审查：请核对调查证据',{
-    tone:'yellow',iconAsset:'icons/todo',node:'722:11608',
-    actions:reviewButton('actions','查看处置建议R-001')+reviewButton('evidence','核对证据')
+  const banner=renderImportantInfoBar(supported?`结论待审查：${supported} 条假设有证据支持`:'结论待审查：请核对调查证据',{
+    tone:'yellow',actionLabel:'核对证据'
   });
   const evidenceCard=catalogueContentCard({
     title:'证据列表',node:'717:11510',actions:`<span class="investigation-card-meta">${available.length}条证据</span>`,body:evidenceList

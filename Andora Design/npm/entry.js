@@ -79,7 +79,6 @@ export function mountSelect(host, {
   try {
     const selection = createSelect(element, {
       label, options, onChange, fitOptions, variant: searchable ? 'searchable' : 'single',
-      closedArrow: disabled ? 'inside-stroke/cfc49' : 'inside-stroke/1053d',
       portalRoot: portal, assetURL: catalogueAssetURL
     });
     if (value !== undefined) selection.setValue(value);

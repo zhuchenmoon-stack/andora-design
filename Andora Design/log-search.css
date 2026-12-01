@@ -26,7 +26,10 @@
 .log-search-submit { display:flex; align-items:center; gap:var(--space-8); min-width:0; max-width:100%; margin-left:auto; }
 .log-search-submit .ds-time-trigger { min-width:224px; padding-right:var(--space-8); }
 .log-search-shortcuts { display:flex; justify-content:flex-end; flex-wrap:wrap; margin-inline-start:auto; }
-.log-search-shortcuts .button.text-button.left-icon { padding-inline:var(--space-12); }
+.log-search-shortcuts .button.text-button.left-icon {
+  display:inline-grid; grid-template-columns:14px max-content; padding-inline:var(--space-12);
+}
+.log-search-shortcuts .button img { justify-self:center; }
 .log-search-tools { display:grid; gap:var(--space-4); min-width:0; container:log-search-tools / inline-size; }
 .log-search-tools h2 { line-height:32px; }
 .log-search-tool-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:var(--space-12); }

@@ -34,15 +34,13 @@ $('#navigation').innerHTML=[
     ['智能体对话','ai-results','561:8781'],
     ['列表信息','threat-alerts','561:8778'],
     ['步骤表单','form','561:8779'],
-    ['登录页','login'],
-    ['日志分发','log-distribution']
+    ['登录页','login']
   ],true)
 ].join('');
 $('#components').innerHTML = renderComponentCatalogue();
 $('#form-view').innerHTML = renderFormPage();
 $('#login-view').innerHTML = renderLoginPage();
 $('#threat-alerts-view').innerHTML = renderThreatAlerts();
-$('#log-distribution-view').innerHTML = renderLogDistribution();
 const interactive = selector => $$(selector).filter(node => !node.closest('[inert]'));
 function toast(message, options) { return window.dsNotifications.show(message, options); }
 function setTheme(theme) {
@@ -68,18 +66,16 @@ const overlayFilters=[['menu-divider',4],['chart-axis',8]].map(([name,opacity])=
   `<filter id="theme-${name}" color-interpolation-filters="sRGB"><feComponentTransfer in="SourceGraphic" result="ink-mask"><feFuncA type="linear" slope="${100/opacity}"/></feComponentTransfer><feFlood flood-color="var(--color-overlay-${opacity})"/><feComposite in2="ink-mask" operator="in"/></filter>`
 ).join('');
 function transferTable(points) { return Array.from({length:256},(_,i)=>{if(i<=points[0][0])return points[0][1]/255;if(i>=points.at(-1)[0])return points.at(-1)[1]/255;const n=points.findIndex(p=>p[0]>=i);const a=points[n-1],b=points[n];return (a[1]+(b[1]-a[1])*(i-a[0])/(b[0]-a[0]))/255;}).map(n=>n.toFixed(6)).join(' '); }
-document.body.insertAdjacentHTML('afterbegin',`<svg class="theme-filters" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>${filterMarkup}${overlayFilters}${['theme-step','theme-step-hover','theme-vertical-step-pending'].map(id=>`<filter id="${id}" color-interpolation-filters="sRGB"></filter>`).join('')}</defs></svg>`);
+document.body.insertAdjacentHTML('afterbegin',`<svg class="theme-filters" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>${filterMarkup}${overlayFilters}${['theme-step','theme-step-hover'].map(id=>`<filter id="${id}" color-interpolation-filters="sRGB"></filter>`).join('')}</defs></svg>`);
 function updateStepperFilters() {
   if (!$('#theme-step')) return;
   const style=getComputedStyle(document.documentElement);
   const rgb=token=>{const hex=style.getPropertyValue(token).trim().slice(1);return [0,2,4].map(i=>parseInt(hex.slice(i,i+2),16));};
   const border=rgb('--button-border'), normal=rgb('--icon-input'), hover=rgb('--text-primary');
-  const overlay=style.getPropertyValue('--color-overlay-4').match(/\d+/g).slice(0,3).map(Number);
   const spinnerBorder=[214,215,216];
   const mappings=[
     ['theme-step',[129,135,137],normal,spinnerBorder,border],
-    ['theme-step-hover',[129,135,137],hover,spinnerBorder,border],
-    ['theme-vertical-step-pending',[11,11,11],overlay,[196,198,200],rgb('--button-border-hover')]
+    ['theme-step-hover',[129,135,137],hover,spinnerBorder,border]
   ];
   for (const [id,sourceA,targetA,sourceB,targetB] of mappings) {
     const channels=[...'RGB'].map((channel,index)=>{
@@ -157,7 +153,7 @@ const pageTitles={
   tokens:'颜色变量','chart-colors':'图表颜色',components:'通用组件','data-display':'内容展示',
   'agent-components':'智能体对话组件','loading-animations':'加载动画',
   charts:'图表库','log-search':'日志搜索','log-search-results':'搜索结果',messages:'消息中心',
-  'ai-results':'小易','threat-alerts':'威胁告警列表','threat-report':'分析报告结果',form:'步骤表单',login:'登录页','log-distribution':'日志分发'
+  'ai-results':'小易','threat-alerts':'威胁告警列表','threat-report':'分析报告结果',form:'步骤表单',login:'登录页'
 };
 const pageContents={
   foundations:['layout'],spacing:['layout'],

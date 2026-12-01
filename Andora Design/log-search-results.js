@@ -2,6 +2,7 @@
 
 const logSearchResults=(()=>{
   const view='log-search-results';
+  const searchDuration=8000;
   const root=$(`#${view}-view`);
   const searchNavigation=$('[data-nav="log-search"]');
   const button=(label,type,icon)=>catalogueButton({title:label,label,type,icon},false,false,{demo:false});
@@ -20,17 +21,22 @@ const logSearchResults=(()=>{
       <form id="log-results-query-editor" aria-label="修改后重新搜索" data-node-id="495:6858" hidden>
         ${catalogueField('textarea',false,{id:'log-results-query-input',label:'搜索语句',placeholder:'请输入搜索语句',footer:querySubmit})}
       </form>
+      <div class="log-results-query-summary" data-node-id="775:5273">
+        ${renderDataCard({
+          title:'搜索到的事件总数',value:0,detail:'',
+          icon:specimenAsset('log-search-results/search-progress','color-ff','ds-loading-icon'),
+          titleId:'log-results-count-title',node:'775:5274',className:'log-results-count'
+        })}
+        ${renderLogSearchShortcuts({node:'775:5282'})}
+      </div>
     </section>
     <section class="log-results-events" aria-label="搜索结果" data-node-id="488:2159">
-      <div class="log-results-summary" data-node-id="490:2601">
-        ${renderDataCard({title:'搜索到的事件总数',value:0,detail:'',icon:'',titleId:'log-results-count-title',node:'490:2602',className:'log-results-count'})}
-      </div>
-      <div class="log-results-status" hidden>
+      <div class="log-results-status" data-node-id="493:4603" hidden>
         <div class="log-results-loading-art ds-loading-animation" data-node-id="493:4461" aria-hidden="true" hidden>
           ${renderLoadingArtwork('searching')}
         </div>
         ${renderEmptyArtwork('search')}
-        <p role="status"></p>
+        <p role="status" data-node-id="493:4464"></p>
       </div>
       <div class="log-results-tab-area">
         <div class="log-results-controls">
@@ -58,13 +64,15 @@ const logSearchResults=(()=>{
   const queryInput=$('textarea',queryForm);
   const syncQueryInput=wireLogSearchEditor(queryForm);
   const results=$('.log-results-events',root);
-  const summary=$('.log-results-summary',results);
+  const shortcuts=$('.log-results-query-summary .log-search-shortcuts',root);
   const status=$('.log-results-status',results);
   const loadingArtwork=$('.log-results-loading-art',status);
   const emptyArtwork=$('.ds-empty-artwork',status);
   emptyArtwork.dataset.nodeId='495:6441';
   const statusMessage=$('[role="status"]',status);
-  const count=$('.log-results-count strong',root);
+  const countCard=$('.log-results-count',root);
+  const countTitle=$('#log-results-count-title',countCard);
+  const count=$('strong',countCard);
   const tabArea=$('.log-results-tab-area',root);
   const controls=$('.log-results-controls',root);
   const toolbar=$('.log-results-toolbar',root);
@@ -104,6 +112,7 @@ const logSearchResults=(()=>{
   let tabIndex=0;
   let filtered=[];
   let searchTimer;
+  let progressTimer;
   let pageTimer;
   let completedSearch;
   const records=makeLogSearchSamples();
@@ -112,7 +121,9 @@ const logSearchResults=(()=>{
   let contextDrawer;
 
   function isQueryControl(node) {
-    return queryForm.contains(node)||timeTrigger.contains(node)||timePicker.element.contains(node);
+    if(queryForm.contains(node)||timeTrigger.contains(node)||timePicker.element.contains(node)||shortcuts.contains(node))return true;
+    const menu=node?.closest?.('[role="menu"]');
+    return Boolean(menu&&$$('[aria-controls]',shortcuts).some(trigger=>trigger.getAttribute('aria-controls')===menu.id));
   }
   function closeQueryEditor() {
     if(pendingRange){
@@ -201,9 +212,8 @@ const logSearchResults=(()=>{
       :button(label,'icon-button inline-icon-button','inside-stroke/b3b88')
         .replace('<button ',`<button aria-expanded="false" aria-controls="${detailsId}" data-log-expand="${event.id}" `)
         .replace('</button>',`${specimenAsset('log-search-results/ff01c','icon-canvas','log-results-expand-full')}</button>`);
-    const timestamp=skeleton
-      ?'<span class="ds-skeleton-block log-results-skeleton-time"></span>'
-      :catalogueTag(catalogueTagVariants[1],false,{label:formatLogSearchTime(event.time)});
+    const timeTag=catalogueTag(catalogueTagVariants[1],false,{label:formatLogSearchTime(event.time)});
+    const timestamp=skeleton?`<span class="ds-skeleton-block log-results-skeleton-time">${timeTag}</span>`:timeTag;
     const raw=skeleton
       ?'<div class="log-results-raw log-results-skeleton-raw"><span class="ds-skeleton-block"></span></div>'
       :`<div class="log-results-raw" tabindex="0">${escapeHTML(event.inline)}</div>`;
@@ -259,11 +269,14 @@ const logSearchResults=(()=>{
     const loading=state==='loading';
     const empty=state==='empty';
     results.dataset.state=state;
-    summary.hidden=loading||empty;
+    countCard.dataset.state=state;
+    countTitle.textContent=loading?'正在搜索':'搜索到的事件总数';
+    count.textContent=loading?'0%':String(filtered.length);
     tabArea.hidden=loading||empty;
     status.hidden=!loading&&!empty;
     loadingArtwork.hidden=!loading;
     emptyArtwork.hidden=!empty;
+    status.classList.toggle('ds-loading-caption-layout',loading);
     statusMessage.classList.toggle('ds-loading-caption',loading);
     statusMessage.classList.toggle('ds-loading-text-sweep',loading);
     statusMessage.textContent=loading?'正在搜索中':empty?'搜索结果为空，请修改时间或重新搜索':'';
@@ -275,7 +288,6 @@ const logSearchResults=(()=>{
     range=value;
     filtered=empty?[]:records.filter(({time})=>(!range.start||time>=range.start)&&(!range.end||time<=range.end));
     completedSearch={query,range};
-    count.textContent=String(filtered.length);
     download.disabled=!filtered.length;
     pagination.setTotalItems(filtered.length);
     pagination.setPage(1);
@@ -285,18 +297,30 @@ const logSearchResults=(()=>{
     showResultState(filtered.length?'ready':'empty');
   }
 
-  function startSearch(value,{empty=false}={}) {
+  function clearSearchTimers() {
     clearTimeout(searchTimer);
+    clearInterval(progressTimer);
+    searchTimer=undefined;
+    progressTimer=undefined;
+  }
+
+  function startSearch(value,{empty=false}={}) {
+    clearSearchTimers();
     if(pageTimer!==undefined)renderList();
     range=value;
     dismissChartTooltipWithin(panels[1]);
     showResultState('loading');
+    const startedAt=performance.now();
+    progressTimer=setInterval(()=>{
+      const percent=Math.min(99,Math.floor((performance.now()-startedAt)/searchDuration*100));
+      count.textContent=`${percent}%`;
+    },100);
     searchTimer=setTimeout(()=>{
-      searchTimer=undefined;
+      clearSearchTimers();
       // Keep the query controls in view when the header returns to normal scrolling.
       if(!queryForm.hidden||timeTrigger.getAttribute('aria-expanded')==='true')workspace.scrollTop=0;
       updateRange(value,{empty});
-    },8000);
+    },searchDuration);
   }
 
   function switchTab(index) {
@@ -417,9 +441,8 @@ const logSearchResults=(()=>{
   });
 
   const headerTemplate=document.createElement('template');
-  headerTemplate.innerHTML=button('返回搜索','text-button left-icon','log-search-results/67fda');
+  headerTemplate.innerHTML=renderBackButton('返回搜索',{className:'log-results-back'});
   const back=headerTemplate.content.firstElementChild;
-  back.classList.add('log-results-back');
   back.dataset.nodeId='483:1940';
   back.addEventListener('click',()=>{
     showContentView('log-search',searchNavigation);
@@ -431,19 +454,15 @@ const logSearchResults=(()=>{
     timePicker.close();
     if(pageTimer!==undefined)renderList();
     if(searchTimer===undefined)return;
-    clearTimeout(searchTimer);
-    searchTimer=undefined;
+    clearSearchTimers();
     setSearch(completedSearch.query,completedSearch.range);
     showResultState(filtered.length?'ready':'empty');
   }).observe(root,{attributes:true,attributeFilter:['hidden']});
-  headerTemplate.innerHTML=renderLogSearchShortcuts({node:'636:506'});
-  const shortcuts=headerTemplate.content.firstElementChild;
-  shortcuts.classList.add('log-results-shortcuts');
   wireLogSearchShortcuts(shortcuts,{getEditor:openQueryEditor,fillQuery:value=>{
     openQueryEditor().value=value;
     syncQueryInput();
   }});
-  window.pageLayout.registerView(view,{leading:back,actions:shortcuts,scrollHeaderWithContent:true});
+  window.pageLayout.registerView(view,{leading:back,scrollHeaderWithContent:true});
 
   function setTab(index) {
     tabIndex=index;
@@ -480,21 +499,27 @@ function formatLogSearchTime(date) {
 
 function makeLogSearchSamples() {
   const end=new Date();end.setSeconds(0,0);
-  const source=['source','/data/rizhiyi/logs/splserver/splserver.log'];
-  const result=['result','other'];
-  const hostname=['hostname','1.123'];
+  const scenarios=[
+    {module:'Agent',action:'read',result:'success',status_code:200,hostname:'collector-01',page_referer:'/logs/search',user_name:'demo-analyst'},
+    {module:'Gateway',action:'write',result:'accepted',status_code:202,hostname:'gateway-02',page_referer:'/logs/import',user_name:'demo-operator'},
+    {module:'Auth',action:'login',result:'denied',status_code:403,hostname:'identity-01',page_referer:'/auth/sign-in',user_name:'demo-guest'},
+    {module:'Scheduler',action:'sync',result:'timeout',status_code:504,hostname:'worker-03',page_referer:'/jobs/schedules',user_name:'demo-service'},
+    {module:'Audit',action:'export',result:'queued',status_code:202,hostname:'audit-02',page_referer:'/audit/reports',user_name:'demo-auditor'}
+  ];
+  const fieldNames=['api_version','result','source','hostname','page_referer','action','module','user_name','event_id'];
   return Array.from({length:480},(_,index)=>{
+    const id=index+1;
+    const scenarioIndex=index%scenarios.length;
+    const scenario=scenarios[scenarioIndex];
     const time=new Date(end.getTime()-(index*3+1)*60000+52000);
     const data={
-      api_version:'v3',timestamp:formatLogSearchTime(time).replace(/\./g,'-'),action:index%10===9?'write':'read',
-      module:index%10===9?'Gateway':'Agent',user_name:'liumingyu',user_id:7,domain:'logs.test'
+      api_version:'v3',timestamp:formatLogSearchTime(time).replace(/\./g,'-'),...scenario,
+      user_id:scenarioIndex+1,domain:'logs.test',source:`/var/log/andora/${scenario.module.toLowerCase()}.log`,
+      event_id:`LOG-${String(id).padStart(4,'0')}`
     };
-    if(index%40===5)data.context={operation:'audit.read',status:200,trace_id:`demo-${index+1}`,message:'Sample event with extended context for reviewing long log entries and horizontally scrolling the single-line view.'};
+    if(index%40===5)data.context={operation:`${scenario.module.toLowerCase()}.${scenario.action}`,status:scenario.status_code,trace_id:`demo-${id}`,message:'Sample event with extended context for reviewing long log entries and horizontally scrolling the single-line view.'};
     const inline='{'+Object.entries(data).map(([name,value])=>`${JSON.stringify(name)}: ${JSON.stringify(value)}`).join(', ')+'}';
-    const fields=[
-      ['api_version',data.api_version],result,source,hostname,['hostname','dnskdz'],
-      ['page_referer','loplspqpoisuf./sdjcxz'],source,result,hostname
-    ];
-    return {id:index+1,time,data,inline,fields};
+    const fields=fieldNames.map(name=>[name,data[name]]);
+    return {id,time,data,inline,fields};
   });
 }

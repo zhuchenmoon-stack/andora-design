@@ -9,9 +9,8 @@ const readSource = path => readFile(new URL(path, source), 'utf8');
 const svgURL = svg => 'data:image/svg+xml;base64,' + Buffer.from(svg).toString('base64');
 
 const iconFiles = [
-  '91314', '5d21f', '8a1a0', 'fields/41afe',
-  'inside-stroke/1053d', 'inside-stroke/3e82a',
-  'inside-stroke/41afe', 'inside-stroke/cfc49'
+  '8a1a0', 'icons/close-small', 'fields/search-leading',
+  'fields/select-chevron-down', 'fields/select-chevron-up'
 ];
 const iconURLs = Object.fromEntries(await Promise.all(iconFiles.map(async file => [
   file, svgURL(await readSource(`assets/${file}.svg`))

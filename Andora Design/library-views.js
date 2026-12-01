@@ -122,7 +122,7 @@ function openIconDetail(icon) {
 $('#tokens-view').innerHTML='<div class="token-catalog content-stack" id="token-catalog"></div>';
 const tokenGroupTitles={red:'红色',yellow:'黄色',green:'绿色'};
 const systemThemeSections=[
-  ['背景',['--color-ff','--color-ff-64','--bg-canvas','--bg-card','--bg-card-highlight','--bg-modal','--bg-step','--bg-tab','--bg-tab-selected','--bg-table-header','--bg-dropdown','--bg-notice','--bg-codebox','--bg-tooltip','--bg-tooltip-usual','--bg-info','--bg-button-info']],
+  ['背景',['--color-ff','--color-ff-64','--bg-canvas','--bg-card','--bg-card-highlight','--card-hover','--bg-modal','--bg-step','--bg-tab','--bg-tab-selected','--bg-table-header','--bg-describe-title','--bg-dropdown','--bg-notice','--bg-codebox','--bg-tooltip','--bg-tooltip-usual','--bg-info','--bg-button-info']],
   ['文字',['--text-primary','--text-secondary','--text-tertiary','--text-disabled']],
   ['描边与图标',['--bg-card-border','--button-border','--button-border-hover','--button-addon','--icon-input','--icon-canvas']],
   ['反白按钮',['--button-inverse-bg','--button-inverse-text','--button-inverse-bg-hover']],

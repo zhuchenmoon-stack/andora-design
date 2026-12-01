@@ -84,6 +84,8 @@ function openThreatInvestigation(record,onComplete) {
   dialog.innerHTML=modalMarkup({id:'investigation',title:'请选择要调查的内容',close:false,resizable:false,
     body:renderMultiSelectList(investigationSteps.map((step,index)=>({...step,value:String(index),checked:true})),{label:'调查内容'}),
     actions:investigationButton('cancel','取消')+investigationButton('start','开始调查',{primary:true})});
+  dialog.querySelector('.ds-modal').insertAdjacentHTML('afterbegin',
+    '<span class="ds-data-card-background ds-data-card-background--ai-dialog" data-chart-color-mode="141:10" aria-hidden="true"></span>');
   const heading=dialog.querySelector('h3'),body=dialog.querySelector('.ds-modal-body'),footer=dialog.querySelector('footer');
   const dot=document.createElement('log-ai-dot');
   dialog.querySelector('header').prepend(dot);
@@ -246,9 +248,13 @@ function showThreatReport({record,selected,started,finishedAt,tickMs}) {
     descriptionList('审计与报告',[['告警编号',record.id],...selected.map((i,pos)=>[stamp(finishedAt[pos]),investigationSteps[i].title+' · 已完成']),['报告来源','小易']])
   ];
   const panelIds=['overview','activity','evidence','hypotheses','actions','audit'].map(key=>'investigation-panel-'+key);
-  root.innerHTML=`<header class="investigation-overview">
-    <div class="investigation-headline"><h2 tabindex="-1">${escapeHTML(record.name)}</h2>${tag(record.category)}${tag(record.risk.label,record.risk.color)}</div>
-    <p>${escapeHTML(record.description)}</p><dl class="investigation-metadata">${metadata.map(([k,v])=>`<div><dt>${tag(k)}</dt><dd>${escapeHTML(v)}</dd></div>`).join('')}</dl>
+  root.innerHTML=`<header class="investigation-overview" data-node-id="717:10991">
+    <div class="investigation-headline" data-node-id="717:10992">
+      <h2 tabindex="-1">${escapeHTML(record.name)}</h2>
+      <div class="investigation-headline-tags" data-node-id="717:10994">${tag(record.category)}${tag(record.risk.label,record.risk.color)}</div>
+    </div>
+    <p data-node-id="717:10997">${escapeHTML(record.description)}</p>
+    <dl class="investigation-metadata" data-node-id="717:10998">${metadata.map(([k,v])=>`<div><dt>${tag(k)}</dt><dd>${escapeHTML(v)}</dd></div>`).join('')}</dl>
     </header>${catalogueTabs({labels:tabNames,label:'分析报告',underline:true,panels:panelIds})}
     ${panels.map((html,i)=>`<section id="${panelIds[i]}" role="tabpanel" aria-labelledby="${panelIds[i]}-tab"${i===0?'':' hidden'}>${html}</section>`).join('')}`;
   const activityPanel=root.querySelector('#investigation-panel-activity');
@@ -262,6 +268,16 @@ function showThreatReport({record,selected,started,finishedAt,tickMs}) {
     }
     root.querySelectorAll('[role=tabpanel]').forEach(panel=>panel.hidden=panel.id!==activePanelId);
   },{preventPageScroll:true}));
+  function selectReportTab(destination) {
+    const tab=root.querySelector(`#investigation-panel-${destination}-tab`);
+    tab.click();
+    tab.focus();
+  }
+  const overviewPanel=root.querySelector('#investigation-panel-overview');
+  const wireOverviewBanner=()=>wireInfoBar(overviewPanel.querySelector('.ds-important-info-bar'),{
+    onAction:()=>selectReportTab('evidence')
+  });
+  wireOverviewBanner();
   const hypothesisPanel=root.querySelector('#investigation-panel-hypotheses');
   hypothesisPanel.addEventListener('change',event=>{
     if(!event.target.matches('input[name="report-hypothesis"]'))return;
@@ -281,7 +297,8 @@ function showThreatReport({record,selected,started,finishedAt,tickMs}) {
       if(!proposed)return;
       index=hypotheses.push({...proposed,updatedAt:updatedAt()})-1;
       root.querySelector('#investigation-panel-hypotheses-tab').textContent=hypothesisTabLabel();
-      root.querySelector('#investigation-panel-overview').innerHTML=renderOverview();
+      overviewPanel.innerHTML=renderOverview();
+      wireOverviewBanner();
       toast('已提出假设');
     }else{
       const hypothesis=hypotheses[index];
@@ -336,9 +353,7 @@ function showThreatReport({record,selected,started,finishedAt,tickMs}) {
   root.onclick=event=>{
     const destination=event.target.closest('[data-report-destination]');
     if(destination){
-      const tab=root.querySelector(`#investigation-panel-${destination.dataset.reportDestination}-tab`);
-      tab.click();
-      tab.focus();
+      selectReportTab(destination.dataset.reportDestination);
       return;
     }
     const button=event.target.closest('[data-evidence]');

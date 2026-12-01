@@ -8,7 +8,7 @@
 2. **再读取颜色 token。** 核对语义颜色及浅色、深色主题的取值。[颜色变量](index.html?view=tokens) · [tokens.css](tokens.css)
 3. **必须完整、逐项遍历整个组件库。** 浏览「通用组件」「内容展示」「智能体对话」和「加载动画」的全部条目，确认有哪些组件及变体可复用。[通用组件](index.html?view=components) · [内容展示](index.html?view=data-display) · [智能体对话](index.html?view=agent-components) · [加载动画](index.html?view=loading-animations)
 
-完成以上三步后再开始页面设计或实现。
+完成以上三步后再开始页面设计或实现。**表格和表单默认填满所在容器的可用宽度，并随容器伸缩。** 接入规则见 [表格和表单](#表格和表单)。
 
 使用目标项目已有的框架和目录约定。这里的原生 HTML、CSS 和 JavaScript 是可运行的参考实现，为 React、Vue、Angular、Svelte、Next.js 和 Nuxt 等项目提供设计变量、组件结构、交互和素材。接入后的通用组件放在目标项目的共享组件层，页面只传入业务数据和操作。
 
@@ -30,6 +30,7 @@
 | 页眉、侧栏和滚动布局 | `index.html`、`styles.css`、`page-layout.js/css`，导航项见 `renderSidebarNavItem` |
 | 弹窗、对话框和抽屉 | `app.js` 中的 `modalMarkup`、`openConfirmation`、`createDrawer`，搭配对应样式 |
 | 表格和翻页 | `table-components.js/css`、`pagination-components.js/css` |
+| 信息条和重要信息条 | `info-bar.js/css` 中的 `renderInfoBar`、`renderImportantInfoBar` 和 `wireInfoBar` |
 | 数据卡片和图表 | `data-card.js/css`、`charts.js/css`、`series-charts.js`、`chart-axes.js`、`chart-tooltip.js`、`chart-colors.css`。饼图和环图共用 `renderPieChart` |
 | 图标和插画 | `icons.json`、`icon-catalog.js`、`assets/`。按图标名定位现有 SVG |
 
@@ -43,9 +44,37 @@
 
 例如，迁移一个带搜索和状态筛选的表单时，先检查目标项目的搜索框和下拉框。需要新增封装时，用 `catalogueField('search', …)` 对照输入、清空和聚焦状态，用 `selectControl` 与 `createSelect` 对照下拉结构、选中状态和键盘行为。把封装后的组件放到共享层，由表单传入当前查询条件并处理变更。
 
+## 页面布局规则
+
+### 表格和表单
+
+- **宽度由页面布局决定。** 表格和表单填满所在工作区、卡片、抽屉或栅格列的可用宽度。组件库画板和预览尺寸只作为参考。接入时检查组件及其各层包裹，移除限制伸缩的示例 `width` 和 `max-width`。设计明确要求限制宽度时，由页面或容器设置 `max-width`，组件仍可在较窄的空间内收缩。
+- **表格外框随容器伸缩。** 内容列分配剩余空间，勾选、状态和操作列可按需定宽。窄容器放不下全表时，保留列的可读最小宽度，在表格内部横向滚动，避免撑宽整个页面。
+- **表单字段随所在列伸缩。** 文本输入框、下拉框和文本域等填满各自字段列，按钮、开关可按内容或组件规格定宽。多列表单在空间不足时换行或改为单列。可用 `width: 100%`、`min-width: 0`，以及网格列的 `minmax(0, 1fr)` 实现这些行为。
+
+### 筛选栏
+
+筛选字段按可用空间伸缩，「重置」「搜索」保留按钮变体的最小宽度，并按图标和文案定宽。按实际字段数量排布，给字段分配弹性列，给操作按钮分配内容宽度的列。窄屏可以换行，按钮继续按内容定宽。原版[告警列表](index.html?view=threat-alerts)有四个筛选字段和两个按钮。只有一个搜索框时，可用 `grid-template-columns: minmax(0, 1fr) max-content max-content` 组成三列。
+
+### 一级与二级页眉
+
+一级页眉固定在顶部。默认二级页眉高 48px，由工作区（`.workspace`）的滚动驱动。手势向上拉、内容上移时，二级页眉向上收起。反向滚动时，二级页眉跟随滚动重新露出。回到顶部后，它回到初始位置。
+
+| 工作区状态 | 页眉下缘 |
+| --- | --- |
+| 位于顶部，或二级页眉还在随内容自然滑出 | 使用 `--bg-card-border` 描边 |
+| 二级页眉在滚动中浮在内容上方 | 二级页眉底部的描边切换为 `--shadow-header` 阴影 |
+| 已滚离顶部，二级页眉完全收起或该页没有二级页眉 | 一级页眉底部的描边切换为 `--shadow-header` 阴影 |
+
+接入时复用 [`page-layout.css`](page-layout.css) 和 [`page-layout.js`](page-layout.js) 的样式与滚动逻辑。按 [`index.html`](index.html) 保留 `.app-shell > .workspace > .page-header` 的结构及滚动条节点，加载 `breadcrumbs.js`、`vertical-scrollbar.js` 后再加载 `page-layout.js`。通过 `pageLayout.registerView()` 注册面包屑和操作，使用 `pageLayout.showView()` 初始化或切换视图。迁移到其他框架时，按相同的工作区滚动方向、页眉偏移和可见状态联动描边与阴影。
+
+日志搜索结果等使用 `scrollHeaderWithContent: true` 的页面，二级页眉随内容一起滚动，回到页眉所在位置时才重新进入视野。工作区滚离顶部后，阴影由一级页眉承接。
+
 ## 交付前检查
 
 - 从目标项目的实际入口打开页面，核对组件尺寸、间距、图标、主题和窄窗口布局。
+- 分别在宽、窄容器中检查表格和表单，确认它们填满各自的可用宽度，输入类字段随列伸缩。空间不足时，检查表格是否在内部滚动、表单是否按需换行或变为单列，以及页面是否出现横向溢出。
+- 在宽屏和窄屏检查筛选栏，确认操作按钮按内容定宽。验证工作区的顶部、向上拉收起、反向滚动和返回顶部，核对二级页眉的位置，以及一级和二级页眉下缘的描边与阴影。
 - 按任务核对默认、悬停、聚焦、选中、禁用、报错等适用状态，验证键盘导航、浮层关闭和焦点恢复。
 - 在最终说明列出复用了哪些组件、变量和素材，哪些部分按目标框架做了封装，以及实际验证结果。
 
@@ -59,5 +88,6 @@
 使用 [框架或目标项目现有框架] 实现 [页面或组件]。
 设计参考为 [Figma 链接、截图或设计系统预览页]，业务数据和交互要求为 [简述]。
 先找到匹配的共享组件、样式、主题变量和素材，再用目标框架完成接入。
+让表格和表单填满所在容器的可用宽度，并验证窄容器下的表格滚动与表单换行。
 从实际页面入口验证视觉、深浅主题、窄窗口和适用交互，说明复用来源及验证结果。
 ```

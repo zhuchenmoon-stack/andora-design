@@ -1,4 +1,5 @@
 'use strict';
+const selectArrowAssets={closed:'fields/select-chevron-down',open:'fields/select-chevron-up'};
 const selectExamples=[['single','单选'],['searchable','带搜索'],['cascade','级联单选'],['multiple','多选'],['cascade-multiple','级联多选'],['small','小尺寸','single']];
 const selectMenuNodes={single:'241:3274',searchable:'241:3305',cascade:'241:3337',multiple:'241:3405','cascade-multiple':'241:3426','cascade-child':'241:3374','cascade-multiple-child':'241:3463'};
 const regionExamples=[
@@ -13,7 +14,7 @@ const regionExamples=[
 ].map(([label,cities])=>({label,children:cities.map(([label,districts])=>({label,children:districts}))}));
 function selectControl(id,label,disabled=false,{placeholder,triggerId='',multiple=id.includes('multiple'),size='regular'}={}){
   const small=size==='small';
-  return `<div class="ds-select${multiple?' is-multiple':''}" data-select="${id}"${small?' data-size="small" data-node-id="652:2361"':''}${placeholder?` data-placeholder="${escapeHTML(placeholder)}"`:''}><button type="button"${triggerId?` id="${escapeHTML(triggerId)}"`:''} class="ds-select-trigger" aria-label="${escapeHTML(label)}" aria-haspopup="dialog" aria-expanded="false" aria-controls="select-popup-${id}"${disabled?' disabled':''}><span class="ds-select-value">${escapeHTML(placeholder??`请选择${multiple?'多个':'一个'}选项`)}</span><span class="ds-select-arrow">${specimenAsset(disabled?'inside-stroke/cfc49':'inside-stroke/1053d',disabled?'button-border':'icon-input')}</span></button><button type="button" class="ds-select-clear" aria-label="清空${escapeHTML(label)}" hidden>${specimenAsset('inside-stroke/41afe','icon-input')}</button></div>`;
+  return `<div class="ds-select${multiple?' is-multiple':''}" data-select="${id}"${small?' data-size="small" data-node-id="652:2361"':''}${placeholder?` data-placeholder="${escapeHTML(placeholder)}"`:''}><button type="button"${triggerId?` id="${escapeHTML(triggerId)}"`:''} class="ds-select-trigger" aria-label="${escapeHTML(label)}" aria-haspopup="dialog" aria-expanded="false" aria-controls="select-popup-${id}"${disabled?' disabled':''}><span class="ds-select-value">${escapeHTML(placeholder??`请选择${multiple?'多个':'一个'}选项`)}</span><span class="ds-select-arrow">${specimenAsset(selectArrowAssets.closed,disabled?'button-border':'icon-input')}</span></button><button type="button" class="ds-select-clear" aria-label="清空${escapeHTML(label)}" hidden>${specimenAsset(closeIconAssets.small,'icon-input')}</button></div>`;
 }
 function renderSelectExamples() {
   return `<div class="select-examples">${selectExamples.map(([id,label])=>`<div class="select-example">
@@ -29,7 +30,7 @@ function closeActiveSelect() {
 function wireSelectExamples(){
   selectExamples.forEach(([id,label,variant=id])=>createSelect($('[data-select="'+id+'"]'),{label,variant,options:id==='cascade'?regionExamples:undefined}));
 }
-function createSelect(host,{label='下拉选择框',variant='single',options,fitOptions=false,fitMenu=false,align='start',placement='auto',closedArrow='inside-stroke/1053d',assetBase='assets/',assetURL=file=>`${assetBase}${file}.svg`,portalRoot,preventPageScroll=false,onChange}={}){
+function createSelect(host,{label='下拉选择框',variant='single',options,fitOptions=false,fitMenu=false,align='start',placement='auto',closedArrow=selectArrowAssets.closed,assetBase='assets/',assetURL=file=>`${assetBase}${file}.svg`,portalRoot,preventPageScroll=false,onChange}={}){
   const id=host.dataset.select;
   const base=['选项一','选项二','选项三','选项四','选项五','选项六'];
   const trigger=$('.ds-select-trigger',host),value=$('.ds-select-value',host),arrow=$('.ds-select-arrow img',host),clear=$('.ds-select-clear',host);
@@ -76,8 +77,10 @@ function createSelect(host,{label='下拉选择框',variant='single',options,fit
     value.classList.toggle('has-value',chosen.length>0);
     value.innerHTML=chosen.length?(multi?chosen.slice(0,3).map(n=>`<span class="tag">${escapeHTML(n.tagLabel??n.label)}</span>`).join('')+(chosen.length>3?`<span class="select-more">+${chosen.length-3}</span>`:''):escapeHTML(chosen[0].pathLabel)):escapeHTML(placeholder);
     trigger.title=chosen.map(n=>multi?n.label:n.pathLabel).join('、');
-    clear.hidden=!(multi&&chosen.length&&!popup.hidden);arrow.parentElement.style.visibility=clear.hidden?'':'hidden';
-    arrow.src=assetURL(popup.hidden?closedArrow:'inside-stroke/3e82a');
+    clear.hidden=!(multi&&chosen.length&&!popup.hidden);
+    arrow.parentElement.style.visibility=clear.hidden?'':'hidden';
+    arrow.classList.toggle('source-arrow',popup.hidden&&closedArrow!==selectArrowAssets.closed);
+    arrow.src=assetURL(popup.hidden?closedArrow:selectArrowAssets.open);
   }
   function position(){
     if(popup.hidden)return;

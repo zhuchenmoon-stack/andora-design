@@ -4,8 +4,16 @@ function specimenAsset(file,ink='icon-canvas',cls='') {
   return `<img src="${catalogueAssetURL(file)}" alt="" data-ink="${ink}"${cls?` class="${cls}"`:''}>`;
 }
 
+const closeIconAssets={large:'icons/close-large',small:'icons/close-small'};
+
 function renderModalCloseButton(label='关闭弹窗',{submit=false}={}) {
-  return `<button type="${submit?'submit':'button'}" class="icon-button ds-modal-close" data-modal-close="cancel" aria-label="${escapeHTML(label)}">${specimenAsset('d1e23','icon-canvas')}</button>`;
+  return `<button type="${submit?'submit':'button'}" class="icon-button ds-modal-close" data-modal-close="cancel" aria-label="${escapeHTML(label)}">${specimenAsset(closeIconAssets.large,'icon-canvas')}</button>`;
+}
+
+function renderBackButton(label,{title=label,className='',demo=false}={}) {
+  return catalogueButton({
+    title,label,type:`text-button left-icon ds-back-button ${className}`.trim(),icon:'icons/back-chevron'
+  },false,false,{demo});
 }
 
 function catalogueButton(s,disabled=false,compact=false,{menu,demo=true,labelSlot=false,submit=false,loading=false,floating=false,size=compact?'small':'regular'}={}) {
@@ -36,11 +44,11 @@ function catalogueButton(s,disabled=false,compact=false,{menu,demo=true,labelSlo
 }
 
 const catalogueTagVariants = [
-  {name:'默认',color:'',label:'病毒',asset:'tags/virus',ink:'text-secondary',plainNode:'542:1963',node:'542:1974'},
-  {name:'变色',color:'brand',label:'MESH',asset:'tags/mesh',ink:'color-brand',plainNode:'542:1965',node:'542:1982'},
-  {name:'黄色',color:'yellow',label:'代码容器',asset:'tags/code-container',ink:'yellow-text',plainNode:'542:1967',node:'542:1989'},
-  {name:'红色',color:'red',label:'DEBUG',asset:'tags/debug',ink:'red-text',plainNode:'542:1969',node:'542:1996'},
-  {name:'绿色',color:'green',label:'修复中',asset:'tags/repair',ink:'green-text',plainNode:'542:1971',node:'542:2003'}
+  {name:'默认',color:'',label:'病毒',plainLabel:'新内容',asset:'tags/virus',ink:'text-secondary',plainNode:'775:5479',node:'542:1974'},
+  {name:'变色',color:'brand',label:'MESH',plainLabel:'文档内容',asset:'tags/mesh',ink:'color-brand',plainNode:'775:5481',node:'542:1982'},
+  {name:'黄色',color:'yellow',label:'代码容器',plainLabel:'有出入',asset:'tags/code-container',ink:'yellow-text',plainNode:'775:5483',node:'542:1989'},
+  {name:'红色',color:'red',label:'DEBUG',plainLabel:'有错误',asset:'tags/debug',ink:'red-text',plainNode:'775:5485',node:'542:1996'},
+  {name:'绿色',color:'green',label:'修复中',plainLabel:'全对',asset:'tags/repair',ink:'green-text',plainNode:'775:5487',node:'542:2003'}
 ];
 function catalogueTag(variant,withIcon=false,{label=withIcon?variant.label:'标签',info=false}={}) {
   const tone=info?'info':variant.color;
@@ -55,7 +63,7 @@ function verificationDigits(value) {
 function verificationDigitIcon(digit) {
   return digit===undefined?'':specimenAsset(`icons/password-${digit}`,'text-primary');
 }
-function catalogueField(kind,disabled=false,{label,id='',placeholder='请输入文字',required=false,value='',readOnly=false,error=false,describedBy='',clearable=true,footer='',className='',autocomplete='',size='regular',autoGrow=false,maxLength,node,min=0,max,searchIcon='91314',trailing=''}={}) {
+function catalogueField(kind,disabled=false,{label,id='',placeholder='请输入文字',required=false,value='',readOnly=false,error=false,describedBy='',clearable=true,footer='',className='',autocomplete='',size='regular',autoGrow=false,maxLength,node,min=0,max,searchIcon='fields/search-leading',trailing=''}={}) {
   const description=describedBy?` aria-describedby="${escapeHTML(describedBy)}"`:'';
   if(kind==='textarea'){
     const text=String(value).replace(/\r\n?/g,'\n');
@@ -74,8 +82,8 @@ function catalogueField(kind,disabled=false,{label,id='',placeholder='请输入�
   const digits=verification?verificationDigits(value):number?String(value):value;
   const cells=verification?Array.from({length:verificationCodeLength},(_,index)=>`<span class="catalogue-verification-cell" aria-hidden="true">${verificationDigitIcon(digits[index])}</span>`).join(''):'';
   const codeAttributes=verification?` inputmode="numeric" pattern="[0-9]{${verificationCodeLength}}"`:'';
-  const icon=withIcon?`<span class="input-icon">${specimenAsset(disabled?'5d21f':searchIcon,disabled?'button-border':'icon-input')}</span>`:'';
-  const clear=disabled||readOnly||!clearable||password||verification||number?'':`<button type="button" class="catalogue-clear" aria-label="${withIcon?'清空搜索':'清空输入'}"${value?'':' hidden'}>${specimenAsset('fields/41afe','icon-input')}</button>`;
+  const icon=withIcon?`<span class="input-icon">${specimenAsset(searchIcon,disabled?'button-border':'icon-input')}</span>`:'';
+  const clear=disabled||readOnly||!clearable||password||verification||number?'':`<button type="button" class="catalogue-clear" aria-label="${withIcon?'清空搜索':'清空输入'}"${value?'':' hidden'}>${specimenAsset(closeIconAssets.small,'icon-input')}</button>`;
   const reveal=password&&!disabled?`<button type="button" class="catalogue-reveal" aria-label="显示密码" aria-pressed="false"${id?` aria-controls="${escapeHTML(id)}"`:''}>${specimenAsset(passwordRevealIcons.hidden,'icon-input')}</button>`:'';
   const type=withIcon?' type="search"':password?' type="password"':number?` type="number" step="1" min="${escapeHTML(min)}"${max===undefined?'':` max="${escapeHTML(max)}"`}`:'';
   const fill=autocomplete||(withIcon?'off':verification?'one-time-code':'');
@@ -84,7 +92,7 @@ function catalogueField(kind,disabled=false,{label,id='',placeholder='请输入�
   const prompt=verification?'':` placeholder="${escapeHTML(placeholder)}"`;
   const small=size==='small';
   const state=disabled?'禁用':error?'错误':small?'小尺寸':'默认';
-  const stateNode=node||(error?'371:729':small?'652:2366':'');
+  const stateNode=node||(error?'542:1607':small?'652:2366':'');
   const steppers=number&&!disabled&&!readOnly?catalogueSteppers(inputLabel,{tabIndex:-1}):'';
   return `<div class="field catalogue-field${withIcon?' with-search':''}${password?' with-reveal':''}${verification?' catalogue-field-verification':''}${number?' catalogue-field-number':''}${className?' '+escapeHTML(className):''}" data-tooltip-anchor data-name="${name}-${state}"${small?' data-size="small"':''}${stateNode?` data-node-id="${escapeHTML(stateNode)}"`:''}>
     ${icon}<input${id?` id="${escapeHTML(id)}"`:''}${type}${fill?` autocomplete="${escapeHTML(fill)}"`:''} aria-label="${escapeHTML(inputLabel)}${disabled?'（禁用）':''}"${prompt}${digits?` value="${escapeHTML(digits)}"`:''}${codeAttributes}${description}${error?' aria-invalid="true"':''}${required?' required':''}${disabled?' disabled':''}${readOnly?' readonly':''}>${clear}${reveal}${cells}${steppers}${trailing}
