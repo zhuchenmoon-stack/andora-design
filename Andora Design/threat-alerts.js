@@ -50,7 +50,8 @@ const threatColumns=[
   {title:'状态',className:'threat-risk-col',render:row=>row.tag}
 ];
 function threatRowActions(row) {
-  return [['details','查看详情'],['investigate','问小易']].map(([action,label])=>
+  const analysisLabel=row.risk.value==='high'?'智能体分析':'问小易';
+  return [['details','查看详情'],['investigate',analysisLabel]].map(([action,label])=>
     `<button type="button" class="table-action" data-table-action="${action}" aria-label="${label}，${escapeHTML(row.name)}">${label}</button>`).join('');
 }
 const threatEmptyLabel='暂无内容';
@@ -96,7 +97,7 @@ function renderThreatAlerts() {
       ${renderTopFilters(threatStatuses.map(status=>({...status,count:0})),{label:'威胁状态',node:'380:3093'})}
     </div>
   </div>
-  <div class="content-block" data-node-id="381:3579">
+  <div class="content-block threat-results" data-node-id="381:3579">
     <form class="threat-search" aria-label="搜索威胁告警" data-node-id="381:3580">
       ${catalogueField('input',false,{id:'threat-id',label:'威胁ID',placeholder:'请输入威胁ID'})}
       ${catalogueField('input',false,{id:'threat-name',label:'威胁名称',placeholder:'请输入威胁名称'})}
@@ -104,7 +105,10 @@ function renderThreatAlerts() {
       ${selectControl('threat-stage','威胁阶段',false,{placeholder:'请选择威胁阶段'})}
       ${button('reset','重置','ae0b3')}${button('submit','搜索','c383a',true)}
     </form>
-    <div class="threat-table">${renderDataTable([],{label:'威胁告警列表',columns:threatColumns,node:'381:3811',actions:threatRowActions,emptyContent:threatEmptyContent})}</div>
+    <div class="threat-table">
+      ${renderDataTable([],{label:'威胁告警列表',columns:threatColumns,node:'381:3811',actions:threatRowActions,emptyContent:threatEmptyContent})}
+      <div class="threat-table-scrollbar" role="scrollbar" aria-label="告警列表纵向滚动" aria-orientation="vertical" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0" hidden><span></span></div>
+    </div>
     <span class="visually-hidden threat-table-status" role="status"></span>
     <div class="threat-pagination" hidden>${renderPagination('threat-page-size',{node:'381:4292',label:'威胁告警分页'})}</div>
   </div>`;
@@ -120,16 +124,14 @@ function wireThreatAlerts(root) {
   const statusFilter=root.querySelector('[data-top-filters]');
   const statusControl=wireTopFilters(statusFilter);
   const table=root.querySelector('.threat-table');
+  const viewport=table.querySelector('.ds-table-viewport');
+  wireVerticalScrollbar(viewport,table.querySelector('.threat-table-scrollbar'),{fixedHeader:viewport.querySelector('thead')});
   const body=table.querySelector('tbody');
   const columnCount=table.querySelector('thead tr').cells.length;
   const tableStatus=root.querySelector('.threat-table-status');
   const paginationRegion=root.querySelector('.threat-pagination');
   const pagination=paginationRegion.querySelector('.ds-pagination');
   const pager=createPagination(pagination,{totalItems:0,pageSize:20});
-  const download=document.createElement('button');
-  download.type='button';download.className='button left-icon specimen-button';
-  download.dataset.nodeId='381:3599';
-  download.innerHTML=`${specimenAsset('table-bulk/c4642','icon-input')}下载当前数据`;
   const reports=new Map();
   let filters={},filtered=[],current=[],refreshTimer;
 
@@ -139,7 +141,6 @@ function wireThreatAlerts(root) {
     clearTimeout(refreshTimer);
     table.setAttribute('aria-busy','true');
     tableStatus.textContent='正在加载告警';
-    download.disabled=true;
     paginationRegion.hidden=!current.length||!next.length;
     body.innerHTML=renderDataTableSkeleton(Math.max(1,body.rows.length>1?body.rows.length:next.length),columnCount);
 
@@ -149,10 +150,10 @@ function wireThreatAlerts(root) {
       body.innerHTML=renderDataTableRows(current.map(record=>({
         ...record,tag:catalogueTag(catalogueTagVariants.find(variant=>variant.color===record.risk.color),false,{label:record.risk.label})
       })),threatColumns,{actions:threatRowActions,emptyContent:threatEmptyContent});
+      viewport.scrollTop=0;
       table.removeAttribute('aria-busy');
       const hasRows=current.length>0;
       tableStatus.textContent=hasRows?`已加载 ${current.length} 条告警`:threatEmptyLabel;
-      download.disabled=!hasRows;
       paginationRegion.hidden=!hasRows;
     },420);
   }
@@ -202,18 +203,15 @@ function wireThreatAlerts(root) {
     const record=current.find(row=>row.id===button.closest('tr').dataset.row);
     if(!record)return;
     if(button.dataset.tableAction==='investigate'){
-      openThreatInvestigation(record,report=>{reports.set(record.id,report);showThreatReport(report);});
+      if(record.risk.value==='high')openThreatAiAnalysis(record);
+      else openThreatInvestigation(record,report=>{reports.set(record.id,report);showThreatReport(report);});
     }else if(reports.has(record.id)){
       showThreatReport(reports.get(record.id));
     }else{
       showTableDetails([['威胁 ID',record.id],['威胁名称',record.name],['MITRE ATT&CK',record.technique],['威胁阶段',record.stage],['威胁等级',record.risk.label],['威胁状态',record.statusLabel],['涉及资产',record.asset],['告警摘要',record.description]]);
     }
   });
-  download.addEventListener('click',()=>downloadTableCsv([
-    ['威胁 ID','威胁名称','MITRE ATT&CK','威胁阶段','威胁等级','威胁状态','涉及资产','告警摘要'],
-    ...current.map(row=>[row.id,row.name,row.technique,row.stage,row.risk.label,row.statusLabel,row.asset,row.description])
-  ],'威胁告警.csv'));
-  window.pageLayout.registerView('threat-alerts',{items:[{label:'威胁告警'},{label:'告警列表'}],actions:download});
+  window.pageLayout.registerView('threat-alerts',{items:[{label:'威胁告警'},{label:'告警列表'}]});
   if(root.hidden){
     const firstVisit=new MutationObserver(()=>{
       if(root.hidden)return;

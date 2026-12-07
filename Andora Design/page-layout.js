@@ -5,7 +5,10 @@
   const scrollbar=shell.querySelector('.workspace-scrollbar');
   const header=document.getElementById('page-header');
   const leading=document.getElementById('page-header-leading');
-  const actions=document.getElementById('page-header-actions');
+  const secondaryActions=document.getElementById('page-header-actions');
+  const primaryActions=document.getElementById('topbar-page-actions');
+  const heading=document.getElementById('topbar-heading');
+  const title=document.getElementById('page-title');
   const aiEntry=shell.querySelector('.ai-entry');
   const views=new Map();
   let previousY=0, offset=0, scrollHeaderWithContent=false;
@@ -60,26 +63,27 @@
     header.toggleAttribute('data-scroll-with-content',scrollHeaderWithContent);
     const items=breadcrumbs??config.items??[];
     const hasBreadcrumbs=items.length>0;
-    header.hidden=!hasBreadcrumbs&&!config.leading;
-    header.dataset.variant=config.leading?'custom':hasBreadcrumbs?'breadcrumbs':'none';
+    header.hidden=!config.leading;
+    header.dataset.variant=config.leading?'custom':'none';
     aiEntry.hidden=config.showAiEntry===false;
     leading.replaceChildren();
-    actions.replaceChildren();
+    secondaryActions.replaceChildren();
+    primaryActions.replaceChildren();
+    if(config.leading)leading.append(config.leading);
+    if(config.actions)(config.leading?secondaryActions:primaryActions).append(config.actions);
+    heading.replaceChildren(title);
+    title.classList.toggle('visually-hidden',hasBreadcrumbs);
     if(hasBreadcrumbs){
       const trail=createBreadcrumbs(items);
-      trail.classList.add('page-header-breadcrumbs');
-      leading.append(trail);
+      heading.append(trail);
       trail.scrollLeft=trail.scrollWidth;
     }
-    if(config.leading)leading.append(config.leading);
-    if(!header.hidden&&config.actions)actions.append(config.actions);
     resetScroll();
   }
   function registerView(view,{actions,items=[],leading,showAiEntry,scrollHeaderWithContent}={}) {
     views.set(view,{actions,items,leading,showAiEntry,scrollHeaderWithContent});
   }
   registerView('form',{items:['数据库配置','数据库输出','新建输出'].map(label=>({label}))});
-  registerView('ai-results',{showAiEntry:false});
   window.pageLayout={showView,registerView,setHeaderPinned};
   showView(document.querySelector('.content-view:not([hidden])')?.dataset.view||'home');
 })();

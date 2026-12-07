@@ -104,7 +104,6 @@ function wireSystemSearch(dialog) {
   $('.system-search-close',dialog).addEventListener('click',()=>dialog.close());
   dialog.addEventListener('click',event=>{if(event.target===dialog)dialog.close();});
   $('#search-open').addEventListener('click',()=>{
-    stopPromptRotation();
     input.value='';
     render();
     dialog.showModal();

@@ -36,31 +36,40 @@ function renderDataTableSkeleton(rowCount,columnCount) {
 }
 
 // One semantic table keeps frozen columns, header, and rows aligned while scrolling.
-function catalogueTable(scrolling=false,{rowCount=6,numbered=false}={}) {
+function catalogueTable(scrolling=false,{rowCount=scrolling?6:5,numbered=false,bulk=false}={}) {
+  const defaultExample=!scrolling&&!bulk;
   const palette=scrolling?['green','brand','green','red','brand','yellow']:['green','brand','green','red','green','yellow'];
-  const colors=Array.from({length:rowCount},(_,i)=>palette[i%palette.length]);
   const category=scrolling?'付费客户':'分类类型二';
-  const names=colors.map((_,i)=>(!scrolling&&i===1?'这里是很长的名称四大':'这里是名称')+(numbered?' '+String(i+1).padStart(2,'0'):''));
-  const descriptions=colors.map((_,i)=>!scrolling&&i===3?'很长的内容描述哦很长':'内容描述');
+  const descriptions=['内容描述内容描述内容描述','内容描述','内容描','内容描','内容描'];
   const extraColumns=scrolling?[
     {title:'负责人',className:'table-owner-col',values:['林晓','陈晨','王宁','李悦','赵明','周楠']},
     {title:'更新时间',className:'table-updated-col',values:['2026-11-03 09:20','2026-11-03 09:18','2026-11-03 09:15','2026-11-03 09:12','2026-11-03 09:08','2026-11-03 09:05']}
   ]:[];
-  const rows=colors.map((color,i)=>({id:i+1,name:names[i],category,description:descriptions[i],
-    tag:catalogueTag(catalogueTagVariants.find(v=>v.color===color),true),extra:extraColumns.map(c=>c.values[i%c.values.length])}));
+  const rows=Array.from({length:rowCount},(_,i)=>{
+    const name=bulk&&i===1?'这里是很长的名称四大':'这里是名称';
+    const color=defaultExample?'yellow':palette[i%palette.length];
+    return {
+      id:i+1,
+      name:numbered?name+' '+String(i+1).padStart(2,'0'):name,
+      category,
+      description:descriptions[i]??'内容描述',
+      tag:catalogueTag(catalogueTagVariants.find(variant=>variant.color===color),true),
+      extra:extraColumns.map(column=>column.values[i%column.values.length])
+    };
+  });
   return renderDataTable(rows,{scrolling,rowCount,numbered,extraColumns,label:scrolling?'滚动表格，名称和分类固定，左右方向键滚动其余列':'表格示例'});
 }
 
-function tableDetailMarkup(fields,{id='record-detail'}={}) {
+function tableDetailMarkup(fields,{id='record-detail',title='查看详情'}={}) {
   const body=`<div class="ds-table-detail"><dl>${fields.map(([label,value,tag])=>`<div><dt>${escapeHTML(label)}</dt><dd>${tag??escapeHTML(value)}</dd></div>`).join('')}</dl></div>`;
-  return modalMarkup({id,title:'查看详情',body,resizable:false,actions:'<button type="button" class="button" data-modal-close="cancel">关闭</button>'});
+  return modalMarkup({id,title,body,resizable:false,actions:'<button type="button" class="button" data-modal-close="cancel">关闭</button>'});
 }
 
-function showTableDetails(fields) {
+function showTableDetails(fields,{title}={}) {
   const dialog=document.createElement('dialog');
   dialog.className='ds-modal-dialog table-detail-dialog';
   dialog.setAttribute('aria-labelledby','record-detail-title');
-  dialog.innerHTML=tableDetailMarkup(fields);
+  dialog.innerHTML=tableDetailMarkup(fields,{title});
   dialog.addEventListener('click',event=>{if(event.target.closest('[data-modal-close]'))dialog.close();});
   dialog.addEventListener('close',()=>dialog.remove(),{once:true});
   document.body.append(dialog);dialog.showModal();
@@ -99,7 +108,11 @@ function wireCatalogueTables() {
       const frame=button.closest('.ds-table-frame');
       const scrolling=frame.classList.contains('is-scrollable');
       const parent=frame.parentElement;
-      frame.outerHTML=catalogueTable(scrolling,{rowCount:Number(frame.dataset.rowCount)||6,numbered:frame.dataset.numbered==='true'});
+      frame.outerHTML=catalogueTable(scrolling,{
+        rowCount:Number(frame.dataset.rowCount)||undefined,
+        numbered:frame.dataset.numbered==='true',
+        bulk:frame.closest('[data-bulk]')!==null
+      });
       parent.dispatchEvent(new CustomEvent('tablereset',{bubbles:true}));
       $('.ds-table-viewport',parent).focus({preventScroll:true});
       return;

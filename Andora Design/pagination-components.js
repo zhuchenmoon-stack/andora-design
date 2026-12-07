@@ -118,11 +118,14 @@ function createPagination(root,{totalItems=2093201200,pageSize=100,page=1,pageSi
     const next={ArrowLeft:page-1,ArrowRight:page+1,Home:1,End:totalPages()}[event.key];
     if(next!==undefined){event.preventDefault();setPage(next,{focus:true});}
   });
-  document.addEventListener('pointerdown',event=>{if(!root.contains(event.target)&&!popup.contains(event.target))close();});
-  document.querySelector('.workspace').addEventListener('scroll',()=>close(),{passive:true});
-  window.addEventListener('resize',position);
+  const lifecycle=new AbortController();
+  const {signal}=lifecycle;
+  document.addEventListener('pointerdown',event=>{if(!root.contains(event.target)&&!popup.contains(event.target))close();},{signal});
+  document.querySelector('.workspace').addEventListener('scroll',()=>close(),{passive:true,signal});
+  window.addEventListener('resize',position,{signal});
   render();
-  return {setPage,setPageSize,setTotalItems(value){ const next=Math.max(0,Number(value)||0);if(next===totalItems)return;totalItems=next;page=number(page);render(); },getState:state};
+  return {setPage,setPageSize,setTotalItems(value){ const next=Math.max(0,Number(value)||0);if(next===totalItems)return;totalItems=next;page=number(page);render(); },getState:state,
+    destroy(){ lifecycle.abort(); popup.remove(); }};
 }
 function wirePaginationExamples() {
   document.querySelectorAll('[data-pagination]').forEach(root=>{root.pagination=createPagination(root);});

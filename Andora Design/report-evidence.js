@@ -138,7 +138,7 @@ function openReportEvidence(trigger,{item,service,record,references,started,ende
     const button=event.target.closest('button');
     if(!button)return;
     if(button.hasAttribute('data-copy-evidence')){
-      try{await navigator.clipboard.writeText(button.dataset.copyEvidence);toast('已复制');}
+      try{await copyButtonText(button,button.dataset.copyEvidence);toast('已复制');}
       catch{toast('可选中代码或日志文字复制');}
     }else if(button.hasAttribute('data-evidence-show-in-report')){
       onShowInReport();

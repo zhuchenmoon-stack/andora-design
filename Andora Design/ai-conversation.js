@@ -39,25 +39,30 @@ function renderConversationReview(id) {
   </section>`;
 }
 
-function renderAiConversation(id) {
+function renderAiConversation(id,{resultsHeader=false}={}) {
+  const title='<strong>你的日志分析助手</strong>';
+  const header=resultsHeader
+    ? `<header class="ds-ai-header ds-ai-header--owl" data-node-id="120:3511"><xiaoyi-owl state="idle" aria-hidden="true"></xiaoyi-owl>${title}</header>`
+    : `<header class="ds-ai-header"><log-ai-dot state="default" aria-hidden="true"></log-ai-dot>${title}${conversationButton('新对话','new',{type:'left-icon',icon:'ai-conversation/d6929'})}</header>`;
   const controls=`${conversationButton('添加附件','attach',{icon:'ai-conversation/fa31f',type:'icon-button large',small:false})}<div class="ds-ai-composer-actions">${selectControl(`${id}-model`,'选择模型')}${conversationButton('发送','send',{type:'primary',disabled:true})}</div>`;
   return `<section class="ds-ai-conversation" id="${escapeHTML(id)}" aria-label="AI 对话框" data-node-id="542:3479" data-chart-color-fallback="141:9">
     <span class="ds-data-card-background" aria-hidden="true"></span>
-    <header class="ds-ai-header"><log-ai-dot state="default" aria-hidden="true"></log-ai-dot><strong>你的日志分析助手</strong>${conversationButton('新对话','new',{type:'left-icon',icon:'ai-conversation/d6929'})}</header>
-    <div class="ds-ai-history"><div class="ds-ai-messages" role="log" aria-label="对话记录" aria-live="polite" tabindex="0"></div></div>
+    ${header}
+    <div class="ds-ai-history"><div class="ds-ai-messages ds-ai-scroll" role="log" aria-label="对话记录" aria-live="polite" tabindex="0"></div></div>
     <form class="ds-ai-composer">${catalogueField('textarea',false,{id:`${id}-question`,label:'继续追问',placeholder:'继续追问',clearable:false,footer:controls})}<input type="file" multiple hidden aria-label="添加附件"></form>
     <div class="ds-ai-review-overlay" data-node-id="542:3905" hidden>${renderConversationReview(escapeHTML(id))}</div>
   </section>`;
 }
 
-function renderAiAnalysisCard(result,{index,selected=false,unavailable=false}={}) {
-  const count=typeof result.total==='number'?result.total.toLocaleString('en-US'):escapeHTML(result.total);
+function renderAiAnalysisCard(result,{index,selected=false,unavailable=false,showIcon=true}={}) {
+  const count=typeof result.total==='number'?result.total.toLocaleString('en-US'):escapeHTML(result.total??'');
+  const detail=result.detail===undefined?`<span>${escapeHTML(result.service)}</span> <span>${count}次错误</span>`:escapeHTML(result.detail);
   return `<button type="button" class="ds-ai-result" data-node-id="542:3991"${index===undefined?'':` data-conversation-action="result-${index}"`} aria-pressed="${selected}"${unavailable?' aria-disabled="true"':''}>
     <span class="ds-data-card-background" aria-hidden="true"></span>
-    <span class="ds-ai-result-icon">${specimenAsset('ai-conversation/68bb8','icon-canvas')}</span>
+    ${showIcon?`<span class="ds-ai-result-icon">${specimenAsset('ai-conversation/68bb8','icon-canvas')}</span>`:''}
     <span class="ds-ai-result-content">
       <strong>${escapeHTML(result.title||'接口错误分析')}</strong>
-      <small><span>${escapeHTML(result.service)}</span> <span>${count}次错误</span></small>
+      <small>${detail}</small>
     </span>
     ${specimenAsset('d616a','icon-canvas','ds-ai-result-arrow')}
   </button>`;
@@ -104,6 +109,8 @@ refreshAiMessageWeekdays();
 
 function wireAiConversation(root,{onSubmit,onNew,onResult,previewScrollbar=false}={}) {
   const messages=root.querySelector('.ds-ai-messages');
+  const owl=root.querySelector('.ds-ai-header xiaoyi-owl');
+  const dot=root.querySelector('.ds-ai-header log-ai-dot');
   const form=root.querySelector('form');
   const field=form.querySelector('.catalogue-field');
   const input=form.querySelector('textarea');
@@ -160,8 +167,15 @@ function wireAiConversation(root,{onSubmit,onNew,onResult,previewScrollbar=false
   function syncSend() {
     send.disabled=busy||Boolean(pending)||!input.value.trim()||files.some(file=>file.progress!==undefined);
   }
+  function syncOwl() {
+    if(!owl)return;
+    const working=busy||Boolean(pending&&reviewOverlay.hidden);
+    const pose=working?'working':input.value.trim()?'thinking':'idle';
+    if(owl.state!==pose)owl.state=pose;
+  }
   function syncInput() {
     syncSend();
+    syncOwl();
     input.style.height='66px';
     input.style.height=Math.min(154,Math.max(66,input.scrollHeight))+'px';
   }
@@ -267,7 +281,7 @@ function wireAiConversation(root,{onSubmit,onNew,onResult,previewScrollbar=false
     const preview=previewLatestTurn&&!pending&&!busy&&markup.length>=2;
     messages.innerHTML=(preview?`${markup.slice(0,-2).join('')}<div class="ds-ai-preview-turn">${markup.slice(-2).join('')}</div>`:markup.join(''))
       +(pending?renderAiStatus('正在拆解自然语言',true):busy?renderAiStatus('正在生成数据看板',true):'');
-    root.querySelector('log-ai-dot').state=busy?'searching':'default';
+    if(dot)dot.state=busy?'searching':'default';
     previewObserver.disconnect();
     if(preview&&!messages.clientHeight)previewObserver.observe(messages);
     scrollToLatestMessages();
@@ -291,6 +305,7 @@ function wireAiConversation(root,{onSubmit,onNew,onResult,previewScrollbar=false
     renderMessages();
     parseTimer=setTimeout(()=>{
       showReviewOverlay(true);
+      syncOwl();
       root.dataset.nodeId='542:3838';
       if(root.getClientRects().length)reviewTitle.focus({preventScroll:true});
     },aiChatParseDuration);
@@ -330,7 +345,8 @@ function wireAiConversation(root,{onSubmit,onNew,onResult,previewScrollbar=false
     syncScrollbarExample();
   }
   root.addEventListener('click',async event=>{
-    const action=event.target.closest('[data-conversation-action]')?.dataset.conversationAction;
+    const button=event.target.closest('[data-conversation-action]');
+    const action=button?.dataset.conversationAction;
     if(action==='cancel-review'){cancelReview();return;}
     if(action==='confirm-review'){confirmReview();return;}
     if(action==='attach')fileInput.click();
@@ -351,7 +367,7 @@ function wireAiConversation(root,{onSubmit,onNew,onResult,previewScrollbar=false
     }
     if(action?.startsWith('copy-')||action?.startsWith('share-')) {
       const message=messageAt(Number(action.split('-')[1]));
-      try {await navigator.clipboard.writeText(message.text);toast('已复制内容');}
+      try {await copyButtonText(button,message.text);toast('已复制内容');}
       catch {toast('复制失败，请检查浏览器剪贴板权限');}
     }
   });

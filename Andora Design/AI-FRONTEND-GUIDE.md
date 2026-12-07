@@ -6,7 +6,7 @@
 
 1. **先读取布局。** 了解页面结构、排版和间距，读完「布局」中的基础规范与间距规范。[布局](index.html?view=layout)
 2. **再读取颜色 token。** 核对语义颜色及浅色、深色主题的取值。[颜色变量](index.html?view=tokens) · [tokens.css](tokens.css)
-3. **必须完整、逐项遍历整个组件库。** 浏览「通用组件」「内容展示」「智能体对话」和「加载动画」的全部条目，确认有哪些组件及变体可复用。[通用组件](index.html?view=components) · [内容展示](index.html?view=data-display) · [智能体对话](index.html?view=agent-components) · [加载动画](index.html?view=loading-animations)
+3. **必须完整、逐项遍历整个组件库。** 浏览「通用组件」「内容展示」「智能体对话」「加载动画」和「节点」的全部条目，确认有哪些组件及变体可复用。[通用组件](index.html?view=components) · [内容展示](index.html?view=data-display) · [智能体对话](index.html?view=agent-components) · [加载动画](index.html?view=loading-animations) · [节点](index.html?view=nodes)
 
 完成以上三步后再开始页面设计或实现。**表格和表单默认填满所在容器的可用宽度，并随容器伸缩。** 接入规则见 [表格和表单](#表格和表单)。
 
@@ -26,11 +26,14 @@
 | --- | --- |
 | 主题、间距、字号、圆角和动效 | `tokens.css`、`spacing.css`、`foundation-tokens.css` |
 | 按钮、输入、开关、卡片 | `component-catalogue.js/css` 中的 `catalogueButton`、`catalogueField`、`catalogueSwitch`、`catalogueContentCard`。输入行为见 `wireCatalogueField` |
+| 带图标复制按钮 | 用 `copyButtonText` 写入剪贴板。成功后在原位置、以原尺寸显示图标库的「勾选」，2 秒后恢复。再次复制成功会重新计时 |
 | 下拉选择、操作菜单、顶部筛选 | `select-components.js/css` 中的 `selectControl` 和 `createSelect`，以及 `action-menu.js/css`、`top-filters.js/css` |
 | 页眉、侧栏和滚动布局 | `index.html`、`styles.css`、`page-layout.js/css`，导航项见 `renderSidebarNavItem` |
 | 弹窗、对话框和抽屉 | `app.js` 中的 `modalMarkup`、`openConfirmation`、`createDrawer`，搭配对应样式 |
 | 表格和翻页 | `table-components.js/css`、`pagination-components.js/css` |
 | 信息条和重要信息条 | `info-bar.js/css` 中的 `renderInfoBar`、`renderImportantInfoBar` 和 `wireInfoBar` |
+| SPL 语句容器 | `code-container.js/css` 中的 `renderSplContainer` 和 `wireSplContainers` |
+| 事件时间线 | `component-catalogue.js/css` 中的 `renderEventTimeline`。按时间顺序传入含 `time`、`title` 的事件，可提供 `dateTime` 和 `description`。用 `problem: true` 标记问题节点。时间线填满可用宽度，空间不足时在组件内横向滚动 |
 | 数据卡片和图表 | `data-card.js/css`、`charts.js/css`、`series-charts.js`、`chart-axes.js`、`chart-tooltip.js`、`chart-colors.css`。饼图和环图共用 `renderPieChart` |
 | 图标和插画 | `icons.json`、`icon-catalog.js`、`assets/`。按图标名定位现有 SVG |
 
@@ -50,6 +53,7 @@
 
 - **宽度由页面布局决定。** 表格和表单填满所在工作区、卡片、抽屉或栅格列的可用宽度。组件库画板和预览尺寸只作为参考。接入时检查组件及其各层包裹，移除限制伸缩的示例 `width` 和 `max-width`。设计明确要求限制宽度时，由页面或容器设置 `max-width`，组件仍可在较窄的空间内收缩。
 - **表格外框随容器伸缩。** 内容列分配剩余空间，勾选、状态和操作列可按需定宽。窄容器放不下全表时，保留列的可读最小宽度，在表格内部横向滚动，避免撑宽整个页面。
+- **正文行随内容增高。** 默认、横向滚动和批量操作表格共用 40px 的表头和正文最小行高。「名称」「分类」「内容」使用 14/22px 文字和 8px 上下留白，长文字在列内换行。固定列、状态和操作与同一行一起增高。
 - **表单字段随所在列伸缩。** 文本输入框、下拉框和文本域等填满各自字段列，按钮、开关可按内容或组件规格定宽。多列表单在空间不足时换行或改为单列。可用 `width: 100%`、`min-width: 0`，以及网格列的 `minmax(0, 1fr)` 实现这些行为。
 
 ### 筛选栏
@@ -58,15 +62,15 @@
 
 ### 一级与二级页眉
 
-一级页眉固定在顶部。默认二级页眉高 48px，由工作区（`.workspace`）的滚动驱动。手势向上拉、内容上移时，二级页眉向上收起。反向滚动时，二级页眉跟随滚动重新露出。回到顶部后，它回到初始位置。
+一级页眉高 56px，固定在顶部，显示当前页面的标题或面包屑，以及「智能助手」。侧栏收起时，标题区紧邻侧栏开关。默认二级页眉高 48px，由工作区（`.workspace`）的滚动驱动。手势向上拉、内容上移时，二级页眉向上收起。反向滚动时，二级页眉跟随滚动重新露出。回到顶部后，它回到初始位置。
 
 | 工作区状态 | 页眉下缘 |
 | --- | --- |
-| 位于顶部，或二级页眉还在随内容自然滑出 | 使用 `--bg-card-border` 描边 |
-| 二级页眉在滚动中浮在内容上方 | 二级页眉底部的描边切换为 `--shadow-header` 阴影 |
-| 已滚离顶部，二级页眉完全收起或该页没有二级页眉 | 一级页眉底部的描边切换为 `--shadow-header` 阴影 |
+| 位于顶部 | 一级页眉下缘平齐，侧栏展开时保留右侧描边 |
+| 已滚离顶部 | 一级页眉底部叠加 `--bg-card-border` 与阴影 |
+| 二级页眉在滚动中浮在内容上方 | 二级页眉显示 `--shadow-header` 阴影 |
 
-接入时复用 [`page-layout.css`](page-layout.css) 和 [`page-layout.js`](page-layout.js) 的样式与滚动逻辑。按 [`index.html`](index.html) 保留 `.app-shell > .workspace > .page-header` 的结构及滚动条节点，加载 `breadcrumbs.js`、`vertical-scrollbar.js` 后再加载 `page-layout.js`。通过 `pageLayout.registerView()` 注册面包屑和操作，使用 `pageLayout.showView()` 初始化或切换视图。迁移到其他框架时，按相同的工作区滚动方向、页眉偏移和可见状态联动描边与阴影。
+接入时复用 [`page-layout.css`](page-layout.css) 和 [`page-layout.js`](page-layout.js) 的样式与滚动逻辑。按 [`index.html`](index.html) 保留 `.app-shell > .workspace > .page-header` 的结构及滚动条节点，加载 `breadcrumbs.js`、`vertical-scrollbar.js` 后再加载 `page-layout.js`。通过 `pageLayout.registerView()` 注册一级页眉的面包屑和页面操作。有专用二级页眉的页面使用 `leading` 配置。使用 `pageLayout.showView()` 初始化或切换视图。迁移到其他框架时，按相同的工作区滚动方向、页眉偏移和可见状态联动描边与阴影。
 
 日志搜索结果等使用 `scrollHeaderWithContent: true` 的页面，二级页眉随内容一起滚动，回到页眉所在位置时才重新进入视野。工作区滚离顶部后，阴影由一级页眉承接。
 

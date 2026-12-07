@@ -223,7 +223,7 @@ function showThreatReport({record,selected,started,finishedAt,tickMs}) {
   const activity=renderAccordion(selected.map(index=>{
     const step=investigationSteps[index], [tool,result,ids]=activities[index];
     const values=[['目的',step.description],['工具',tool]];
-    if(index===1)values.push(['查询',()=>`<div class="investigation-query">${catalogueCodeContainer({source:['// 查询本次告警的日志',query],lineNumbers:false,highlightedLines:new Set(),language:'plain',label:'调查查询语句'})}<button class="icon-button" type="button" data-copy-query aria-label="复制查询语句">${specimenAsset('icons/4b33a','icon-input')}</button></div>`]);
+    if(index===1)values.push(['查询',()=>renderSplContainer(query,{label:'调查查询语句'})]);
     values.push(['结果',result],['证据',()=>evidenceButtons(ids)]);
     return {title:step.title,body:descriptionList(step.title,values)};
   }),{bordered:true,label:'Agent 活动'});
@@ -359,9 +359,6 @@ function showThreatReport({record,selected,started,finishedAt,tickMs}) {
     const button=event.target.closest('[data-evidence]');
     if(button)showEvidence(Number(button.dataset.evidence),button);
   };
-  root.querySelector('[data-copy-query]')?.addEventListener('click',async()=>{
-    try{await navigator.clipboard.writeText(query);toast('已复制查询语句');}catch{toast('可选中查询语句复制');}
-  });
   window.pageLayout.registerView('threat-report',{items:[{label:'列表信息',onSelect:()=>showContentView('threat-alerts')},{label:record.name+'分析'}]});
   showContentView('threat-report');
   root.querySelector('h2').focus({preventScroll:true});

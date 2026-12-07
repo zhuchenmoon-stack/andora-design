@@ -1,6 +1,4 @@
-#main:has(> #log-search-view:not([hidden])) {
-  width:100%; padding:var(--space-24) 10px;
-}
+#main:has(> #log-search-view:not([hidden])) { padding-inline:10px; }
 #log-search-view { container:log-search-grid / inline-size; row-gap:var(--space-24); }
 /* The 1440px design uses an 802px content area within eight columns. */
 #log-search-view > * { grid-column:3 / span 8; inline-size:min(960px,calc(100% - 10px)); justify-self:center; }

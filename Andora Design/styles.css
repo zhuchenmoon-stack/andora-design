@@ -16,17 +16,15 @@ a { color: inherit; }
 .app-shell { --sidebar-width:196px; position: relative; display: grid; grid-template: var(--primary-header-height) minmax(0, 1fr) / var(--sidebar-width) minmax(0, 1fr); height: 100vh; height: 100dvh; overflow: hidden; transition: grid-template-columns var(--motion-duration-layout) var(--motion-ease-standard); }
 .app-shell.sidebar-collapsed { grid-template-columns: 0 minmax(0, 1fr); }
 .sidebar { display:flex; flex-direction:column; width:var(--sidebar-width); min-width:var(--sidebar-width); overflow:hidden; background:var(--bg-canvas); }
-/* The sidebar covers the side of the header's scroll shadow. */
-#sidebar { grid-area:1 / 1 / 3 / 2; z-index:3; height:100%; padding-block-start:calc(var(--primary-header-height) + var(--space-16)); border-right:1px solid var(--bg-card-border); transition:transform var(--motion-duration-layout) var(--motion-ease-standard); }
+#sidebar { grid-area:1 / 1 / 3 / 2; z-index:3; height:100%; padding-block-start:calc(var(--primary-header-height) + var(--space-8)); border-inline-end:1px solid var(--bg-card-border); transition:transform var(--motion-duration-layout) var(--motion-ease-standard); }
 .sidebar-collapsed > #sidebar { transform:translateX(calc(-1 * var(--sidebar-width))); }
-/* Figma 510:3768: the hover preview floats below the primary header. */
+/* The hover preview overlaps the primary header's lower edge. */
 .sidebar-preview {
-  position:absolute; inset:calc(var(--primary-header-height) + var(--space-8)) auto var(--space-8) var(--space-8); z-index:3;
+  position:absolute; inset:calc(var(--primary-header-height) - var(--space-8)) auto var(--space-24) var(--space-8); z-index:5;
   padding-block-start:var(--space-8); overflow:visible; border-radius:var(--radius-control);
   outline:1px solid var(--bg-card-border); outline-offset:-1px; box-shadow:var(--shadow-popover);
   animation:sidebar-preview-in var(--motion-duration-fast) var(--motion-ease-enter) both;
 }
-.sidebar-preview::before { content:""; position:absolute; inset:auto 0 100%; height:var(--space-8); }
 @keyframes sidebar-preview-in { from { opacity:0; } to { opacity:1; } }
 .sidebar nav { min-height:0; overflow-y:auto; padding-bottom:var(--space-12); }
 .sidebar nav { display: flex; flex-direction: column; gap: 4px; padding: 0 7px 0 8px; }
@@ -59,37 +57,27 @@ a { color: inherit; }
 .subnavigation .secondary-nav { margin-inline-start:var(--space-24); }
 .workspace { grid-area:2 / 2; min-width: 0; min-height: 0; height: 100%; overflow-y: auto; overscroll-behavior: contain; }
 .topbar {
-  grid-area:1 / 1 / 2 / 3; z-index:4; min-width:0; display:flex; align-items:center; gap:52px;
-  padding:0 17px 0 var(--space-8);
+  grid-area:1 / 1 / 2 / 3; position:relative; z-index:4;
+  display:flex; align-items:center; gap:52px; min-width:0;
+  padding-inline:var(--space-8) var(--space-16);
 }
 .topbar-brand { display:flex; align-items:center; flex:none; gap:var(--space-4); }
 .topbar-logo { display:flex; align-items:flex-start; }
+.topbar-mark { position:relative; flex:none; width:32px; height:32px; overflow:hidden; }
+.topbar-mark img { position:absolute; inset:-2px auto auto -3px; }
 .topbar-wordmark { margin-block-start:6px; }
-#directory-toggle img { width:17.3333px; height:15px; }
-/* Figma 581:2419. Keep the entire AI entry as one control. */
-.ai-entry {
-  position:relative; isolation:isolate; display:flex; align-items:center; gap:var(--space-4);
-  width:416px; min-width:0; height:36px; padding-inline:var(--space-8) 48px;
-  border-radius:var(--radius-control); text-align:left; white-space:nowrap;
+.topbar-expand-icon { display:none; }
+.topbar-title {
+  flex:1; min-width:0; margin:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
+  font-size:var(--font-size-20); line-height:var(--line-height-24); font-weight:700;
 }
-.ai-entry > .ds-data-card-background {
-  --data-card-tint:var(--color-brand-48);
-  --data-card-gradient-inset:12.5% 1.53846% 8.92857% 2.46154%;
-  --data-card-tint-radius:6px;
-  --data-card-stroke:var(--color-overlay-8);
+.topbar .button.ai-entry {
+  min-width:0; padding-inline:var(--space-4); gap:var(--space-4);
+  font-size:var(--font-size-16); line-height:var(--line-height-24); font-weight:700;
 }
-.ai-entry-dot { --ai-dot-size:20px; display:flex; align-items:center; justify-content:center; flex:0 0 20.206px; height:var(--ai-dot-size); }
-/* Fit the original 48.5-unit silhouette to the 20px header slot. */
-#topbar-ai-dot[state="default"]::part(artwork) { transform:translateY(.125px) scale(calc(64 / 48.5)); }
-.ai-icon { position: relative; flex-shrink: 0; width: 20px; height: 19.796px; }
-.ai-icon img { position: absolute; top: 0; left: 0; }
-.ai-icon img:nth-child(2) { top: -.25px; left: -.25px; }
-.ai-icon img:nth-child(3) { top: 7.35px; left: 5.92px; }
-.ai-placeholder { flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; color:var(--text-primary); font-size:var(--font-size-14); font-weight:var(--font-weight-regular); opacity:1; transform:translateY(0); transition:opacity var(--motion-duration-standard) var(--motion-ease-standard), transform var(--motion-duration-standard) var(--motion-ease-standard); line-height:var(--line-height-14); }
-.ai-placeholder.is-changing { opacity: 0; transform: translateY(-3px); }
-.shortcut { position:absolute; right:var(--space-8); top:50%; transform:translateY(-50%); width:27px; height:18px; display:flex; align-items:center; justify-content:center; border:1px solid var(--bg-card-border); border-radius:var(--radius-control); background:var(--bg-card); color:var(--text-secondary); font-size:var(--font-size-12); line-height:var(--line-height-12); }
-.topbar-actions { display: flex; align-items: center; gap:var(--space-16); flex-shrink:0; margin-inline-start:auto; }
-.topbar-tools { display: flex; align-items: center; gap: 8px; }
+.topbar .ai-entry-dot { --ai-dot-size:32px; }
+.topbar-actions { display:flex; align-items:center; gap:var(--space-12); flex:none; }
+.topbar-tools { display:flex; align-items:center; gap:var(--space-8); }
 .icon-button { width: 24px; height: 24px; border-radius: var(--radius-control); display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
 .icon-button.large, .avatar { width: 28px; height: 28px; }
 #theme-toggle img { width: 20px; height: 20px; object-fit: contain; }
@@ -140,7 +128,6 @@ main { padding: 16px 16px 14px; }
 .content-grid, .panels { display:grid; grid-template-columns:repeat(12,minmax(0,1fr)); gap:var(--space-12); }
 #main { align-content:start; }
 #main > *, .panels > .panel { grid-column:1 / -1; min-width:0; }
-#main > h1 { margin-bottom:0; }
 h1 { margin: 0 0 16px; font-size: var(--font-size-16); line-height: var(--line-height-16); font-weight: var(--font-weight-semibold); }
 .panel { position: relative; display:flex; flex-direction:column; border-radius: var(--radius-control); background: var(--bg-card); min-width: 0; scroll-margin: 16px; }
 .panel::before { content: ""; position: absolute; inset: -.5px; border: 1px solid var(--bg-card-border); border-radius: var(--radius-outline); pointer-events: none; z-index: 1; }
@@ -218,11 +205,16 @@ input::placeholder { color: var(--text-tertiary); opacity: 1; }
 }
 .button.caution:not(:disabled):is(:hover,[data-state="hover"]) { box-shadow:inset 0 0 0 1px var(--red); }
 .button.caution:disabled { color:var(--red-32); }
-/* Figma 223:2337: a label and count with shared default and hover states. */
-.button.ds-data-button { border:0; min-width:56px; gap:10px; padding:0 var(--space-8) 0 var(--space-12); background:var(--color-brand-16); color:var(--text-primary); }
-.button.ds-data-button:is(:hover,[data-state="hover"]) { background:var(--color-brand); color:var(--color-ff); }
-/* Keep the 12px count box and align the digits visually with the label. */
-.ds-data-button strong { position:relative; top:-1px; display:block; min-width:18px; height:12px; font-family:"Avenir Next",var(--font-family-ui); font-size:var(--font-size-14); line-height:var(--line-height-14); font-weight:var(--font-weight-semibold); }
+/* Figma 542:1924: the label and count determine the button width. */
+.button.ds-data-button {
+  border:0; min-width:0; gap:10px; padding:0 var(--space-8) 0 var(--space-12);
+  background:var(--data-button-background,var(--color-brand-16)); color:var(--text-primary); line-height:var(--line-height-16);
+}
+.button.ds-data-button:is(:hover,[data-state="hover"],[aria-expanded="true"]) { background:var(--data-button-active-background,var(--color-brand)); color:var(--color-ff); }
+.ds-data-button strong {
+  display:block; min-width:18px; height:12px; font-family:"Avenir Next",var(--font-family-ui);
+  font-size:var(--font-size-14); line-height:var(--line-height-14); font-weight:var(--font-weight-semibold);
+}
 .panel[data-kind="tags"] .panel-body { min-height: 82px; padding-top: 32px; padding-bottom: 32px; gap: 16px; }
 .tag {
   display:inline-flex; flex:none; align-items:center; justify-content:center;
@@ -237,6 +229,7 @@ input::placeholder { color: var(--text-tertiary); opacity: 1; }
 .tag.tag-green { background:var(--green-16); color:var(--green-text); }
 .tag-with-icon { gap:2px; }
 .tag-icon { display:inline-flex; align-items:center; justify-content:center; width:12px; height:12px; flex:0 0 12px; }
+.tag-icon > img { width:100%; height:100%; object-fit:contain; }
 .tabs { position: relative; display: inline-flex; flex-shrink: 0; align-items: center; height: 32px; padding: 1px; border-radius: var(--radius-control); background: var(--bg-tab); }
 .tab { position: relative; z-index: 1; height: var(--tab-item-height,30px); padding: 0 12px; display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto; color: var(--text-secondary); border-radius: var(--radius-inner); background: var(--color-card-0); white-space: nowrap; line-height: var(--line-height-14); }
 .tab:hover, .tab[data-state="hover"] { color: var(--text-primary); }
@@ -333,17 +326,17 @@ dialog::backdrop { background:var(--color-overlay-bg); }
 
 .aux-links { display:flex; gap:16px; margin-top:24px; }
 @media(max-width:1320px) { .panel-body { flex-wrap: wrap; } }
-@media(max-width:780px) { .topbar { gap:8px; }.ai-entry { padding-inline-end:var(--space-8); }.shortcut { display:none; }.panel-heading { align-items:flex-start; padding-top:10px; padding-bottom:10px; height:auto; gap:12px; flex-wrap:wrap; }.state-labels { font-size:var(--font-size-14); gap:10px; }.panel[data-kind="buttons"] .panel-body { column-gap:12px; padding-left:8px; padding-right:8px; }.button-slot { min-width:92px; } }
+@media(max-width:780px) { .topbar { gap:var(--space-8); }.panel-heading { align-items:flex-start; padding-top:10px; padding-bottom:10px; height:auto; gap:12px; flex-wrap:wrap; }.state-labels { font-size:var(--font-size-14); gap:10px; }.panel[data-kind="buttons"] .panel-body { column-gap:12px; padding-left:8px; padding-right:8px; }.button-slot { min-width:92px; } }
 @media(max-width:540px) {
   .topbar { padding-inline-end:var(--space-8); }
-  .topbar-logo { align-items:center; }
-  .topbar-wordmark { width:min(88px,14vw); height:auto; margin-block-start:0; }
+  .topbar .topbar-logo { align-items:center; }
+  .topbar .topbar-wordmark { width:min(87.82px,14vw); height:auto; margin-block-start:0; }
   .topbar-tools { gap:var(--space-4); }
-  .ai-entry { padding-inline:var(--space-4); }
   .topbar-actions { gap:var(--space-8); }
+  .topbar .ai-entry-label { display:none; }
 }
-@media(max-width:360px) { .topbar { gap:var(--space-4); } }
-@media (prefers-reduced-motion: reduce) { .app-shell, #sidebar, .ai-placeholder { transition: none; } .ai-placeholder.is-changing { opacity: 1; transform: none; } }
+@media(max-width:400px) { .topbar .topbar-logo { display:none; } }
+@media (prefers-reduced-motion: reduce) { .app-shell, #sidebar { transition:none; } }
 
 /* Figma 241:2945: the content sets the size; header and footer fill its width. */
 #modals { scroll-margin-top:64px; }

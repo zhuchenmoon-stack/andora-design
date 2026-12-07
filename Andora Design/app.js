@@ -3,9 +3,10 @@ const $ = (s, root = document) => root.querySelector(s);
 const $$ = (s, root = document) => [...root.querySelectorAll(s)];
 const escapeHTML = (value) => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const img = (file, cls = '') => `<img src="assets/${file}.svg" alt=""${cls ? ` class="${cls}"` : ''}>`;
-function renderDataButton(label, count, {hover=false, node=hover?'223:2347':'223:2338', demo=false}={}) {
+function renderDataButton(label, count, {hover=false, node=hover?'542:1928':'542:1925', demo=false, controls}={}) {
   const text=escapeHTML(label), value=escapeHTML(count);
-  return `<button type="button" class="button ds-data-button" data-node-id="${escapeHTML(node)}" aria-label="${text}，${value} 项"${hover?' data-state="hover"':''}${demo?' data-demo-action="数据按钮"':''}><span>${text}</span><strong>${value}</strong></button>`;
+  const popup=controls?` aria-haspopup="dialog" aria-controls="${escapeHTML(controls)}" aria-expanded="false"`:'';
+  return `<button type="button" class="button ds-data-button" data-node-id="${escapeHTML(node)}" aria-label="${text}，${value} 项"${popup}${hover?' data-state="hover"':''}${demo?' data-demo-action="数据按钮"':''}><span>${text}</span><strong>${value}</strong></button>`;
 }
 function renderNavigationLink(label,view,node,icon=null) {
   const source=node?` data-node-id="${node}"`:'';
@@ -26,7 +27,8 @@ $('#navigation').innerHTML=[
     ['通用组件','components','538:1514'],
     ['内容展示','data-display','538:1517'],
     ['智能体对话','agent-components','561:8761'],
-    ['加载动画','loading-animations','561:8763']
+    ['加载动画','loading-animations','561:8763'],
+    ['节点','nodes']
   ],true),
   renderNavigationLink('图表','charts','502:1189','icons/4d7fb'),
   renderNavigationGroup('页面示例','icons/84974','example-navigation','502:1219',[
@@ -48,7 +50,7 @@ function setTheme(theme) {
   const button=$('#theme-toggle'), next=theme==='dark'?'白天模式':'黑夜模式';
   button.setAttribute('aria-label',`切换为${next}`);
   button.dataset.name=next;
-  $('img',button).src=theme==='dark'?'assets/2ac25.svg':'assets/header/moon.svg';
+  $('img',button).src=theme==='dark'?'assets/header/sun.svg':'assets/header/moon.svg';
   $('#account-menu-toggle img').src=`assets/header/avatar-${theme}.svg`;
   updateStepperFilters();
   try {localStorage.setItem('design-system-theme',theme);}catch{}
@@ -135,7 +137,6 @@ navGroupToggles.forEach(button=>button.addEventListener('click',()=>setNavExpand
     toggle.toggleAttribute('data-tooltip',!collapsed);
     toggle.setAttribute('aria-expanded',String(!collapsed));
     toggle.setAttribute('aria-label',collapsed?'显示侧边栏':'隐藏侧边栏');
-    $('img',toggle).src=collapsed?'assets/icons/9a6c8.svg':'assets/header/collapse-sidebar.svg';
   });
 }
 function selectNavigation(item) {
@@ -149,11 +150,11 @@ function selectNavigation(item) {
   });
 }
 const pageTitles={
-  home:'今日数据',layout:'布局',foundations:'基础规范',spacing:'间距规范',icons:'图标库',
+  home:'首页',layout:'布局',foundations:'基础规范',spacing:'间距规范',icons:'图标库',
   tokens:'颜色变量','chart-colors':'图表颜色',components:'通用组件','data-display':'内容展示',
-  'agent-components':'智能体对话组件','loading-animations':'加载动画',
+  'agent-components':'智能体对话组件','loading-animations':'加载动画',nodes:'节点',
   charts:'图表库','log-search':'日志搜索','log-search-results':'搜索结果',messages:'消息中心',
-  'ai-results':'小易','threat-alerts':'威胁告警列表','threat-report':'分析报告结果',form:'步骤表单',login:'登录页'
+  'ai-results':'小易','threat-alerts':'威胁告警列表','threat-ai-analysis':'告警分析','threat-report':'分析报告结果',form:'步骤表单',login:'登录页'
 };
 const pageContents={
   foundations:['layout'],spacing:['layout'],
@@ -161,7 +162,7 @@ const pageContents={
   'agent-components':['components']
 };
 const navigationViews={
-  'threat-report':'threat-alerts',foundations:'layout',spacing:'layout','log-search-results':'log-search'
+  'threat-ai-analysis':'threat-alerts','threat-report':'threat-alerts',foundations:'layout',spacing:'layout','log-search-results':'log-search'
 };
 let currentContentView='home';
 let loginReturn;
@@ -185,7 +186,7 @@ function showContentView(view, item) {
   closeActiveSelect();
   const requestedView=view==='empty-artwork'?'data-display':view;
   let key=Object.hasOwn(pageTitles,requestedView)?requestedView:'components';
-  if(key==='threat-report'&&!$('#threat-report-view').hasChildNodes())key='threat-alerts';
+  if((key==='threat-report'||key==='threat-ai-analysis')&&!$(`#${key}-view`).hasChildNodes())key='threat-alerts';
   const shell=$('.app-shell');
   const loginPage=$('#login-view');
   if(key==='login'){
@@ -212,7 +213,7 @@ function showContentView(view, item) {
   $$('.content-view').forEach(node=>node.hidden=!visibleViews.includes(node.dataset.view));
   if(visibleViews.includes('components'))showComponentCatalogue(key);
   $('#page-title').textContent=pageTitles[key];
-  document.title=`${key==='home'?'首页':pageTitles[key]} · 设计系统-组件库`;
+  document.title=`${pageTitles[key]} · 设计系统-组件库`;
   selectNavigation(item??$(`[data-nav="${navigationViews[key]??key}"]`));
   $('.workspace').scrollTo({top:0,behavior:'instant'});
   window.pageLayout?.showView(key);
@@ -269,49 +270,12 @@ interactive('.tab').forEach(tab=>{
 
 const searchDialog=$('#search-dialog');
 $('#notifications-open').addEventListener('click',openMessagesPage);
-// Rotate suggested questions while leaving the AI control and shortcut stable.
-const aiPromptPhrases = [
-  '问点什么，比如「过去一小时哪个接口最慢」',
-  '问点什么，比如「帮我分析这次报错的原因」',
-  '问点什么，比如「今天有哪些异常日志」',
-  '问点什么，比如「哪些节点的负载偏高」',
-  '问点什么，比如「帮我定位请求超时的原因」',
-  '问点什么，比如「对比昨天的接口响应时间」'
-];
-const promptControl = $('#ai-prompt'), promptCopy = $('.ai-placeholder', promptControl);
-let promptIndex = 0, promptTimer, promptFadeTimer;
-function stopPromptRotation() {
-  clearTimeout(promptTimer);
-  clearTimeout(promptFadeTimer);
-  promptCopy.classList.remove('is-changing');
-}
-function schedulePromptRotation() {
-  stopPromptRotation();
-  if(document.hidden || $('dialog:modal') || promptControl.matches(':hover, :focus-within')) return;
-  promptTimer = setTimeout(() => {
-    promptCopy.classList.add('is-changing');
-    promptFadeTimer = setTimeout(() => {
-      promptIndex = (promptIndex + 1) % aiPromptPhrases.length;
-      promptCopy.textContent = aiPromptPhrases[promptIndex];
-      promptCopy.classList.remove('is-changing');
-      schedulePromptRotation();
-    }, Math.max(0,parseFloat(getComputedStyle(promptCopy).getPropertyValue('--motion-duration-standard'))||0));
-  }, 5000);
-}
-promptControl.addEventListener('mouseenter', stopPromptRotation);
-promptControl.addEventListener('mouseleave', schedulePromptRotation);
-promptControl.addEventListener('focusin', stopPromptRotation);
-promptControl.addEventListener('focusout', schedulePromptRotation);
-searchDialog.addEventListener('close', schedulePromptRotation);
-document.addEventListener('visibilitychange', schedulePromptRotation);
-window.addEventListener('pagehide', stopPromptRotation);
-window.addEventListener('pageshow', schedulePromptRotation);
-schedulePromptRotation();
+const promptControl=$('#ai-prompt');
 
 // The modal hugs its content. The drawer reserves space for its header and footer.
 function modalMarkup({
   id='modal-example', title='弹窗名称', description='', footer=true, close=true,
-  resizable=true, drawer=false, body, actions
+  resizable=true, drawer=false, body, actions, headingIcon='', background=''
 }={}) {
   const node=drawer?'375:2292':!footer?'241:2975':description?'241:2960':'241:2946';
   const closeLabel=drawer?'关闭侧边栏':'关闭弹窗';
@@ -320,7 +284,9 @@ function modalMarkup({
   const content=body ?? `<div class="ds-modal-content" aria-label="${slotLabel}">${resizeButton}</div>`;
   const buttons=actions ?? `<button type="button" class="button" data-modal-close="cancel">取消</button><button type="button" class="button primary" data-modal-close="confirm">确认</button>`;
   return `<div class="ds-modal${drawer?' ds-drawer':''}" data-node-id="${node}">
+    ${background}
     <header class="ds-modal-heading">
+      ${headingIcon}
       <div class="ds-modal-titles">
         <h3 id="${id}-title">${escapeHTML(title)}</h3>
         ${description?`<p class="ds-modal-description" id="${id}-description">${escapeHTML(description)}</p>`:''}
@@ -513,6 +479,7 @@ document.addEventListener('keydown',event=>{
   }
 });
 wireComponentCatalogue();
+wireSplContainers();
 wireSystemSearch(searchDialog);
 wireMessagesPage($('#messages-view'));
 wireFormPage($('#form-view'));

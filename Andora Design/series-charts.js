@@ -29,7 +29,7 @@ function renderColumnChart({
     const time=sample.time||String(index).padStart(2,'0');
     // A design-only sample has no source counts; never present pixel heights as real data.
     const value=sample.value==null?'设计示例':`${sample.value} 次`;
-    const swatch=track?(sample.highlight?'blue':trackTone):sourceTone;
+    const swatch=sample.tone||(track?(sample.highlight?'blue':trackTone):sourceTone);
     const tooltip=chartTooltipTrigger([{label:time,value,tone:swatch}],`${time}，${title}`,index===0);
     const height=Math.max(0,Math.min(100,Number(sample.height)/scale*100));
     return `<div class="ds-column-slot" ${tooltip}>
@@ -95,7 +95,9 @@ function renderAreaHoverTargets(series,buckets) {
   return buckets.map((bucket,index)=>{
     const start=index===0?0:100*(index-.5)/last;
     const end=index===last?100:100*(index+.5)/last;
-    const rows=series.map(({label,tone,values})=>({label,tone,value:values[index].toLocaleString('en-US')}));
+    const rows=series.map(({label,tone,values,formatValue})=>({
+      label,tone,value:formatValue?formatValue(values[index]):values[index].toLocaleString('en-US')
+    }));
     const tooltip=chartTooltipTrigger(rows,bucket,index===0,bucket);
     return `<div class="ds-area-time-bucket" style="left:${start}%;width:${end-start}%" ${tooltip}></div>`;
   }).join('');

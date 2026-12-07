@@ -125,7 +125,7 @@ function createTimestampConverter(title) {
     if(!button)return;
     const field=$('input',button.parentElement);
     try {
-      await navigator.clipboard.writeText(field.value);
+      await copyButtonText(button,field.value);
       toast('已复制转换结果');
     }catch{
       field.select();

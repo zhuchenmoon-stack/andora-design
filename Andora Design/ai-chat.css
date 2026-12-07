@@ -1,14 +1,23 @@
-.ai-chat-dialog { width:640px; }
+.ai-chat-dialog {
+  --ai-chat-avatar-size:clamp(48px,20dvh,80px);
+  width:640px;
+}
 .ai-chat-dialog:modal {
-  --dialog-top:max(var(--space-16),calc(50dvh - 319px));
+  --dialog-top:max(var(--space-16),calc(50dvh - 325px - var(--ai-chat-avatar-size)));
   inset-inline-start:min(var(--space-8),max(0px,calc(100vw - 672px)));
 }
 .ai-chat-dialog::backdrop { background:var(--color-overlay-bg2); }
+.ai-chat-avatar {
+  --ai-dot-size:var(--ai-chat-avatar-size);
+  display:block;
+  margin-inline:auto;
+  pointer-events:none;
+}
 .ai-chat-flow {
   display:flex;
   flex-direction:column;
   gap:var(--space-8);
-  max-height:var(--dialog-max-height);
+  max-height:calc(var(--dialog-max-height) - var(--ai-chat-avatar-size));
 }
 .ai-chat-composer {
   position:relative;
@@ -25,8 +34,6 @@
 .ai-chat-composer > .ds-data-card-background--ai-dialog {
   --data-card-gradient-angle:158deg;
 }
-.ai-chat-composer log-ai-dot { --ai-dot-size:24px; }
-.ai-chat-composer log-ai-dot::part(artwork) { transform:scale(1.28); }
 .ai-chat-composer .catalogue-field {
   flex:1;
   min-width:0;

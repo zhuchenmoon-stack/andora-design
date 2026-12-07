@@ -55,6 +55,12 @@
 }
 .loading-icon-sizes figcaption { font-size:var(--font-size-12); line-height:var(--line-height-12); }
 .ds-loading-animation img { display:block; width:min(var(--loading-animation-size,312px),100%); height:auto; }
+.ds-search-state {
+  --loading-animation-size:360px;
+  display:grid; justify-items:center; justify-self:center;
+  width:min(var(--loading-animation-size),100%);
+}
+.ds-search-state .ds-loading-animation { width:100%; }
 .ds-empty-artwork { display:grid; place-items:center; width:min(var(--empty-artwork-size,150px),100%); aspect-ratio:1; }
 .ds-empty-artwork img { max-width:100%; height:auto; }
 [data-theme="light"] :is(.ds-loading-animation,.ds-empty-artwork) [data-preview-theme="dark"],

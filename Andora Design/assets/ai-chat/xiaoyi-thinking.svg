@@ -1,0 +1,125 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 400 400" role="img" aria-labelledby="thinking-static-dot-title thinking-static-dot-desc">
+  <title id="thinking-static-dot-title">小易 · 低头思考</title>
+  <desc id="thinking-static-dot-desc">小易低下头，垂着目光思考。</desc>
+  <defs>
+    <path id="thinking-static-dot-head" d="
+      M 39.5 120
+      C 43.3 109.8 49.6 96.6 55.4 85.8
+      C 58.4 80.2 56.6 72.2 55.6 64.5
+      C 54.1 54.3 52.5 43.4 56.3 35.7
+      C 58.3 31.6 62.5 29.8 69.5 29.7
+      C 88.9 29.3 101.8 32.6 114.8 35.1
+      C 120.6 36.4 124.1 35.8 131.5 33.7
+      C 155 26.7 179.7 23.5 203 23.6
+      C 232 23.3 255.9 27.6 279.2 34.6
+      C 285.5 36.9 289 37.2 297.3 35.9
+      C 314.1 33.5 329.5 29.7 343.8 30.6
+      C 352.1 30.9 357.1 34.2 358.5 42
+      C 360.6 53.2 358.8 66.6 357.5 77.1
+      C 356.7 83.2 357.8 87.1 360.6 92.3
+      C 365.1 101 370 111.9 373.6 120
+      C 380.1 136.7 377.2 157 372.8 175.1
+      C 367.2 199.4 352.8 217 332 226.9
+      C 313.8 235.7 290.3 238.7 270.6 235.5
+      C 250.4 232.4 237.4 223.3 224.4 215.2
+      C 219.4 212 218.1 212.3 215.5 216.9
+      C 212.4 222.4 206.7 222.7 202.3 217
+      C 198.9 212.6 197.5 211.4 192.3 215.1
+      C 174.4 227.9 150.6 235 125 234.4
+      C 104.3 234.1 86.5 229.4 71.8 220
+      C 52.7 207.9 41.1 189.8 36.5 169
+      C 32.6 151.2 33.3 136.5 39.5 120 Z"/>
+    <path id="thinking-static-left-socket" d="M193 150C188 122 164 87 134 78C108 69 85 80 69 101C50 125 47 156 58 181C69 207 94 221 124 221C154 222 180 207 191 187C197 175 197 162 193 150Z"/>
+    <path id="thinking-static-right-socket" d="M219 149C226 119 251 85 280 77C308 68 334 81 348 102C367 130 368 161 354 187C340 214 311 224 282 222C253 221 230 208 220 187C215 175 215 161 219 149Z"/>
+    <path id="thinking-static-beak" d="M208 170.5C217 170.5 223.8 174.1 223.8 181C223.8 196.4 218.5 213.8 213.5 223.8C211.9 227 210 228.5 208 228.5C206 228.5 204.1 227 202.5 223.8C197.5 213.8 192.2 196.4 192.2 181C192.2 174.1 199 170.5 208 170.5Z"/>
+    <clipPath id="thinking-static-head-clip"><use href="#thinking-static-dot-head"/></clipPath>
+    <clipPath id="thinking-static-left-well"><use href="#thinking-static-left-socket"/></clipPath>
+    <clipPath id="thinking-static-right-well"><use href="#thinking-static-right-socket"/></clipPath>
+
+    <linearGradient id="thinking-static-base" x1=".16" y1=".91" x2=".82" y2=".12">
+      <stop stop-color="#3558F6"/><stop offset=".36" stop-color="#117DFA"/>
+      <stop offset=".66" stop-color="#04AFED"/><stop offset="1" stop-color="#22E7CB"/>
+    </linearGradient>
+    <radialGradient id="thinking-static-crown" cx="0" cy="0" r="1" gradientTransform="translate(.52 .16) scale(.7 .9)">
+      <stop stop-color="#A3FFF1" stop-opacity=".63"/><stop offset=".37" stop-color="#6FFBE8" stop-opacity=".36"/>
+      <stop offset=".8" stop-color="#94F8FF" stop-opacity=".05"/><stop offset="1" stop-color="#ABFFFF" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="thinking-static-rim" x1=".3" y1=".01" x2=".67" y2="1">
+      <stop stop-color="#DCFFF9"/><stop offset=".44" stop-color="#81F9ED" stop-opacity=".25"/>
+      <stop offset="1" stop-color="#183CA5" stop-opacity=".6"/>
+    </linearGradient>
+    <filter id="thinking-static-soft" x="-40%" y="-50%" width="180%" height="200%"><feGaussianBlur stdDeviation="6"/></filter>
+    <filter id="thinking-static-broad" x="-40%" y="-50%" width="180%" height="200%"><feGaussianBlur stdDeviation="11"/></filter>
+    <filter id="thinking-static-edge-soft" x="-40%" y="-50%" width="180%" height="200%"><feGaussianBlur stdDeviation="2.3"/></filter>
+    <linearGradient id="thinking-static-socket-floor" x1=".23" y1=".03" x2=".68" y2=".96">
+      <stop stop-color="#1D8BBE"/><stop offset=".17" stop-color="#4DBFDC"/>
+      <stop offset=".45" stop-color="#89E4E9"/><stop offset=".76" stop-color="#C4FBEA"/>
+      <stop offset="1" stop-color="#64D7E8"/>
+    </linearGradient>
+    <linearGradient id="thinking-static-beak-enamel" x1=".25" y1=".12" x2=".72" y2=".89">
+      <stop stop-color="#FFB353"/><stop offset=".25" stop-color="#FFA238"/>
+      <stop offset=".64" stop-color="#F48823"/><stop offset="1" stop-color="#CE6018"/>
+    </linearGradient>
+    <linearGradient id="thinking-static-brow-light" x1="0" y1=".2" x2=".94" y2=".7">
+      <stop stop-color="#E3FFF8" stop-opacity=".05"/>
+      <stop offset=".42" stop-color="#E3FFF8" stop-opacity=".8"/>
+      <stop offset="1" stop-color="#C1FAF5" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="thinking-static-bill-gloss" cx=".40" cy=".17" r=".78">
+      <stop stop-color="#FFDE9B" stop-opacity=".62"/>
+      <stop offset=".46" stop-color="#FFC16B" stop-opacity=".13"/>
+      <stop offset="1" stop-color="#FFC16B" stop-opacity="0"/>
+    </radialGradient>
+    <g id="thinking-static-pupil">
+      <ellipse rx="23.4" ry="26.4" fill="#073B65"/>
+      <circle cx="-6.4" cy="-8.4" r="4.7" fill="#F1FFFD"/>
+    </g>
+  </defs>
+  <g transform="translate(-6 68)">
+    <g transform="matrix(1 0 0 .97 0 13.27)">
+      <g clip-path="url(#thinking-static-head-clip)">
+        <use href="#thinking-static-dot-head" fill="url(#thinking-static-base)"/>
+        <use href="#thinking-static-dot-head" fill="url(#thinking-static-crown)"/>
+        <!-- Rolled silhouette: cool occlusion below and a soft glaze across the crown. -->
+        <use href="#thinking-static-dot-head" transform="translate(-2 -5)" fill="none" stroke="#1D43AB" stroke-width="19" opacity=".66" filter="url(#thinking-static-broad)"/>
+        <use href="#thinking-static-dot-head" transform="translate(2 5)" fill="none" stroke="url(#thinking-static-rim)" stroke-width="9" filter="url(#thinking-static-soft)"/>
+        <path d="M64 59C91 42 115 54 142 46S199 29 234 35" stroke="#D6FFFA" stroke-width="8" opacity=".4" fill="none" filter="url(#thinking-static-soft)"/>
+        <path d="M128 44C149 37 169 29 197 29C220 28 240 31 253 36C222 31 203 32 183 34C165 35 144 41 128 44Z" fill="#D8FFF1" opacity=".65" filter="url(#thinking-static-edge-soft)"/>
+        <g transform="matrix(.985 0 0 .73 3.09 59.86)">
+          <g fill="none" stroke="#C4F9EE" stroke-width="12" opacity=".55" filter="url(#thinking-static-soft)" transform="translate(-2 -4)">
+            <use href="#thinking-static-left-socket"/><use href="#thinking-static-right-socket"/>
+          </g>
+          <g fill="url(#thinking-static-socket-floor)" filter="url(#thinking-static-edge-soft)">
+            <use href="#thinking-static-left-socket"/><use href="#thinking-static-right-socket"/>
+          </g>
+          <g fill="url(#thinking-static-brow-light)" filter="url(#thinking-static-edge-soft)">
+            <path d="M62 102C78 68 107 60 133 69C158 77 176 101 186 121C170 98 151 81 132 75C104 66 79 78 62 102Z"/>
+            <path d="M226 118C237 90 263 66 286 64C309 62 326 72 338 88C322 74 304 68 287 70C263 73 243 91 226 118Z"/>
+          </g>
+          <g clip-path="url(#thinking-static-left-well)">
+            <use href="#thinking-static-left-socket" transform="translate(2.5 9)" fill="none" stroke="#205EA6" stroke-width="15" opacity=".46" filter="url(#thinking-static-soft)"/>
+          </g>
+          <g clip-path="url(#thinking-static-right-well)">
+            <use href="#thinking-static-right-socket" transform="translate(2.5 9)" fill="none" stroke="#166A99" stroke-width="15" opacity=".46" filter="url(#thinking-static-soft)"/>
+          </g>
+          <path d="M184 121C194 135 200 147 203 165" stroke="#BBF8EF" stroke-width="6" opacity=".5" fill="none" filter="url(#thinking-static-soft)"/>
+        </g>
+        <g transform="matrix(1 0 0 .93 0 25.76)" fill="#087DAB" opacity=".52">
+          <ellipse cx="187" cy="62" rx="5.1" ry="3" transform="rotate(24 187 62)"/>
+          <ellipse cx="226" cy="62" rx="5.1" ry="3" transform="rotate(-24 226 62)"/>
+          <ellipse cx="206.5" cy="73" rx="4" ry="3.3"/>
+        </g>
+      </g>
+      <g transform="matrix(.985 0 0 .73 3.09 59.86)">
+        <use href="#thinking-static-beak" fill="url(#thinking-static-beak-enamel)"/>
+        <use href="#thinking-static-beak" fill="url(#thinking-static-bill-gloss)"/>
+        <g transform="matrix(1 0 0 .94 0 21.76)">
+          <g>
+            <use href="#thinking-static-pupil" transform="translate(136 146)"/>
+            <use href="#thinking-static-pupil" transform="translate(280 146)"/>
+          </g>
+        </g>
+      </g>
+    </g>
+  </g>
+</svg>

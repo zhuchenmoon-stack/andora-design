@@ -69,7 +69,7 @@
     <section class="ai-results-observation" data-node-id="416:2202">${heading('时间分布','<span>每1小时</span>')}<div class="ai-results-mini-trend"></div>${renderInfoBar('昨天下午16:00–24:00之间有过多异常告警',{tone:'red',actionLabel:'去处理',node:'425:1866'})}</section>
     <section class="ai-results-recommendation" data-node-id="425:1703">${heading('排查建议','<span>不分优先级</span>')}${recommendations.map((message,index)=>renderInfoBar(message,{actionLabel:['去处理','搜索',''][index],node:['425:1828','425:1838','425:1847'][index]})).join('')}</section>
     <section class="ai-results-explore" data-node-id="425:1914">${heading('继续追问小易')}<div class="ai-results-suggestions">${suggestions.map((q,i)=>btn(q,`follow-${i}`,'background-button',false)).join('')}</div></section>`;
-  root.innerHTML=`<div class="ai-results-layout"><div class="ai-results-conversation-slot">${renderAiConversation('ai-results-conversation')}</div>${catalogueContentCard({title:defaultQuery.title,actions:'<nav class="ai-results-history pagination-pages" aria-label="切换分析结果"></nav>',body,className:'ai-results-center',node:'411:2630'})}</div>`;
+  root.innerHTML=`<div class="ai-results-layout"><div class="ai-results-conversation-slot">${renderAiConversation('ai-results-conversation',{resultsHeader:true})}</div>${catalogueContentCard({title:defaultQuery.title,actions:'<nav class="ai-results-history pagination-pages" aria-label="切换分析结果"></nav>',body,className:'ai-results-center',node:'411:2630'})}</div>`;
   const resultsPanel=$('.ai-results-center',root);
   const [resultsHeader,resultsBody]=resultsPanel.children;
   resultsPanel.insertAdjacentHTML('beforeend',`<div class="ai-results-loading ds-loading-caption-layout" data-node-id="465:5657" hidden>
@@ -97,7 +97,6 @@
       if(detail.attachments.length)toast('附件已添加到本地演示，尚未连接内容分析服务');
       submitQuestion(question);
     },
-    onNew:openAiChat,
     onResult(result){
       selectResult(result);
       resultsPanel.scrollIntoView({block:'start',behavior:'instant'});

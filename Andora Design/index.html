@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>首页 · 设计系统-组件库</title>
+  <link rel="preload" as="image" href="assets/icons/dcdb7.svg">
   <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
   <script defer src="/_vercel/insights/script.js"></script>
   <link rel="stylesheet" href="tokens.css">
@@ -11,6 +12,8 @@
   <link rel="stylesheet" href="foundation-tokens.css">
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="component-catalogue.css">
+  <link rel="stylesheet" href="components/flow-node.css">
+  <link rel="stylesheet" href="components/flow-canvas.css">
   <link rel="stylesheet" href="system-search.css">
   <link rel="stylesheet" href="top-filters.css">
   <link rel="stylesheet" href="action-menu.css">
@@ -43,6 +46,7 @@
   <link rel="stylesheet" href="log-search-results.css">
   <link rel="stylesheet" href="messages-view.css">
   <link rel="stylesheet" href="threat-alerts.css">
+  <link rel="stylesheet" href="threat-ai-analysis.css">
   <script src="components/log-ai-dot.js" defer></script>
   <script src="icon-catalog.js" defer></script>
   <script src="color-tokens.js" defer></script>
@@ -54,6 +58,8 @@
   <script src="components/list-renderers.js" defer></script>
   <script src="components/core-controls.js" defer></script>
   <script src="component-catalogue.js" defer></script>
+  <script src="components/flow-node.js" defer></script>
+  <script src="components/flow-canvas.js" defer></script>
   <script src="top-filters.js" defer></script>
   <script src="action-menu.js" defer></script>
   <script src="profile-components.js" defer></script>
@@ -69,6 +75,7 @@
   <script src="info-bar.js" defer></script>
   <script src="pagination-components.js" defer></script>
   <script src="code-container.js" defer></script>
+  <script src="components/xiaoyi-owl.js" defer></script>
   <script src="ai-chat.js" defer></script>
   <script src="ai-conversation.js" defer></script>
   <script src="report-evidence-data.js" defer></script>
@@ -76,6 +83,8 @@
   <script src="report-hypotheses.js" defer></script>
   <script src="report-evidence.js" defer></script>
   <script src="threat-investigation.js" defer></script>
+  <script src="threat-ai-follow-up.js" defer></script>
+  <script src="threat-ai-analysis.js" defer></script>
   <script src="threat-alerts.js" defer></script>
   <script src="vertical-scrollbar.js" defer></script>
   <script src="system-search.js" defer></script>
@@ -107,27 +116,34 @@
 </head>
 <body>
   <div class="app-shell" data-node-id="502:247" data-name="设计系统-页面布局">
-    <header class="topbar" data-node-id="581:2024" aria-label="一级页眉">
-      <div class="topbar-brand" data-node-id="581:1961">
-        <button type="button" class="icon-button large" id="directory-toggle" aria-label="隐藏侧边栏" data-tooltip aria-controls="sidebar" aria-expanded="true" data-node-id="581:1962"><img src="assets/header/collapse-sidebar.svg" alt=""></button>
-        <div class="topbar-logo" role="img" aria-label="Andora" data-node-id="581:1963">
-          <img class="topbar-logomark" src="assets/header/andora-jelly-mark.png" width="32" height="32" alt="" data-ink="none" data-node-id="581:1971">
-          <img class="topbar-wordmark" src="assets/header/andora-wordmark.svg" width="88" height="19" alt="" data-ink="text-primary" data-node-id="581:1964">
+    <header class="topbar" data-node-id="927:4214" aria-label="一级页眉">
+      <div class="topbar-brand" data-node-id="927:6705">
+        <button type="button" class="icon-button large" id="directory-toggle" aria-label="隐藏侧边栏" data-tooltip aria-controls="sidebar" aria-expanded="true" data-node-id="927:6704">
+          <img class="topbar-collapse-icon" src="assets/header/collapse-sidebar.svg" alt="">
+          <img class="topbar-expand-icon" src="assets/header/expand-sidebar.svg" alt="">
+        </button>
+        <div class="topbar-logo" role="img" aria-label="Andora" data-node-id="927:3519">
+          <span class="topbar-mark" data-node-id="927:3527"><img src="assets/header/brand-mark-source.png" width="37" height="37" alt="" data-ink="none"></span>
+          <img class="topbar-wordmark" src="assets/header/brand-wordmark.svg" alt="" data-ink="text-primary" data-node-id="927:3520">
         </div>
       </div>
-      <button class="ai-entry" id="ai-prompt" type="button" aria-label="打开小易对话" aria-haspopup="dialog" aria-controls="ai-chat-dialog" aria-keyshortcuts="Meta+K Control+K" data-node-id="581:2419">
-        <span class="ds-data-card-background" aria-hidden="true"></span>
-        <span class="ai-entry-dot" data-node-id="581:2489" aria-hidden="true"><log-ai-dot id="topbar-ai-dot" state="default"></log-ai-dot></span>
-        <span class="ai-placeholder" aria-hidden="true">问点什么，比如「过去一小时哪个接口最慢」</span>
-        <span class="shortcut" aria-hidden="true"><img src="assets/home/d55a6.svg" alt="" data-ink="text-secondary">K</span>
-      </button>
-      <div class="topbar-actions" data-node-id="581:1992">
-        <div class="topbar-tools">
-          <button class="icon-button large" id="search-open" aria-label="全局搜索" aria-haspopup="dialog" aria-controls="search-dialog" data-tooltip data-node-id="581:1998" data-name="搜索按钮"><img src="assets/header/search.svg" alt=""></button>
-          <button type="button" class="icon-button large" id="notifications-open" aria-label="通知" aria-controls="messages-view" data-tooltip data-node-id="581:2005" data-name="通知按钮"><img src="assets/header/notifications.svg" alt=""></button>
-          <button class="icon-button large" id="theme-toggle" aria-label="切换为白天模式" data-tooltip data-node-id="581:2012" data-name="白天模式"><img src="assets/2ac25.svg" alt=""></button>
+      <div class="topbar-context">
+        <div class="topbar-heading" id="topbar-heading">
+          <h1 class="topbar-title" id="page-title" data-node-id="927:3530">首页</h1>
         </div>
-        <button type="button" class="avatar" id="account-menu-toggle" aria-label="登录 Andora" data-node-id="581:1993" data-name="默认头像"><img src="assets/header/avatar-dark.svg" alt="" data-ink="none"></button>
+        <div class="topbar-page-actions" id="topbar-page-actions"></div>
+      </div>
+      <div class="topbar-actions" data-node-id="927:3531">
+        <button class="button text-button ai-entry" id="ai-prompt" type="button" aria-label="智能助手，打开小易对话" aria-haspopup="dialog" aria-controls="ai-chat-dialog" aria-keyshortcuts="Meta+K Control+K" data-node-id="927:4370">
+          <xiaoyi-owl class="ai-entry-dot" state="idle" aria-hidden="true" data-node-id="927:4371"></xiaoyi-owl>
+          <span class="ai-entry-label" data-node-id="927:4419">智能助手</span>
+        </button>
+        <div class="topbar-tools" data-node-id="927:4421">
+          <button class="icon-button large" id="search-open" aria-label="全局搜索" aria-haspopup="dialog" aria-controls="search-dialog" data-tooltip data-node-id="927:3537" data-name="搜索按钮"><img src="assets/header/search.svg" alt=""></button>
+          <button type="button" class="icon-button large" id="notifications-open" aria-label="通知" aria-controls="messages-view" data-tooltip data-node-id="927:3544" data-name="通知按钮"><img src="assets/header/notifications.svg" alt=""></button>
+          <button type="button" class="icon-button large" id="theme-toggle" aria-label="切换为白天模式" data-tooltip data-node-id="927:3551" data-name="白天模式"><img src="assets/header/sun.svg" alt=""></button>
+        </div>
+        <button type="button" class="avatar" id="account-menu-toggle" aria-label="登录 Andora" data-node-id="927:3532" data-name="默认头像"><img src="assets/header/avatar-dark.svg" alt="" data-ink="none"></button>
       </div>
     </header>
     <aside class="sidebar" id="sidebar" aria-label="左侧导航" data-node-id="502:1184">
@@ -140,7 +156,6 @@
         <div class="page-header-actions" id="page-header-actions"></div>
       </header>
       <main id="main" class="content-stack">
-        <h1 id="page-title" class="visually-hidden"></h1>
         <div id="home-view" class="content-view content-stack" data-view="home" aria-label="首页" hidden></div>
         <div id="log-search-view" class="content-grid content-view" data-view="log-search" aria-labelledby="page-title" data-node-id="476:1809" hidden></div>
         <div id="log-search-results-view" class="content-view" data-view="log-search-results" aria-labelledby="page-title" data-node-id="481:4414" hidden></div>
@@ -148,6 +163,7 @@
         <div id="ai-results-view" class="content-view" data-view="ai-results" aria-label="小易查询结果" hidden></div>
         <div id="charts-view" class="content-stack content-view" data-view="charts" aria-labelledby="page-title" hidden></div>
         <div id="threat-alerts-view" class="content-stack content-view" data-view="threat-alerts" aria-labelledby="page-title" data-node-id="380:2330" hidden></div>
+        <div id="threat-ai-analysis-view" class="content-view" data-view="threat-ai-analysis" aria-labelledby="page-title" hidden></div>
         <div id="threat-report-view" class="content-stack content-view" data-view="threat-report" aria-labelledby="page-title" hidden></div>
         <div id="components" class="panels content-view" data-view="components" hidden></div>
         <div id="icons-view" class="content-block content-view" data-view="icons" aria-labelledby="page-title" hidden></div>
@@ -163,6 +179,10 @@
         </section>
         <div id="loading-animations-view" class="content-view" data-view="loading-animations" aria-labelledby="page-title" hidden>
           <div class="catalogue-grid"></div>
+        </div>
+        <div id="nodes-view" class="content-view" data-view="nodes" aria-labelledby="page-title" hidden>
+          <div class="flow-node-reference" data-chart-color-fallback="141:10"></div>
+          <section class="flow-canvas-demo" aria-labelledby="flow-canvas-title"></section>
         </div>
         <div id="form-view" class="content-view" data-view="form" aria-labelledby="page-title" data-node-id="349:1518" hidden></div>
       </main>

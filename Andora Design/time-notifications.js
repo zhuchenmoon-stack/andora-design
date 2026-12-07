@@ -105,10 +105,10 @@ function renderTimeTriggerExamples() {
   return `<div class="time-trigger-examples">${renderTimeTrigger('time-default')}${renderTimeTrigger('time-long',{long:true})}</div>`;
 }
 window.dsTimePicker=(()=>{
-  let closeActive=()=>{};
+  let closeActive;
   const instances=new WeakMap();
   const clone=value=>({preset:value.preset,start:value.start&&new Date(value.start),end:value.end&&new Date(value.end)});
-  function mount(host,{trigger=null,now=()=>new Date(),value=null,onChange=()=>{}}={}) {
+  function mount(host,{trigger=null,now=()=>new Date(),value=null,onChange=()=>{},signal}={}) {
     if(instances.has(host))return instances.get(host);
     const chevron=trigger?.querySelector('.ds-time-chevron');
     const closedChevron=chevron?.getAttribute('src');
@@ -213,8 +213,10 @@ window.dsTimePicker=(()=>{
       const value=clone(committed);onChange(value);(trigger||host).dispatchEvent(new CustomEvent('timechange',{bubbles:true,detail:value}));
     }
     function close(restoreFocus=false) {
+      if(closeActive===dismiss)closeActive=undefined;
       if(trigger){host.hidden=true;trigger.setAttribute('aria-expanded','false');syncTrigger();if(restoreFocus)trigger.focus();}
     }
+    const dismiss=()=>close();
     function position() {
       if(!trigger||host.hidden)return;
       if(!trigger.getClientRects().length||trigger.closest('[hidden],[inert]')){close();return;}
@@ -223,7 +225,7 @@ window.dsTimePicker=(()=>{
       host.style.top=Math.max(8,r.bottom+4+host.offsetHeight<=innerHeight-8?r.bottom+4:r.top-host.offsetHeight-4)+'px';
     }
     function open(focus=false) {
-      closeActive();closeActive=()=>close();host.hidden=false;reset();trigger?.setAttribute('aria-expanded','true');syncTrigger();position();
+      closeActive?.();closeActive=dismiss;host.hidden=false;reset();trigger?.setAttribute('aria-expanded','true');syncTrigger();position();
       if(focus)host.querySelector(`[data-preset="${draft.preset||'24h'}"]`).focus();
     }
     function apply() {
@@ -308,16 +310,25 @@ window.dsTimePicker=(()=>{
       }
     });
     if(trigger){
-      trigger.addEventListener('click',()=>host.hidden?open():close());
-      trigger.addEventListener('keydown',event=>{if(['ArrowDown','ArrowUp'].includes(event.key)){event.preventDefault();open(true);}if(event.key==='Escape'&&!host.hidden){event.preventDefault();reset();close();}if(event.key==='Tab')close();});
-      document.addEventListener('pointerdown',event=>{if(!host.hidden&&!host.contains(event.target)&&!trigger.contains(event.target))close();});
-      document.addEventListener('scroll',position,true);window.addEventListener('resize',position);new ResizeObserver(position).observe(host);
-      new MutationObserver(()=>{if(!trigger.getClientRects().length)close();}).observe(document.getElementById('components'),{attributes:true,attributeFilter:['hidden']});
+      trigger.addEventListener('click',()=>host.hidden?open():close(),{signal});
+      trigger.addEventListener('keydown',event=>{if(['ArrowDown','ArrowUp'].includes(event.key)){event.preventDefault();open(true);}if(event.key==='Escape'&&!host.hidden){event.preventDefault();reset();close();}if(event.key==='Tab')close();},{signal});
+      document.addEventListener('pointerdown',event=>{if(!host.hidden&&!host.contains(event.target)&&!trigger.contains(event.target))close();},{signal});
+      document.addEventListener('scroll',position,{capture:true,signal});
+      window.addEventListener('resize',position,{signal});
+      const sizeObserver=new ResizeObserver(position);
+      sizeObserver.observe(host);
+      const visibilityObserver=new MutationObserver(()=>{if(!trigger.getClientRects().length)close();});
+      visibilityObserver.observe(document.getElementById('components'),{attributes:true,attributeFilter:['hidden']});
+      signal?.addEventListener('abort',()=>{
+        close();
+        sizeObserver.disconnect();
+        visibilityObserver.disconnect();
+      },{once:true});
     }
     reset();
     const api={open,close,apply,getValue:()=>clone(committed),setValue(value){committed=clone(value);reset();},element:host};instances.set(host,api);return api;
   }
-  function attach(trigger) {
+  function attach(trigger,{signal}={}) {
     const id=trigger.getAttribute('aria-controls');
     const existing=document.getElementById(id);
     if(existing)return instances.get(existing);
@@ -325,10 +336,12 @@ window.dsTimePicker=(()=>{
     host.className='ds-time-host ds-time-portal';host.id=id;host.hidden=true;
     host.setAttribute('role','dialog');host.setAttribute('aria-label','选择时间范围');
     (trigger.closest('dialog')||document.body).append(host);
-    return mount(host,{trigger,value:trigger.dataset.timeLong?timeExampleRange():null});
+    const picker=mount(host,{trigger,value:trigger.dataset.timeLong?timeExampleRange():null,signal});
+    signal?.addEventListener('abort',()=>host.remove(),{once:true});
+    return picker;
   }
   function init() {
-    document.querySelectorAll('[data-time-picker]').forEach(attach);
+    document.querySelectorAll('[data-time-picker]').forEach(trigger=>attach(trigger));
   }
   return {mount,attach,init};
 })();

@@ -50,7 +50,7 @@ function wireBreadcrumbExamples(root) {
     createBreadcrumbs(items,{label:'四层面包屑示例'})
   );
   preview.addEventListener('click',()=>{
-    const active=document.getElementById('page-header').dataset.variant==='breadcrumbs';
+    const active=Boolean(document.querySelector('#topbar-heading .ds-breadcrumbs'));
     window.pageLayout.showView('components',active?{}:{breadcrumbs:shortPath});
   });
 }

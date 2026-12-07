@@ -5,6 +5,9 @@ const libraryIcons = window.designSystemIcons;
 const libraryTokens = window.designSystemTokens;
 const tokensById = new Map(libraryTokens.map(token=>[token.id,token]));
 
+const flowCanvas=mountFlowCanvas($('#nodes-view .flow-canvas-demo'));
+mountFlowNodeLibrary($('#nodes-view .flow-node-reference'),flowCanvas);
+
 function renderLoadingIconPreview(id,title,renderIcon) {
   return `<section class="catalogue-card" aria-labelledby="${id}">
     <header class="catalogue-card-heading"><h2 id="${id}">${title}</h2></header>
@@ -109,12 +112,11 @@ function openIconDetail(icon) {
   </div>`;
   $('.ds-modal-footer',iconDetailDialog).innerHTML=`<button type="button" class="button left-icon" id="copy-icon-svg">${iconAsset('复制')}<span id="icon-copy-label" aria-live="polite">复制</span></button><a class="button primary left-icon" href="${escapeHTML(icon.assets[0])}" download data-icon-download="${icon.nodeId}">${iconAsset('下载','color-ff')}下载 SVG</a>`;
   $('[data-modal-close]',iconDetailDialog).addEventListener('click',()=>iconDetailDialog.close());
-  $('#copy-icon-svg',iconDetailDialog).addEventListener('click',async()=>{
-    let copied=false;
-    try { await navigator.clipboard.writeText(icon.svgSource); copied=true; } catch {
-      const textarea=document.createElement('textarea');textarea.value=icon.svgSource;textarea.className='clipboard-buffer';iconDetailDialog.append(textarea);textarea.select();copied=document.execCommand('copy');textarea.remove();$('#copy-icon-svg',iconDetailDialog).focus();
-    }
-    $('#icon-copy-label',iconDetailDialog).textContent=copied?'已复制':'复制失败';
+  $('#copy-icon-svg',iconDetailDialog).addEventListener('click',async event=>{
+    const button=event.currentTarget;
+    const label=$('#icon-copy-label',button);
+    try{await copyButtonText(button,icon.svgSource,{fallback:true});label.textContent='已复制';}
+    catch{label.textContent='复制失败';}
   });
   iconDetailDialog.showModal();
 }

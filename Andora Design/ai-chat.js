@@ -20,10 +20,10 @@ function renderAiChat() {
   const field=({id,label})=>selectControl(`ai-chat-${id}`,label);
   const actionButton=(id,label,type='')=>catalogueButton({id,title:label,label,type},false,false,{demo:false})
     .replace('<button ',`<button data-ai-chat-action="${id}" `);
-  return `<div class="ai-chat-flow">
+  return `<xiaoyi-owl class="ai-chat-avatar" state="idle" entrance paused aria-hidden="true"></xiaoyi-owl>
+  <div class="ai-chat-flow">
     <form class="ai-chat-composer" data-node-id="434:7617">
       <span class="ds-data-card-background ds-data-card-background--ai-dialog" data-chart-color-mode="141:10" aria-hidden="true"></span>
-      <log-ai-dot state="default" aria-hidden="true"></log-ai-dot>
       ${catalogueField('input',false,{label:'输入问题',id:'ai-chat-question',placeholder:'请输入问题来使用小易',clearable:false})}
       ${catalogueButton({id:'ai-ask',title:'询问',label:'询问',type:'primary'},false,false,{demo:false,submit:true})}
       ${catalogueButton({id:'ai-close',title:'关闭小易对话',label:'关闭小易对话',type:'icon-button large ai-chat-close',icon:closeIconAssets.large,ink:'icon-input'},false,false,{demo:false})}
@@ -70,7 +70,8 @@ function wireAiChat(trigger) {
   dialog.innerHTML=renderAiChat();
   document.body.append(dialog);
 
-  const form=$('form',dialog),input=$('input',form),ask=$('[type="submit"]',form),avatar=$('log-ai-dot',form);
+  const form=$('form',dialog),input=$('input',form),ask=$('[type="submit"]',form);
+  const avatar=$('.ai-chat-avatar',dialog);
   const closeButton=$('.ai-chat-close',form);
   const recent=$('.ai-chat-recent',dialog),recentList=$('.ai-chat-recent-list',dialog);
   const review=$('.ai-chat-review',dialog),status=$('.ai-chat-status',review),parameters=$('.ai-chat-parameters',review);
@@ -97,7 +98,8 @@ function wireAiChat(trigger) {
     closeButton.hidden=showAsk;
     ask.hidden=!showAsk;
     ask.disabled=!canAsk;
-    avatar.state=step==='parsing'?'searching':hasQuestion?'typing':'default';
+    const pose=step==='parsing'?'working':canAsk?'thinking':'idle';
+    if(avatar.state!==pose)avatar.state=pose;
     form.dataset.nodeId=step==='compose'?(canAsk?'434:7679':'434:7617'):'434:7737';
   }
 
@@ -135,12 +137,13 @@ function wireAiChat(trigger) {
     opener=document.activeElement===document.body?trigger:document.activeElement;
     closeActiveSelect();
     closeActiveActionMenu?.();
-    stopPromptRotation();
+    clearTimeout(parseTimer);
     question='';
     input.value='';
     renderRecent();
     showStep('compose');
     dialog.showModal();
+    avatar.removeAttribute('paused');
     input.focus({preventScroll:true});
   }
 
@@ -191,14 +194,16 @@ function wireAiChat(trigger) {
     }
   });
   dialog.addEventListener('close',()=>{
+    if(dialog.open)return;
     clearTimeout(parseTimer);
+    avatar.setAttribute('paused','');
+    avatar.state='idle';
     $('.ds-ai-status-icon',status)?.remove();
     composing=false;
     timePicker.close();
     closeActiveSelect();
     const focusTarget=[opener,trigger,$('#directory-toggle')].find(control=>control?.getClientRects().length);
     focusTarget?.focus({preventScroll:true});
-    schedulePromptRotation();
   });
   return open;
 }

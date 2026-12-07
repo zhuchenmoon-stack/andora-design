@@ -60,6 +60,7 @@
         "icon-tags",
         "code-container",
         "content-card",
+        "event-timeline",
         "accordion",
         "list",
         "description-list",
@@ -186,11 +187,11 @@
     {
       "id": "data-button",
       "title": "数据按钮",
-      "node": "223:2337",
+      "node": "542:1924",
       "kind": "data-button",
       "variants": {
-        "default": "223:2338",
-        "hover": "223:2347"
+        "default": "542:1925",
+        "hover": "542:1928"
       }
     },
     {
@@ -461,7 +462,7 @@
     {
       "id": "table",
       "title": "表格",
-      "node": "241:2997",
+      "node": "542:2099",
       "kind": "table"
     },
     {
@@ -534,7 +535,7 @@
     },
     {
       "id": "code-container",
-      "title": "代码容器",
+      "title": "SPL 语句容器",
       "node": "175:499",
       "kind": "code-container"
     },
@@ -543,6 +544,16 @@
       "title": "内容卡片容器",
       "node": "228:1394",
       "kind": "content-card"
+    },
+    {
+      "id": "event-timeline",
+      "title": "事件时间线",
+      "node": "881:6967",
+      "kind": "event-timeline",
+      "variants": {
+        "default": "881:6966",
+        "problem": "881:6968"
+      }
     },
     {
       "id": "accordion",
@@ -919,6 +930,11 @@
       632
     ],
     [
+      "event-timeline",
+      12,
+      0
+    ],
+    [
       "ai-conversation",
       4,
       472
@@ -1004,10 +1020,13 @@
     "text-icon": "149:427"
   },
   "tableSpec": {
-    "defaultNode": "150:2802",
+    "defaultNode": "542:2099",
     "scrollNode": "150:2804",
     "headerHeight": 40,
-    "rowHeight": 40,
+    "minRowHeight": 40,
+    "bodyTextLineHeight": 22,
+    "bodyCellPaddingBlock": 8,
+    "wrappingColumns": ["名称", "分类", "内容"],
     "defaultWidth": 692,
     "frozenColumns": 2,
     "frozenWidth": 254,
@@ -1048,11 +1067,10 @@
       "firstColumnLeft": 16,
       "otherColumnsLeft": 0,
       "actionsHeadingLeft": 4,
-      "firstThreeColumnsRight": 16,
-      "firstHeadingLeft": 17
+      "firstThreeColumnsRight": 16
     },
     "defaultFigmaAudit": {
-      "date": "2026-11-04",
+      "date": "2026-12-01",
       "outerLayoutMode": "VERTICAL",
       "outerHorizontalSizing": "FIXED",
       "outerVerticalSizing": "HUG",
@@ -1060,19 +1078,17 @@
       "rowsLayoutMode": "HORIZONTAL",
       "rowsSizing": "FILL",
       "textSizing": "FILL",
-      "textTruncation": "ENDING",
-      "maxLines": 1,
-      "note": "Native table keeps shared column widths; header includes top/bottom 1px strokes (38px), body row strokes paint inside its 40px height. First three body columns have 16px right padding and single-line ellipsis.",
-      "headerStrokesIncludedInLayout": true,
-      "bodyStrokesIncludedInLayout": false,
-      "headerContentHeight": 36
+      "textTruncation": "DISABLED",
+      "note": "Header and body share column widths. Text in the first three columns wraps within the cell and the whole row grows. The 1px inside strokes do not add to the row height. Horizontal scroll and bulk actions use the same typography and spacing.",
+      "headerStrokesIncludedInLayout": false,
+      "bodyStrokesIncludedInLayout": false
     },
     "lastRowBottomRadius": 4,
     "lastRowRadiusFollowsDeletion": true,
     "scrollHeaderHeight": 40,
-    "defaultHeight": 280,
+    "defaultHeight": 260,
     "strokeAlign": "INSIDE",
-    "headerInnerRadius": 3
+    "headerInnerRadius": 4
   },
   "stepSpec": {
     "node": "542:2352",
@@ -1205,38 +1221,45 @@
   "shellSpec": {
     "sidebarWidth": 196,
     "header": {
-      "node": "581:2024",
-      "height": 48,
+      "node": "927:4214",
+      "collapsedNode": "927:7668",
+      "scrolledNode": "927:7937",
+      "height": 56,
       "background": "--bg-card",
-      "divider": "--bg-card-border"
+      "scrollDivider": "--bg-card-border"
     },
     "logo": {
-      "node": "581:1963",
+      "node": "927:3519",
       "mark": {
-        "node": "581:1971",
-        "asset": "assets/header/andora-jelly-mark.png",
+        "node": "927:3527",
+        "asset": "assets/header/brand-mark-source.png",
         "size": 32
       },
       "wordmark": {
-        "node": "581:1964",
-        "asset": "assets/header/andora-wordmark.svg",
+        "node": "927:3520",
+        "asset": "assets/header/brand-wordmark.svg",
         "color": "--text-primary"
       },
-      "staysVisibleOnSidebarCollapse": true
+      "staysVisibleOnSidebarCollapse": false
     },
-    "aiPositionOnSidebarToggle": "Fixed viewport position throughout collapse and expansion"
+    "assistant": {
+      "node": "927:4370",
+      "label": "智能助手",
+      "height": 32
+    }
   },
   "codeContainerSpec": {
     "node": "175:499",
-    "defaultWidth": 632,
-    "defaultHeight": 164,
+    "title": "SPL 语句容器",
+    "referenceWidth": 696,
+    "referenceHeight": 112,
     "layoutMode": "vertical",
-    "sizing": "fixed frame; intrinsic non-wrapping text; highlighted row fills width",
+    "sizing": "fills the container, wraps long text, and grows with the lines",
     "padding": {
-      "top": 16,
-      "bottom": 16,
-      "left": 0,
-      "right": 0
+      "top": 12,
+      "bottom": 12,
+      "left": 12,
+      "right": 48
     },
     "rowGap": 0,
     "lineHeight": 22,
@@ -1247,35 +1270,58 @@
       "system UI (fallback)"
     ],
     "highlightNode": "175:517",
-    "highlightHeight": 22,
+    "highlightMinHeight": 22,
     "highlightLeftBorder": 2,
     "outerBorder": 1,
     "outerStrokeAlign": "outside",
-    "chartColorMode": "141:8",
+    "chartColorMode": "141:9",
     "colors": {
       "background": "--bg-codebox",
-      "border": "--card-border",
+      "border": "--bg-card-border",
       "text": "--text-primary",
-      "tag": "--chart-color-red-100",
-      "string": "--chart-color-cyan-100",
+      "command": "--chart-color-orange-100",
       "highlight": "--chart-color-blue-20",
-      "highlightBorder": "--chart-color-blue-100",
-      "comment": "--text-tertiary"
+      "highlightBorder": "--chart-color-blue-100"
     },
-    "highlightStrokesIncludedInLayout": false,
+    "copy": {
+      "node": "853:5508",
+      "icon": "assets/icons/4b33a.svg",
+      "iconSlot": 16,
+      "iconDefault": "--icon-input",
+      "iconHover": "--text-primary",
+      "reveal": "container hover or keyboard focus",
+      "buttonBackground": "transparent"
+    },
+    "render": "renderSplContainer",
     "example": {
-      "type": "log-query-and-recording",
-      "lineCount": 19,
-      "indentSpaces": 6,
-      "nestedIndentSpaces": 6,
-      "highlightedLines": [
-        6,
-        14,
-        17
-      ],
-      "height": 450,
-      "heightRule": "lineCount * 22px + 16px top + 16px bottom",
-      "commentLines": 3
+      "source": "splContainerExample",
+      "lineCount": 3,
+      "highlightedLines": [2]
+    }
+  },
+  "dataButtonSpec": {
+    "node": "542:1924",
+    "height": 32,
+    "radius": 4,
+    "paddingInline": [12, 8],
+    "gap": 10,
+    "label": "PingFang SC, 14/16px",
+    "count": "Avenir Next Demi Bold, 14px, 18px minimum width",
+    "default": {
+      "background": "--color-brand-16",
+      "text": "--text-primary"
+    },
+    "hoverAndExpanded": {
+      "background": "--color-brand",
+      "text": "--color-ff"
+    },
+    "fieldCard": {
+      "frame": "39:3188",
+      "node": "32:2438",
+      "width": 298,
+      "pointerTrigger": "hover",
+      "content": "field coverage and up to three values ordered by frequency",
+      "actions": ["查看报表", "删除字段"]
     }
   },
   "tabSpec": {
@@ -1743,21 +1789,21 @@
     "color": "--color-ff"
   },
   "homeAnomaliesSpec": {
-    "node": "241:2093",
+    "node": "905:5759",
     "title": "异常日志时段",
     "gridSpan": 5,
     "narrowGridSpan": 12,
     "narrowContainerWidth": 1000,
     "referenceSize": [
       498,
-      396
+      390
     ],
     "headerHeight": 52,
     "summaryHeight": 80,
     "chartHeight": 170,
     "legendHeight": 32,
-    "noticeHeight": 62,
-    "noticeNode": "454:3517",
+    "noticeHeight": 56,
+    "noticeNode": "905:5992",
     "chartPadding": [
       0,
       22,
@@ -1789,37 +1835,40 @@
       "week/today tabs",
       "ArrowLeft/ArrowRight/Home/End",
       "internal horizontal chart scroll",
-      "demo error-entry feedback"
+      "open the agent analysis confirmation from the anomaly notice"
     ]
   },
   "homeQuotaSpec": {
-    "node": "247:5841",
+    "node": "905:6002",
     "title": "日志写入配额",
     "gridSpan": 7,
     "narrowGridSpan": 12,
     "narrowContainerWidth": 1000,
     "referenceSize": [
       702,
-      396
+      390
     ],
     "heightSizing": "hug content",
     "headerHeight": 52,
     "summaryHeight": 80,
     "trendHeadingHeight": 40,
-    "volumeHeight": 224,
+    "volumeHeight": 154,
     "volumePadding": [
       0,
       32,
-      12,
+      0,
       32
     ],
     "volumeChart": {
-      "node": "259:6636",
-      "plotHeight": 212,
+      "node": "905:6022",
+      "plotHeight": 138,
       "columnCount": 24,
       "referenceColumnWidth": 24,
       "highlightHours": [13, 14, 15, 16]
     },
+    "noticeHeight": 64,
+    "noticeNode": "905:6081",
+    "noticeAction": "open log search with the 13:00–15:00 interval and a per-minute count query",
     "sharedCharts": [
       "columnChartSpec"
     ],
@@ -1875,7 +1924,7 @@
     "chartColorMode": "141:10",
     "infoBackground": {
       "light": "#ebeff4",
-      "dark": "#1e2022",
+      "dark": "#292a2e",
       "figmaVariable": "VariableID:265:1018"
     },
     "interaction": [
@@ -2453,22 +2502,29 @@
     "node": "775:4548",
     "variants": {
       "green": "775:4547",
-      "yellow": "775:4549",
-      "red": "775:4563"
+      "yellow": "846:4591",
+      "red": "846:4607"
+    },
+    "multilineExample": {
+      "tone": "green",
+      "node": "859:5535",
+      "referenceHeight": 68
     },
     "referenceWidth": 812,
-    "minHeight": 48,
+    "minHeight": 46,
     "radius": 4,
     "paddingInline": 12,
+    "paddingBlock": 12,
     "gap": 8,
-    "fontSize": 16,
-    "lineHeight": 24,
+    "fontSize": 14,
+    "lineHeight": 22,
+    "fontWeight": "--font-weight-semibold",
     "textColor": "--text-primary",
     "background": {
       "surface": "--data-card-64",
       "stroke": "--color-overlay-4",
       "cssBackdropBlur": 12,
-      "tintInset": "15.93% 0 4.9%",
+      "tintInset": "7.98% 0 5.48%",
       "tints": {
         "green": "--green",
         "yellow": "--yellow",
@@ -2479,13 +2535,14 @@
       "node": "726:828",
       "asset": "assets/icons/todo.svg",
       "size": 16,
+      "containerHeight": 22,
       "colors": {
         "green": "--green-text",
         "yellow": "--yellow-text",
         "red": "--red-text"
       }
     },
-    "button": "catalogueButton, 28px text-right, vertically centered",
+    "button": "catalogueButton, 22px text-right, aligned with the first line",
     "render": "renderImportantInfoBar",
     "event": "infobaraction with {message,tone}"
   },

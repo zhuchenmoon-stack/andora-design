@@ -11,11 +11,11 @@ const infoBarVariants=[
   {id:'multiline-icon',label:'带图标换行',node:'542:3973',tone:'yellow',actionLabel:'去处理',repeat:3}
 ];
 
-const importantInfoBarNodes={green:'775:4547',yellow:'775:4549',red:'775:4563'};
+const importantInfoBarNodes={green:'775:4547',yellow:'846:4591',red:'846:4607'};
 
 function renderInfoBar(message,{tone='neutral',icon=true,iconAsset,leading,actionLabel='',actionIcon,actions='',detail,node='542:3943',important=false}={}) {
   const assets=important
-    ? {green:['icons/todo','green-text'],yellow:['icons/todo','yellow-text'],red:['icons/todo','red-text']}
+    ? {blue:['threat-ai/conclusion-agent','color-brand'],green:['icons/todo','green-text'],yellow:['icons/todo','yellow-text'],red:['icons/todo','red-text']}
     : {neutral:['info-bar/4358a','text-secondary'],blue:['info-bar/15d86','color-brand'],yellow:['info-bar/dcbb2','yellow'],red:['info-bar/76420','red']};
   if(!Object.hasOwn(assets,tone))tone=important?'green':'neutral';
   const [asset,ink]=assets[tone];
@@ -30,9 +30,9 @@ function renderInfoBar(message,{tone='neutral',icon=true,iconAsset,leading,actio
   return `<div class="ds-info-bar${important?' ds-important-info-bar':''}" data-tone="${tone}" data-node-id="${escapeHTML(node)}">${background}${artwork?`<span class="ds-info-bar-icon" aria-hidden="true">${artwork}</span>`:''}${copy}${action?`<div class="ds-info-bar-action">${action}</div>`:''}</div>`;
 }
 
-function renderImportantInfoBar(message,{tone='green',node,actionIcon='inside-stroke/b3b88',...options}={}) {
-  if(!Object.hasOwn(importantInfoBarNodes,tone))tone='green';
-  return renderInfoBar(message,{...options,tone,node:node??importantInfoBarNodes[tone],actionIcon,important:true});
+function renderImportantInfoBar(message,{tone='green',node,actionIcon='ai-results/d50af',...options}={}) {
+  const fallbackNode=Object.hasOwn(importantInfoBarNodes,tone)?importantInfoBarNodes[tone]:importantInfoBarNodes.green;
+  return renderInfoBar(message,{...options,tone,node:node??fallbackNode,actionIcon,important:true});
 }
 
 function wireInfoBar(root,{onAction}={}) {
@@ -52,6 +52,8 @@ function renderInfoBarExamples() {
 
 function renderImportantInfoBarExamples() {
   const message='结论待审查，请核对调查证据';
-  const variants=Object.keys(importantInfoBarNodes).map(tone=>renderImportantInfoBar(message,{tone,actionLabel:'核对证据'}));
-  return `<div class="info-bar-examples important-info-bar-examples">${variants.join('')}</div>`;
+  const actionLabel='核对证据';
+  const variants=Object.keys(importantInfoBarNodes).map(tone=>renderImportantInfoBar(message,{tone,actionLabel}));
+  const multiline=renderImportantInfoBar(message.repeat(6),{node:'859:5535',actionLabel});
+  return `<div class="info-bar-examples important-info-bar-examples">${variants.join('')}${multiline}</div>`;
 }

@@ -185,7 +185,7 @@
   --data-card-primary: color-mix(in srgb, var(--bg-card) 32%, transparent);
   --bg-tooltip: #101215;
   --color-ff-64: rgba(255, 255, 255, 0.64);
-  --bg-info: #1e2022;
+  --bg-info: #292a2e;
   --bg-button-info: #2a3038;
   --modal-siderbar-selected: var(--card-hover);
   --button-inverse-bg: #ffffff;

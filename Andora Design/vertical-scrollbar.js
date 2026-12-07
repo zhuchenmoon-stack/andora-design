@@ -2,7 +2,16 @@
 
 let scrollViewportCount=0;
 
-function wireVerticalScrollbar(viewport,scrollbar,{content=viewport.firstElementChild,onScroll}={}) {
+function scrollViewportByWheel(viewport,event) {
+  if(event.ctrlKey)return;
+  const unit=event.deltaMode===1?16:event.deltaMode===2?viewport.clientHeight:1;
+  const distance=event.deltaY*unit;
+  if(!distance)return;
+  viewport.scrollTop+=distance;
+  event.preventDefault();
+}
+
+function wireVerticalScrollbar(viewport,scrollbar,{content=viewport.firstElementChild,onScroll,fixedHeader}={}) {
   const thumb=scrollbar.firstElementChild;
   let drag=null;
   viewport.id||=`scroll-viewport-${++scrollViewportCount}`;
@@ -13,8 +22,11 @@ function wireVerticalScrollbar(viewport,scrollbar,{content=viewport.firstElement
     const range=scrollRange();
     scrollbar.hidden=range===0;
     if(!range)return;
+    const headerHeight=fixedHeader?.offsetHeight??0;
+    if(fixedHeader)scrollbar.style.insetBlockStart=`${headerHeight}px`;
     const trackHeight=scrollbar.clientHeight;
-    const thumbHeight=Math.min(trackHeight,Math.max(24,trackHeight*viewport.clientHeight/viewport.scrollHeight));
+    const bodyHeight=Math.max(0,viewport.clientHeight-headerHeight);
+    const thumbHeight=Math.min(trackHeight,Math.max(24,trackHeight*bodyHeight/(bodyHeight+range)));
     const progress=Math.max(0,Math.min(1,viewport.scrollTop/range));
     thumb.style.height=`${thumbHeight}px`;
     thumb.style.transform=`translateY(${(trackHeight-thumbHeight)*progress}px)`;
@@ -56,16 +68,12 @@ function wireVerticalScrollbar(viewport,scrollbar,{content=viewport.firstElement
     else return;
     event.preventDefault();
   });
-  scrollbar.addEventListener('wheel',event=>{
-    if(event.ctrlKey)return;
-    const unit=event.deltaMode===1?16:event.deltaMode===2?viewport.clientHeight:1;
-    viewport.scrollTop+=event.deltaY*unit;
-    event.preventDefault();
-  },{passive:false});
+  scrollbar.addEventListener('wheel',event=>scrollViewportByWheel(viewport,event),{passive:false});
   viewport.addEventListener('scroll',update,{passive:true});
   const observer=new ResizeObserver(sync);
   observer.observe(viewport);
   if(content)observer.observe(content);
+  if(fixedHeader)observer.observe(fixedHeader);
   sync();
   return sync;
 }

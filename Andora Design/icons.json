@@ -592,6 +592,13 @@
     ]
   },
   {
+    "name": "减少",
+    "nodeId": "866:1325",
+    "assets": [
+      "assets/icons/decrease.svg"
+    ]
+  },
+  {
     "name": "关闭-大",
     "nodeId": "548:693",
     "assets": [

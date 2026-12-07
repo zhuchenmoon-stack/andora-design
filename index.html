@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=1280">
 <title>Andora Design · 纯手搓网页端设计系统</title>
+<link rel="preload" as="image" href="Andora%20Design/assets/icons/dcdb7.svg">
 <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
 <script defer src="/_vercel/insights/script.js"></script>
 <meta name="description" content="Andora Design：像素级、AI 友好的网页端设计系统。手搓自适应组件，规则写进设计系统，内置 10 种可视化配色与 5 种主题切换。">
@@ -739,33 +740,12 @@ function toast(message,options){
 }
 
 /* ===== Hero：复制安装命令与提示词 ===== */
-async function copyText(text,trigger){
-  try{
-    await navigator.clipboard.writeText(text);
-    return true;
-  }catch{
-    const buffer=document.createElement('textarea');
-    buffer.className='clipboard-buffer';
-    buffer.value=text;
-    const host=trigger.closest('dialog')??document.body;
-    host.append(buffer);
-    try{
-      buffer.select();
-      return document.execCommand('copy');
-    }catch{
-      return false;
-    }finally{
-      buffer.remove();
-      trigger.focus({preventScroll:true});
-    }
-  }
-}
-
 const installCopy=$('#lp-install-copy');
 installCopy.addEventListener('click',async()=>{
-  const copied=await copyText($('code',installCopy).textContent,installCopy);
-  if(copied)toast('已复制安装命令',{tone:'success'});
-  else toast('复制安装命令失败',{tone:'error'});
+  try{
+    await copyButtonText(installCopy,$('code',installCopy).textContent,{fallback:true});
+    toast('已复制安装命令',{tone:'success'});
+  }catch{toast('复制安装命令失败',{tone:'error'});}
 });
 
 /* ===== Hero：使用帮助 ===== */
@@ -780,8 +760,10 @@ $('#lp-help-open').addEventListener('click',()=>{
   helpDialog.showModal();
 });
 helpCopy.addEventListener('click',async()=>{
-  const copied=await copyText($('#lp-help-prompt').textContent,helpCopy);
-  helpCopyStatus.textContent=copied?'已复制':'复制失败，请选中文字复制';
+  try{
+    await copyButtonText(helpCopy,$('#lp-help-prompt').textContent,{fallback:true});
+    helpCopyStatus.textContent='已复制';
+  }catch{helpCopyStatus.textContent='复制失败，请选中文字复制';}
 });
 
 /* ===== 主题切换 ===== */

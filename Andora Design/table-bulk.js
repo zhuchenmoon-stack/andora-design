@@ -12,7 +12,7 @@ function catalogueBulkTableActions(){
 function catalogueBulkTable(id,selected=false,toolbar=true){
   return '<div class="bulk-table" data-bulk="'+id+'" data-initial-bulk="'+selected+'" data-toolbar="'+toolbar+'">'+
     (toolbar?'<form class="bulk-filters">'+catalogueField('input',false,{label:'搜索表格内容'})+selectControl('bulk-status-'+id,'筛选状态')+bulkButton('reset','重置','ae0b3')+bulkButton('search','搜索','c383a',true)+'</form>':'')+
-    catalogueTable(false,{rowCount:toolbar?18:6,numbered:toolbar})+(toolbar?'<div class="bulk-pagination"><nav class="ds-pagination" data-bulk-pagination data-size="regular" aria-label="表格分页"><button type="button" class="button right-icon pagination-size" aria-haspopup="menu" aria-expanded="false" aria-controls="bulk-pages-'+id+'" aria-label="选择每页条数"><span class="pagination-size-label"></span>'+paginationAsset('1053d','icon-input')+'</button><div class="pagination-pages"></div><span class="visually-hidden pagination-status" role="status" aria-live="polite"></span></nav></div>':'')+'</div>';
+    catalogueTable(false,{rowCount:toolbar?18:6,numbered:toolbar,bulk:true})+(toolbar?'<div class="bulk-pagination"><nav class="ds-pagination" data-bulk-pagination data-size="regular" aria-label="表格分页"><button type="button" class="button right-icon pagination-size" aria-haspopup="menu" aria-expanded="false" aria-controls="bulk-pages-'+id+'" aria-label="选择每页条数"><span class="pagination-size-label"></span>'+paginationAsset('1053d','icon-input')+'</button><div class="pagination-pages"></div><span class="visually-hidden pagination-status" role="status" aria-live="polite"></span></nav></div>':'')+'</div>';
 }
 function wireBulkTables(){
   document.querySelectorAll('[data-bulk]').forEach(root=>{

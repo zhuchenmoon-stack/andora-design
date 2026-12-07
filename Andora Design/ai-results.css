@@ -7,9 +7,14 @@
   display:grid; grid-template-columns:var(--ai-conversation-width) minmax(0,1fr); gap:var(--space-12); align-items:start;
 }
 .ai-results-conversation-slot {
-  min-width:0; position:sticky; top:var(--ai-results-top);
-  height:var(--ai-results-height);
+  /* Reserve room above the card for the owl inside the horizontal scroll area. */
+  min-width:0; position:sticky; top:calc(var(--ai-results-top) - var(--ai-owl-overhang));
+  padding-top:var(--ai-owl-overhang); margin-top:calc(-1 * var(--ai-owl-overhang));
+  height:calc(min(772px,var(--ai-results-height)) + var(--ai-owl-overhang));
 }
+.ai-results-conversation-slot > .ds-ai-conversation { overflow:visible; }
+/* Keep the owl above the follow-up review overlay. */
+.ai-results-conversation-slot .ds-ai-header--owl > xiaoyi-owl { z-index:2; }
 .ai-results-center { container:ai-results-content / inline-size; width:100%; }
 .ai-results-center > .ds-content-card-body { display:flex; flex-direction:column; gap:var(--space-24); padding-top:var(--space-8); }
 .ai-results-center > .ds-content-card-body > section { display:flex; flex-direction:column; gap:var(--space-8); min-width:0; }
@@ -69,7 +74,7 @@
 }
 @container ai-results-page (max-width:840px) {
   .ai-results-layout { grid-template-columns:minmax(0,1fr); }
-  .ai-results-conversation-slot { position:static; height:min(772px,var(--ai-results-height)); }
+  .ai-results-conversation-slot { position:static; }
 }
 @container ai-results-content (max-width:460px) {
   .ai-results-metrics { grid-template-columns:1fr; }

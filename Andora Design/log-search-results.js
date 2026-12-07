@@ -1,11 +1,39 @@
 'use strict';
 
+function renderLogResultRow(event,{skeleton=false,fields='',idPrefix='log-results-record',timeLabel=formatLogSearchTime(event.time),rowTag=''}={}) {
+  const label=`展开第 ${event.id} 条日志`;
+  const detailsId=`${idPrefix}-${event.id}`;
+  const expand=skeleton
+    ?'<span class="log-results-skeleton-expand"><span class="ds-skeleton-block"></span></span>'
+    :catalogueButton({title:label,type:'icon-button inline-icon-button',icon:'inside-stroke/b3b88',ink:'icon-input'},false,false,{demo:false})
+      .replace('<button ',`<button aria-expanded="false" aria-controls="${detailsId}" data-log-expand="${event.id}" `)
+      .replace('</button>',`${specimenAsset('log-search-results/ff01c','icon-input','log-results-expand-full')}</button>`);
+  const raw=skeleton
+    ?'<div class="log-results-raw log-results-skeleton-raw"><span class="ds-skeleton-block"></span></div>'
+    :`<div class="log-results-raw" tabindex="0">${escapeHTML(event.inline)}</div>`;
+  const time=`<time class="log-results-time${skeleton?' ds-skeleton-block log-results-skeleton-time':''}" datetime="${event.time.toISOString()}" title="${escapeHTML(timeLabel)}">
+    ${catalogueTag(catalogueTagVariants[1],false,{label:timeLabel})}
+  </time>`;
+  return `<li class="log-results-record${skeleton?' log-results-skeleton':''}"${skeleton?' aria-hidden="true"':''}${rowTag?' data-log-tagged':''}>
+    <div class="log-results-record-head">
+      ${expand}
+      <div class="log-results-record-body">
+        ${skeleton?'':`<div class="log-results-details" id="${detailsId}" hidden></div>`}
+        <div class="log-results-record-fields">${fields}</div>
+        <div class="log-results-record-content">${rowTag}${time}${raw}</div>
+      </div>
+    </div>
+  </li>`;
+}
+
 const logSearchResults=(()=>{
   const view='log-search-results';
   const searchDuration=8000;
   const root=$(`#${view}-view`);
   const searchNavigation=$('[data-nav="log-search"]');
-  const button=(label,type,icon)=>catalogueButton({title:label,label,type,icon},false,false,{demo:false});
+  const toolbarButton=(label,icon)=>catalogueButton({
+    title:label,label,type:'left-icon',icon,ink:'icon-input'
+  },false,false,{demo:false,labelSlot:true,size:'small'});
   const backToTopButton=catalogueButton({
     title:'回到顶部',label:'回到顶部',type:'icon-button large log-results-back-to-top',icon:'icons/a98b9'
   },false,false,{demo:false,floating:true}).replace('<button ','<button data-node-id="499:8445" aria-controls="workspace" hidden ');
@@ -31,7 +59,7 @@ const logSearchResults=(()=>{
       </div>
     </section>
     <section class="log-results-events" aria-label="搜索结果" data-node-id="488:2159">
-      <div class="log-results-status" data-node-id="493:4603" hidden>
+      <div class="log-results-status ds-search-state" data-node-id="493:4603" hidden>
         <div class="log-results-loading-art ds-loading-animation" data-node-id="493:4461" aria-hidden="true" hidden>
           ${renderLoadingArtwork('searching')}
         </div>
@@ -41,17 +69,17 @@ const logSearchResults=(()=>{
       <div class="log-results-tab-area">
         <div class="log-results-controls">
           ${catalogueTabs({labels:['列表','图表','AI总结'],label:'搜索结果视图',underline:true,node:'491:2736'})}
-          <div class="log-results-toolbar" data-node-id="491:2745">
-            ${selectControl('log-results-display','日志展示方式',false,{triggerId:'log-results-display-trigger'})}
+          <div class="log-results-toolbar" data-node-id="834:3774">
+            ${selectControl('log-results-display','日志展示方式',false,{triggerId:'log-results-display-trigger',size:'small'})}
             <div class="log-results-actions" data-node-id="490:2622">
-              <span data-log-settings>${button('展示配置','left-icon','log-search-results/ef76d')}</span>
-              <span data-log-export>${button('下载CSV','left-icon','log-search-results/f8d21')}</span>
+              <span data-log-settings>${toolbarButton('展示配置','log-search/config')}</span>
+              <span data-log-export>${toolbarButton('下载','log-search-results/f8d21')}</span>
             </div>
           </div>
         </div>
         <div id="log-results-list-panel" class="log-results-list-panel" role="tabpanel" data-node-id="490:2629">
-          <ul class="log-results-list" data-node-id="490:2630" aria-label="日志列表"></ul>
-          <div class="log-results-pagination pagination-scroll" data-node-id="491:2828">${renderPagination('log-results-page-size',{node:'491:2829',label:'日志结果分页'})}</div>
+          <ul class="log-results-list" data-node-id="834:3783" aria-label="日志列表"></ul>
+          <div class="log-results-pagination pagination-scroll" data-node-id="834:3794">${renderPagination('log-results-page-size',{size:'small',node:'834:3795',label:'日志结果分页'})}</div>
           ${backToTopButton}
         </div>
         <div id="log-results-chart-panel" class="log-results-extra" role="tabpanel" hidden></div>
@@ -95,16 +123,31 @@ const logSearchResults=(()=>{
   const timePicker=window.dsTimePicker.attach(timeTrigger);
   const pageControl=$('.ds-pagination',root);
   const pagination=createPagination(pageControl,{totalItems:0,pageSize:40,pageSizes:[20,40,100]});
+  const settings=$('[data-log-settings] button',root);
   const download=$('[data-log-export] button',root);
+  const settingsIcon=$('img',settings);
+  const downloadLabel=$('[data-button-label]',download);
   const tabs=$$('.tabs-underline .tab',root);
   const panels=$$('[role="tabpanel"]',root);
   const tabScrollOffsets=panels.map(()=>0);
-  const display=createSelect($('[data-select="log-results-display"]',root),{
+  const displayControl=$('[data-select="log-results-display"]',root);
+  displayControl.dataset.nodeId='834:3775';
+  const display=createSelect(displayControl,{
     label:'日志展示方式', options:[{label:'单行展示',value:'single'},{label:'完整事件展示',value:'full'}],
     fitMenu:true, closedArrow:'time-notifications/73ae5', preventPageScroll:true,
-    onChange:value=>list.toggleAttribute('data-full-event',value==='full')
+    onChange:setDisplayMode
   });
   display.setValue('single');
+  setDisplayMode('single');
+
+  function setDisplayMode(value) {
+    const full=value==='full';
+    list.toggleAttribute('data-full-event',full);
+    toolbar.dataset.nodeId=full?'492:3118':'834:3774';
+    settingsIcon.src=catalogueAssetURL(full?'log-search-results/ef76d':'log-search/config');
+    downloadLabel.textContent=full?'下载CSV':'下载';
+    download.setAttribute('aria-label',full?'下载CSV':'下载');
+  }
 
   let query=logSearchExampleQuery;
   let range=timePicker.getValue();
@@ -189,11 +232,15 @@ const logSearchResults=(()=>{
   function renderEventFields(fields,{expanded=false,skeleton=false}={}) {
     const displayedFields=expanded?fields:fields.filter(([key])=>!hiddenEventFields.has(key));
     if(!displayedFields.length)return '';
-    return `<div class="log-results-field-list">${displayedFields.map(([key,value])=>`
+    const firstRowSize=expanded?5:6;
+    const rows=[displayedFields.slice(0,firstRowSize),displayedFields.slice(firstRowSize)].filter(group=>group.length);
+    const field=([key,value])=>`
       <div class="log-results-field${skeleton?' ds-skeleton-block':''}">
         ${expanded?renderFieldEye(key):''}
         ${catalogueTag(catalogueTagVariants[0],false,{label:key})}<span class="log-results-field-value">${escapeHTML(value)}</span>
-      </div>`).join('')}</div>`;
+      </div>`;
+    return `<div class="log-results-field-list">${rows.map(group=>`
+      <div class="log-results-field-row">${group.map(field).join('')}</div>`).join('')}</div>`;
   }
 
   function renderExpandedEvent(event) {
@@ -205,28 +252,7 @@ const logSearchResults=(()=>{
   }
 
   function row(event,skeleton) {
-    const label=`展开第 ${event.id} 条日志`;
-    const detailsId=`log-results-record-${event.id}`;
-    const expand=skeleton
-      ?'<span class="log-results-skeleton-expand"><span class="ds-skeleton-block"></span></span>'
-      :button(label,'icon-button inline-icon-button','inside-stroke/b3b88')
-        .replace('<button ',`<button aria-expanded="false" aria-controls="${detailsId}" data-log-expand="${event.id}" `)
-        .replace('</button>',`${specimenAsset('log-search-results/ff01c','icon-canvas','log-results-expand-full')}</button>`);
-    const timeTag=catalogueTag(catalogueTagVariants[1],false,{label:formatLogSearchTime(event.time)});
-    const timestamp=skeleton?`<span class="ds-skeleton-block log-results-skeleton-time">${timeTag}</span>`:timeTag;
-    const raw=skeleton
-      ?'<div class="log-results-raw log-results-skeleton-raw"><span class="ds-skeleton-block"></span></div>'
-      :`<div class="log-results-raw" tabindex="0">${escapeHTML(event.inline)}</div>`;
-    return `<li class="log-results-record${skeleton?' log-results-skeleton':''}"${skeleton?' aria-hidden="true"':''}>
-      <div class="log-results-record-head">
-        ${expand}
-        <div class="log-results-record-body">
-          ${skeleton?'':`<div class="log-results-details" id="${detailsId}" hidden></div>`}
-          <div class="log-results-record-fields">${renderEventFields(event.fields,{skeleton})}</div>
-          <div class="log-results-record-content">${timestamp}${raw}</div>
-        </div>
-      </div>
-    </li>`;
+    return renderLogResultRow(event,{skeleton,fields:renderEventFields(event.fields,{skeleton})});
   }
 
   function renderList(skeleton=false) {
@@ -398,7 +424,7 @@ const logSearchResults=(()=>{
       if(expanded)setRecordExpanded(expanded,false);
       if(trigger!==expanded){
         setRecordExpanded(trigger,true);
-        if(expanded)revealBelowControls(trigger.closest('.log-results-record'));
+        revealBelowControls(trigger.closest('.log-results-record'));
       }
     }else if(trigger.hasAttribute('data-log-field')){
       toggleEventField(trigger.dataset.logField);
@@ -411,7 +437,6 @@ const logSearchResults=(()=>{
     }
   });
 
-  const settings=$('[data-log-settings] button',root);
   let drawer;
   settings.setAttribute('aria-haspopup','dialog');
   settings.setAttribute('aria-expanded','false');

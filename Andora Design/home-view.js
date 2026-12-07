@@ -24,7 +24,7 @@
       <img class="home-icon-light" src="assets/home/${metric.id}@3x.png" alt="" data-ink="none">
       <img class="home-icon-dark" src="assets/home/${metric.id}-dark-glass-v2@4x.png" alt="" data-ink="none">`
   })).join('');
-  root.innerHTML=`<section class="home-metrics" aria-label="今日数据" data-node-id="228:1215">${metricCards}</section><div class="home-content-grid" data-node-id="261:694">${window.homeAnomalies.render()}${window.homeQuota.render()}</div>${window.homeActivity.render()}`;
+  root.innerHTML=`<section class="home-metrics" aria-label="今日数据" data-node-id="228:1215">${metricCards}</section><div class="home-content-grid" data-node-id="905:5758">${window.homeAnomalies.render()}${window.homeQuota.render()}</div>${window.homeActivity.render()}`;
   window.homeAnomalies.init(root);
   window.homeQuota.init(root);
   window.homeActivity.init(root);

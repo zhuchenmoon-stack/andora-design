@@ -27,7 +27,7 @@
 @container (max-width:1000px) { .home-metric { grid-column:span 6; } }
 @container (max-width:480px) { .home-metric { grid-column:span 12; } }
 
-/* Figma 241:2093: five of twelve tracks; content determines the card height. */
+/* Figma 905:5759: five of twelve tracks; content determines the card height. */
 .home-content-grid { display:grid; grid-template-columns:repeat(12,minmax(0,1fr)); gap:var(--space-12); align-items:start; }
 .home-anomalies { grid-column:span 5; width:100%; box-shadow:inset 0 0 0 1px var(--bg-card-border); container-type:inline-size; }
 .home-anomaly-panel { min-width:0; }
@@ -46,7 +46,7 @@
 .home-anomaly-notice-wrap { padding:var(--space-4) var(--space-12) 6px; }
 @container (max-width:1000px) { .home-content-grid > .home-anomalies { grid-column:span 12; } }
 
-/* Figma 247:5841: seven tracks next to the five-track anomaly card. */
+/* Figma 905:6002: seven tracks next to the five-track anomaly card. */
 .home-quota { grid-column:span 7; width:100%; box-shadow:inset 0 0 0 1px var(--bg-card-border); container-type:inline-size; }
 .home-quota > .ds-content-card-body { padding:0; }
 .home-quota-actions { display:flex; flex-wrap:wrap; align-items:center; gap:var(--space-8); }
@@ -60,11 +60,12 @@
 }
 .home-quota-trend-heading h4 { margin:0; font:inherit; }
 .home-quota-trend-heading span { color:var(--text-secondary); }
-.home-quota-volume { min-width:0; padding:0 var(--space-32) var(--space-12); }
-.home-quota-volume .ds-column-chart { --column-chart-height:212px; }
+.home-quota-volume { min-width:0; padding-inline:var(--space-32); }
+.home-quota-volume .ds-column-chart { --column-chart-height:154px; }
 .home-quota-volume .ds-column-chart[data-variant="no-y"] .ds-column-plot { padding-block-end:var(--space-16); gap:2px; }
 .home-quota-volume .ds-column-slot { max-width:24px; }
 .home-quota-volume .ds-column-label { top:calc(100% + var(--space-4)); font-size:var(--font-size-12); line-height:var(--line-height-12); font-weight:600; }
+.home-quota-notice-wrap { padding:var(--space-12) var(--space-12) 6px; }
 @container (max-width:230px) { .home-quota-summary .ds-small-value strong { font-size:var(--font-size-14); } }
 @container (max-width:1000px) { .home-content-grid > .home-quota { grid-column:span 12; } }
 

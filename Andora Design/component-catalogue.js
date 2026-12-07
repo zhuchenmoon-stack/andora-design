@@ -5,6 +5,54 @@ function catalogueAssetURL(file) {
   return `${catalogueAssetBase}${file}.svg`;
 }
 
+const copyButtonFeedback=new WeakMap();
+
+function showCopyButtonSuccess(button) {
+  const icon=button.querySelector('img');
+  if(!icon?.getClientRects().length)return;
+  const active=copyButtonFeedback.get(button);
+  clearTimeout(active?.timer);
+  const state=active??{
+    source:icon.getAttribute('src'),width:icon.style.width,height:icon.style.height
+  };
+  if(!active){
+    const {width,height}=getComputedStyle(icon);
+    icon.style.width=width;
+    icon.style.height=height;
+    icon.src=catalogueAssetURL('icons/dcdb7');
+    button.setAttribute('data-copy-succeeded','');
+  }
+  state.timer=setTimeout(()=>{
+    icon.setAttribute('src',state.source);
+    icon.style.width=state.width;
+    icon.style.height=state.height;
+    button.removeAttribute('data-copy-succeeded');
+    copyButtonFeedback.delete(button);
+  },2000);
+  copyButtonFeedback.set(button,state);
+}
+
+async function copyButtonText(button,text,{fallback=false}={}) {
+  try{
+    await navigator.clipboard.writeText(text);
+  }catch(error){
+    if(!fallback)throw error;
+    const doc=button.ownerDocument;
+    const buffer=doc.createElement('textarea');
+    buffer.className='clipboard-buffer';
+    buffer.value=text;
+    (button.closest('dialog')??doc.body).append(buffer);
+    try{
+      buffer.select();
+      if(!doc.execCommand('copy'))throw error;
+    }finally{
+      buffer.remove();
+      button.focus({preventScroll:true});
+    }
+  }
+  showCopyButtonSuccess(button);
+}
+
 // A quiet gallery: one live specimen, its caption, and disabled variants below.
 const emptyArtworkExamples=[
   ['search','搜索内容为空','493:6255'],
@@ -17,7 +65,7 @@ const emptyArtworkExamples=[
 const cataloguePagesWithRail={components:'通用组件目录','data-display':'内容展示目录'};
 const dataDisplayCards=new Set([
   'data-button','tags','icon-tags','table-actions','table','scroll-table','batch-table','table-bulk',
-  'small-value','chart-tooltip','code-container','content-card','info-bar','important-info-bar','tool-entry-card','personal-card','accordion','list','description-list','settings-list',
+  'small-value','chart-tooltip','code-container','content-card','event-timeline','info-bar','important-info-bar','tool-entry-card','personal-card','accordion','list','description-list','settings-list',
   'left-label-form','top-label-form','empty-artwork','multi-select-list','title-description'
 ]);
 const agentCards=new Set(['ai-conversation','ai-result-card']);
@@ -34,7 +82,7 @@ const sections = [
   {id:'caution-button',title:'谨慎按钮',node:'334:3317',kind:'button',type:'caution',label:'删除',smallDisabled:false},
   {id:'icon-primary',title:'图标主要按钮',node:'241:2733',kind:'button',type:'primary left-icon',label:'运行',icon:'icons/7d3bd'},
   {id:'icon-label',title:'图标按钮',node:'126:800',kind:'button',type:'left-icon',label:'运行',icon:'icons/43cc1'},
-  {id:'data-button',title:'数据按钮',node:'223:2337',kind:'data-button'},
+  {id:'data-button',title:'数据按钮',node:'542:1924',kind:'data-button'},
   {id:'text-icon',title:'带图标文字按钮',node:'241:2840',kind:'button',type:'text-button text-right',label:'文字按钮',icon:'inside-stroke/b3b88',variants:{leftIcon:'542:1957'}},
   {id:'dropdown',title:'下拉按钮',node:'241:2798',kind:'button',type:'right-icon',label:'按钮',icon:'inside-stroke/1053d',aliases:['下拉操作框','无图标'],variants:{noIcons:'341:1105'}},
   {id:'split-button',title:'带更多选项的按钮',node:'520:6421',kind:'split-button'},
@@ -65,8 +113,9 @@ const sections = [
   {id:'breadcrumbs',title:'面包屑',node:'349:2737',kind:'breadcrumbs'},
   {id:'steps',title:'步骤条',node:'698:7659',kind:'steps',variants:{default:'698:7296',failed:'701:4036'}},
   {id:'pagination',title:'翻页器',node:'201:418',kind:'pagination'},
-  {id:'code-container',title:'代码容器',node:'175:499',kind:'code-container'},
+  {id:'code-container',title:'SPL 语句容器',node:'175:499',kind:'code-container',aliases:['SPL语句容器','代码容器']},
   {id:'content-card',title:'内容卡片容器',node:'228:1394',kind:'content-card'},
+  {id:'event-timeline',title:'事件时间线',node:'881:6967',kind:'event-timeline',variants:{default:'881:6966',problem:'881:6968'}},
   {id:'accordion',title:'折叠面板',node:'542:4064',kind:'accordion'},
   {id:'list',title:'列表',node:'542:4174',kind:'list'},
   {id:'description-list',title:'描述列表',node:'617:4483',kind:'description-list'},
@@ -83,7 +132,7 @@ const sections = [
   {id:'tags',title:'标签',node:'775:5478',kind:'tag',aliases:['TAG']},
   {id:'icon-tags',title:'带图标标签',node:'542:1973',kind:'icon-tag',aliases:['TAG-带ICON','TAG-带 ICON']},
   {id:'table-actions',title:'表格内按钮',node:'149:398',kind:'table-actions'},
-  {id:'table',title:'表格',node:'241:2997',kind:'table'},
+  {id:'table',title:'表格',node:'542:2099',kind:'table'},
   {id:'scroll-table',title:'滚动表格',node:'241:3087',kind:'table'},
   {id:'batch-table',title:'表格 · 批量选择',node:'314:941',kind:'batch-table'},
   {id:'table-bulk',title:'表格批量操作',node:'205:513',kind:'table-bulk'},
@@ -124,15 +173,16 @@ function renderToolEntryCard({title,description,illustration,artworkSources,icon
 function renderToolEntryCardExamples() {
   return renderToolEntryCard({title:'检索小工具',description:'这里是工具介绍'.repeat(4),demo:true});
 }
-function renderBottomButtonGroup({small=false,description='',node='',demo=false}={}) {
+function renderBottomButtonGroup({small=false,description='',node='',demo=false,label,buttons}={}) {
   const size=small?'28px':'32px';
-  const label=description?`${size}，带左侧说明`:`${size}，按钮右对齐`;
-  return `<div class="ds-bottom-actions" role="group" aria-label="${label}"${node?` data-node-id="${escapeHTML(node)}"`:''}>
+  const groupLabel=label??(description?`${size}，带左侧说明`:`${size}，按钮右对齐`);
+  const controls=buttons??(
+    catalogueButton({title:'取消',label:'取消',type:'regular'},false,small,{demo})+
+    catalogueButton({title:'确认',label:'确认',type:'primary'},false,small,{demo})
+  );
+  return `<div class="ds-bottom-actions" role="group" aria-label="${escapeHTML(groupLabel)}"${node?` data-node-id="${escapeHTML(node)}"`:''}>
     ${description?`<p class="ds-bottom-actions-description">${escapeHTML(description)}</p>`:''}
-    <div class="ds-bottom-actions-buttons">
-      ${catalogueButton({title:'取消',label:'取消',type:'regular'},false,small,{demo})}
-      ${catalogueButton({title:'确认',label:'确认',type:'primary'},false,small,{demo})}
-    </div>
+    <div class="ds-bottom-actions-buttons">${controls}</div>
   </div>`;
 }
 function renderBottomButtonGroupExamples() {
@@ -416,17 +466,51 @@ function renderRiskFilter(options,{name='risk-level',label='风险筛选',horizo
   })).join('')}</div>`;
 }
 function catalogueContentCard({
-  title='这里是小标题',titleId,headingLevel=3,titlePrefix='',
+  title='这里是小标题',titleId,headingLevel=3,titlePrefix='',titleSuffix='',
   actions=catalogueTabs({labels:['今日','本周'],label:'内容时间范围',small:true,node:'228:1383'}),
   body='<div class="content-card-placeholder">内容区域</div>',className='',node='228:1394',id,kind
 }={}) {
   const element=titleId?'section':'div';
   const heading=headingLevel===2?'h2':'h3';
   const headingId=titleId?escapeHTML(titleId):'';
+  const headingContent=titlePrefix||titleSuffix
+    ?`${titlePrefix}<span>${escapeHTML(title)}</span>${titleSuffix}`
+    :escapeHTML(title);
   return `<${element} class="ds-content-card ${escapeHTML(className)}"${id?` id="${escapeHTML(id)}"`:''}${kind?` data-kind="${escapeHTML(kind)}"`:''} data-node-id="${escapeHTML(node)}"${headingId?` aria-labelledby="${headingId}"`:''}>
-    <header class="ds-content-card-header"><${heading}${headingId?` id="${headingId}"`:''}>${titlePrefix?titlePrefix+`<span>${escapeHTML(title)}</span>`:escapeHTML(title)}</${heading}>${actions}</header>
+    <header class="ds-content-card-header"><${heading}${headingId?` id="${headingId}"`:''}>${headingContent}</${heading}>${actions}</header>
     <div class="ds-content-card-body">${body}</div>
   </${element}>`;
+}
+function renderEventTimeline(events,{label='事件时间线',node}={}) {
+  const variantNode=node??(events.some(event=>event.problem)?'881:6968':'881:6966');
+  const items=events.map(({time,dateTime,title,description,problem=false})=>{
+    const stamp=escapeHTML(time);
+    const timestamp=dateTime?`<time datetime="${escapeHTML(dateTime)}">${stamp}</time>`:`<span>${stamp}</span>`;
+    const marker=specimenAsset(problem?'event-timeline/problem-node':'event-timeline/node','none');
+    return `<li class="ds-event-timeline-item"${problem?' data-state="problem"':''}>
+      <div class="ds-event-timeline-rail" aria-hidden="true"><span class="ds-event-timeline-marker">${marker}</span></div>
+      <div class="ds-event-timeline-copy">
+        ${timestamp}
+        <strong>${problem?'<span class="visually-hidden">问题节点：</span>':''}${escapeHTML(title)}</strong>
+        ${description?`<p>${escapeHTML(description)}</p>`:''}
+      </div>
+    </li>`;
+  }).join('');
+  return `<div class="ds-event-timeline" role="region" aria-label="${escapeHTML(label)}" tabindex="0" data-node-id="${escapeHTML(variantNode)}">
+    <ol role="list">${items}</ol>
+  </div>`;
+}
+function renderEventTimelineExamples(variants) {
+  const events=['第一个名称','第二个名称','第三个名称'].map(title=>({
+    title,time:'2026.12.12 17:08:11',dateTime:'2026-12-12T17:08:11',description:'这里是说明文字'.repeat(5)
+  }));
+  const problemEvents=[events[0],{...events[1],problem:true},events[2]];
+  const examples=[['默认',variants.default,events],['含有问题节点',variants.problem,problemEvents]];
+  return `<div class="event-timeline-examples">${examples.map(([caption,node,entries])=>`
+    <figure>
+      <figcaption>${caption}</figcaption>
+      ${renderEventTimeline(entries,{label:`${caption}事件时间线`,node})}
+    </figure>`).join('')}</div>`;
 }
 function renderAccordion(items,{bordered=false,label='折叠面板',node}={}) {
   return `<div class="ds-accordion${bordered?' ds-accordion-bordered':''}" role="group" aria-label="${escapeHTML(label)}"${node?` data-node-id="${escapeHTML(node)}"`:''}>
@@ -684,7 +768,7 @@ function renderVerticalStepMarker(state) {
 }
 function renderVerticalSteps(items,{label='纵向步骤条',node='698:7296'}={}) {
   const artwork='steps/vertical/';
-  const rows=items.map(({title,description,actions,state:requestedState},index)=>{
+  const rows=items.map(({title,titleSuffix='',description,actions,marker,state:requestedState},index)=>{
     const number=index+1;
     const state=Object.hasOwn(verticalStepStatus,requestedState)?requestedState:'pending';
     const current=state==='current';
@@ -693,11 +777,12 @@ function renderVerticalSteps(items,{label='纵向步骤条',node='698:7296'}={})
       :String(number);
     return `<li class="ds-vertical-step" data-state="${state}"${current?' aria-current="step"':''}>
       <span class="ds-vertical-step-number" aria-hidden="true">${numeral}</span>
-      <span class="ds-vertical-step-rail" aria-hidden="true">${renderVerticalStepMarker(state)}</span>
+      <span class="ds-vertical-step-rail" aria-hidden="true">${marker?specimenAsset(marker.asset,'none','ds-vertical-step-marker'):renderVerticalStepMarker(state)}</span>
       <div class="ds-vertical-step-detail">
         <div class="ds-vertical-step-title">
-          <span class="visually-hidden">${verticalStepStatus[state]}：</span>
+          <span class="visually-hidden">${marker?escapeHTML(marker.label):verticalStepStatus[state]}：</span>
           <span${current?' class="ds-loading-text-sweep"':''}>${escapeHTML(title)}</span>
+          ${titleSuffix}
         </div>
         ${description?`<p class="ds-vertical-step-description">${escapeHTML(description)}</p>`:''}
         ${actions?`<div class="ds-vertical-step-actions">${actions}</div>`:''}
@@ -914,8 +999,9 @@ function renderCatalogueCard(s) {
     live=cataloguePagination();
     actions=cataloguePaginationActions();
   }
-  if(s.kind==='code-container')live=catalogueCodeContainer();
+  if(s.kind==='code-container')live=renderSplContainer(splContainerExample,{highlightedLines:[2]});
   if(s.kind==='content-card')live=catalogueContentCard();
+  if(s.kind==='event-timeline')live=renderEventTimelineExamples(s.variants);
   if(s.kind==='accordion')live=renderAccordionExamples();
   if(s.kind==='list')live=renderListExamples();
   if(s.kind==='settings-list')live=renderSettingsListExample();
@@ -984,7 +1070,7 @@ const catalogueLayout = [
   ['dropdown',2,180],['split-button',2,192],['small-icon',2,140],['large-icon',2,140],['data-button',2,136],['tags',4,254],['icon-tags',4,380],['table-actions',2,160],['number',4,180],
   ['select',12,700],['image-upload',6,402],['file-upload',6,672],['time-select',4,330],['notifications',3,316],['input',4,280],['search',4,280],['checkbox',4,300],
   ['textarea',12,660],['verification-code',6,412],['risk-filter',6,525],['slider',6,346],['ai-result-card',4,357],['radio',4,300],['switch',2,140],['small-value',2,200],['chart-tooltip',3,242],['general-tooltip-example',3,272],['side-navigation',4,220],
-  ['tabs',6,300],['underline-tabs',6,234],['top-filters',6,516],['breadcrumbs',6,343],['steps',12,506],['pagination',6,412],['code-container',6,664],['content-card',6,632],
+  ['tabs',6,300],['underline-tabs',6,234],['top-filters',6,516],['breadcrumbs',6,343],['steps',12,506],['pagination',6,412],['code-container',6,664],['content-card',6,632],['event-timeline',12,0],
   ['ai-conversation',4,428],['modals',6,510],['drawer',6,240],['confirmation',6,460],['table',6,724],['scroll-table',6,724],['batch-table',12,724],['table-bulk',12,1000],
   ['info-bar',6,600],['important-info-bar',12,860],['tool-entry-card',6,426],['avatar-dropdown',3,220],['personal-card',9,800],['accordion',12,672],['list',12,675],['anchor',12,584],
   ['description-list',12,1200],['settings-list',6,575],['left-label-form',12,747],['top-label-form',12,1039],
