@@ -61,7 +61,7 @@ if(!['dark','light'].includes(requestedTheme)) { try { const saved=localStorage.
 setTheme(initialTheme);
 // Keep the original SVG files and intrinsic geometry; bind their monochrome ink to Figma tokens.
 // SVG filters operate on the source alpha without replacing or redrawing any icon paths.
-const inkTokens=['button-border','button-border-hover','button-inverse-text','color-overlay-8','color-ff','icon-canvas','icon-input','text-primary','text-secondary','text-tertiary','text-disabled','bg-card-border','color-brand','yellow-text','yellow','red','red-text','green-text','red-icon','yellow-icon','green-icon','bg-switch','bg-switch-circle','bg-switch-circle-disabled','bg-tooltip-usual'];
+const inkTokens=['button-border','button-border-hover','button-inverse-text','color-overlay-8','color-ff','icon-canvas','icon-input','text-primary','text-secondary','text-tertiary','text-disabled','bg-card-border','color-brand','yellow-text','yellow','red','red-text','green','green-text','red-icon','yellow-icon','green-icon','bg-switch','bg-switch-circle','bg-switch-circle-disabled','bg-tooltip-usual'];
 const filterMarkup=inkTokens.map(token=>`<filter id="theme-${token}" color-interpolation-filters="sRGB"><feFlood flood-color="var(--${token})"/><feComposite in2="SourceGraphic" operator="in"/></filter>`).join('');
 // Normalize the alpha of exported overlay artwork before applying theme colors.
 const overlayFilters=[['menu-divider',4],['chart-axis',8]].map(([name,opacity])=>
@@ -180,6 +180,18 @@ function returnFromLogin() {
   (trigger??$('#account-menu-toggle')).focus({preventScroll:true});
 }
 
+function showThreatAnalysisView(view,sourceView,label=pageTitles[view]) {
+  const sourceItems=window.pageLayout.getBreadcrumbs(sourceView);
+  const path=sourceItems.length?sourceItems:[{label:pageTitles[sourceView]}];
+  window.pageLayout.registerView(view,{items:[
+    ...path.slice(0,-1),
+    {...path.at(-1),onSelect:()=>showContentView(sourceView)},
+    {label}
+  ]});
+  navigationViews[view]=sourceView;
+  showContentView(view);
+}
+
 function showContentView(view, item) {
   closeDrawer(false);
   closeActiveActionMenu?.();
@@ -262,7 +274,7 @@ document.addEventListener('DOMContentLoaded',()=>watchTabIndicators());
 interactive('.tab').forEach(tab=>{
   const onSelect=tab.closest('.catalogue-content-card[data-kind="grid-form"]')?selectCatalogueGridFormVariant
     :tab.closest('#confirmation')?selectConfirmationVariant
-    :tab.closest('#steps')?selectCatalogueStepsVariant
+    :tab.closest('#vertical-steps')?selectCatalogueVerticalStepsVariant
     :tab.hasAttribute('data-modal-variant')?selectModalExampleVariant
     :tab.closest('.pagination-size-switch')?selectCataloguePaginationSize:undefined;
   wireTab(tab,onSelect);

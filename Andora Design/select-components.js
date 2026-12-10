@@ -97,7 +97,7 @@ function createSelect(host,{label='下拉选择框',variant='single',options,fit
   function row(n){
     const checked=state(n),hasChildren=!!n.children;
     const expanded=branches[n.level]===n;
-    const art=multi?`<span class="choice-art select-check" aria-hidden="true">${checkboxMark(checked==='true'?'checked':checked==='mixed'?'mixed':'unchecked')}</span>`:`<span class="select-tick" aria-hidden="true">${checked==='true'?specimenAsset('8a1a0','icon-canvas'):''}</span>`;
+    const art=multi?`<span class="choice-art select-check" aria-hidden="true">${checkboxMark(checked==='true'?'checked':checked==='mixed'?'mixed':'unchecked')}</span>`:`<span class="select-tick" aria-hidden="true">${checked==='true'?specimenAsset(checkIconAsset,'icon-canvas'):''}</span>`;
     return `<div class="select-option-row${expanded?' branch-open':''}"><button type="button" class="select-option" role="${multi?'menuitemcheckbox':'menuitemradio'}" aria-checked="${checked}" data-option="${n.id}" data-child="${n.level>0}">${art}<span class="select-option-label">${escapeHTML(n.label)}</span></button>${hasChildren?`<button type="button" class="select-expand" aria-label="展开${escapeHTML(n.label)}" aria-expanded="${expanded}" data-expand="${n.id}">${specimenAsset('d616a','icon-canvas')}</button>`:''}</div>`;
   }
   const filter=nodes=>nodes.filter(n=>!query||n.label.includes(query)||n.children?.some(c=>c.label.includes(query)));

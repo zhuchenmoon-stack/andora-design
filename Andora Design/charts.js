@@ -124,6 +124,10 @@
       <header class="catalogue-card-heading"><h2 id="chart-data-cards-title">数据卡片</h2></header>
       <div class="chart-card-body data-card-specimens">${dataCards}</div>
     </section>
+    <section class="catalogue-card chart-card" id="chart-flow-card" aria-labelledby="chart-flow-card-title">
+      <header class="catalogue-card-heading"><h2 id="chart-flow-card-title">动态背景数据卡</h2></header>
+      <div class="chart-card-body" data-chart-color-fallback="141:10">${renderDataCard({title:'数据标题',titleId:'chart-flow-example-title',variant:'动态背景数据卡',node:'939:2168',className:'chart-flow-example',value:'8888.88',unit:'Hz',icon:glassIcon,detail:cardBars,flow:{glass:true}})}</div>
+    </section>
     <section class="catalogue-card chart-card" id="chart-xy-axis" aria-labelledby="chart-xy-axis-title">
       <header class="catalogue-card-heading"><h2 id="chart-xy-axis-title">X+Y 轴</h2></header>
       <div class="chart-card-body">

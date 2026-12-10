@@ -9,7 +9,7 @@ const readSource = path => readFile(new URL(path, source), 'utf8');
 const svgURL = svg => 'data:image/svg+xml;base64,' + Buffer.from(svg).toString('base64');
 
 const iconFiles = [
-  '8a1a0', 'icons/close-small', 'fields/search-leading',
+  'icons/check-large', 'icons/close-small', 'fields/search-leading',
   'fields/select-chevron-down', 'fields/select-chevron-up'
 ];
 const iconURLs = Object.fromEntries(await Promise.all(iconFiles.map(async file => [

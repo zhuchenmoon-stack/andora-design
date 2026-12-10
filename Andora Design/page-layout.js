@@ -84,6 +84,6 @@
     views.set(view,{actions,items,leading,showAiEntry,scrollHeaderWithContent});
   }
   registerView('form',{items:['数据库配置','数据库输出','新建输出'].map(label=>({label}))});
-  window.pageLayout={showView,registerView,setHeaderPinned};
+  window.pageLayout={showView,registerView,setHeaderPinned,getBreadcrumbs:view=>views.get(view)?.items??[]};
   showView(document.querySelector('.content-view:not([hidden])')?.dataset.view||'home');
 })();

@@ -92,7 +92,7 @@ function selectCatalogueGridFormVariant(tab) {
 
 function renderFormPage() {
   return `<section class="form-page" data-node-id="349:1520" aria-label="步骤表单">
-    ${renderSteps(formStepLabels,{label:'表单步骤',node:'349:2764'})}
+    ${renderSteps(formStepLabels,{label:'表单步骤'})}
     <form class="form-example" data-node-id="363:3549" aria-label="表单示例" novalidate>
       <div class="form-example-fields">${renderProjectFormFields('form','step')}</div>
       ${renderStepActions({submit:true})}

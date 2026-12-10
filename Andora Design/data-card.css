@@ -25,10 +25,10 @@
   --data-card-gradient-angle:102deg;
   --data-card-tint-radius:6px;
 }
+.ds-data-card-background--selected { --data-card-tint-radius:6px; }
 .ds-data-card-background--selected,
 .ds-risk-filter > :has(input:checked) > .ds-data-card-background {
   --data-card-gradient-inset:5px 6px 3px;
-  --data-card-tint-radius:6px;
   --data-card-surface:var(--data-card-primary);
   --data-card-stroke:var(--color-overlay-16);
 }
@@ -40,6 +40,21 @@
   content:""; position:absolute; inset:0; border:1px solid var(--data-card-stroke,var(--bg-card-border)); border-radius:inherit;
   background:var(--data-card-surface,var(--data-card)); backdrop-filter:blur(var(--data-card-blur,24px)); box-shadow:inset 0 0 12px var(--color-overlay-4);
 }
+.ds-data-card-background--flow {
+  --data-card-tint:linear-gradient(120deg,var(--flow-color-1),var(--flow-color-0),var(--flow-color-2));
+}
+.ds-data-card-background--flow andora-card-flow {
+  position:absolute; inset:var(--data-card-gradient-inset); overflow:hidden; border-radius:var(--data-card-tint-radius,inherit);
+}
+.ds-data-card-background--flow canvas { display:block; width:100%; height:100%; }
+.ds-data-card--flow-glass { border-radius:var(--radius-control); }
+.ds-data-card--flow-glass > .ds-data-card-background {
+  --data-card-gradient-inset:6% 1.56% 4% 2.81%;
+  --data-card-surface:var(--data-card-64);
+  --data-card-stroke:var(--card-border);
+  --data-card-blur:23.5px;
+}
+.ds-data-card--flow-glass > .ds-data-card-background::after { box-shadow:inset 0 1px 5px var(--ff-overlay-16); }
 /* Only the gradient layer of the AI dialogs breathes. */
 @property --ai-dialog-glow-start {
   syntax:"<color>";

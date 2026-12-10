@@ -39,6 +39,28 @@ function renderConversationReview(id) {
   </section>`;
 }
 
+// Sent attachments sit above the text bubble: images as thumbnails, other files as name cards.
+function formatAttachmentSize(bytes) {
+  if(!Number.isFinite(bytes))return '';
+  if(bytes<1024)return `${bytes} B`;
+  if(bytes<1024*1024)return `${(bytes/1024).toFixed(1)} KB`;
+  return `${(bytes/1024/1024).toFixed(1)} MB`;
+}
+function renderMessageAttachments(list=[]) {
+  if(!list?.length)return '';
+  const images=list.filter(item=>item.type?.startsWith('image/')&&item.url);
+  const files=list.filter(item=>!images.includes(item));
+  const imageMarkup=images.length?`<div class="ds-ai-message-images" data-count="${Math.min(images.length,3)}">${images.map(item=>`<figure class="ds-ai-message-image"><img src="${escapeHTML(item.url)}" alt="${escapeHTML(item.name)}" loading="lazy"></figure>`).join('')}</div>`:'';
+  const fileMarkup=files.map(item=>{
+    const ext=(item.name.split('.').pop()||'').slice(0,4).toUpperCase();
+    const size=formatAttachmentSize(item.size);
+    return `<div class="ds-ai-message-file" title="${escapeHTML(item.name)}">
+      <span class="ds-ai-message-file-icon" aria-hidden="true">${specimenAsset('ai-conversation/e85f0','text-secondary')}</span>
+      <span class="ds-ai-message-file-meta"><span class="ds-ai-message-file-name">${escapeHTML(item.name)}</span><span class="ds-ai-message-file-detail">${[ext,size].filter(Boolean).join(' · ')}</span></span>
+    </div>`;
+  }).join('');
+  return `<div class="ds-ai-message-attachments" role="group" aria-label="已发送附件 ${list.length} 个">${imageMarkup}${fileMarkup}</div>`;
+}
 function renderAiConversation(id,{resultsHeader=false}={}) {
   const title='<strong>你的日志分析助手</strong>';
   const header=resultsHeader
@@ -143,7 +165,7 @@ function wireAiConversation(root,{onSubmit,onNew,onResult,previewScrollbar=false
     document.getElementById(`select-popup-${selectId}`).classList.add('ds-ai-review-menu');
     return control;
   });
-  let items=[],files=[],busy=false,composing=false,selected=-1,pending=null,previewLatestTurn=false;
+  let items=[],files=[],pendingFiles=[],busy=false,composing=false,selected=-1,pending=null,previewLatestTurn=false;
   let parseTimer,uploadTimer;
 
   function syncScrollbarExample() {
@@ -206,7 +228,7 @@ function wireAiConversation(root,{onSubmit,onNew,onResult,previewScrollbar=false
       const uploading=file.progress!==undefined;
       const icon=specimenAsset(file.type.startsWith('image/')?'ai-conversation/cb796':'ai-conversation/e85f0','text-secondary');
       const progress=uploading?`<span class="ds-ai-attachment-progress" role="progressbar" aria-label="正在上传 ${name}" aria-valuenow="${file.progress}" style="--attachment-progress:${file.progress}%">${file.progress}%</span>`:'';
-      const remove=conversationButton(`${uploading?'取消上传':'移除'} ${name}`,`remove-${index}`,{type:'icon-button inline-icon-button',icon:'ai-conversation/a4841',small:false,tooltip:uploading});
+      const remove=conversationButton(`${uploading?'取消上传':'移除'} ${name}`,`remove-${index}`,{type:'icon-button inline-icon-button',icon:closeIconAssets.large,small:false,tooltip:uploading});
       return `<span class="ds-ai-attachment">
         <button type="button" class="ds-ai-attachment-name" data-preview="${index}" title="${name}"${uploading?' disabled':''}>${icon}<span>${name}</span></button>
         ${progress}${remove}
@@ -271,8 +293,8 @@ function wireAiConversation(root,{onSubmit,onNew,onResult,previewScrollbar=false
     const markup=visibleMessages.map((message,index)=>{
       const isUser=message.role==='user';
       const tools=messageTools(message,index,today);
-      const text=`<div class="ds-ai-message-text">${escapeHTML(message.text)}</div>`;
-      if(isUser)return `<article class="ds-ai-message is-user">${text}${tools}</article>`;
+      const text=message.text?`<div class="ds-ai-message-text">${escapeHTML(message.text)}</div>`:'';
+      if(isUser)return `<article class="ds-ai-message is-user">${renderMessageAttachments(message.attachments)}${text}${tools}</article>`;
 
       const status=message.status?renderAiStatus(message.status):'';
       const result=message.result?renderAiAnalysisCard(message.result,{index,selected:selected===index,unavailable:busy}):'';
@@ -297,7 +319,11 @@ function wireAiConversation(root,{onSubmit,onNew,onResult,previewScrollbar=false
     if(!question||busy||pending)return;
     hidePreview();
     closeActiveSelect();
-    pending={role:'user',text:question,time:new Date()};
+    // Attachments go out with the question before parsing starts; the composer is emptied right away.
+    pendingFiles=files;
+    pending={role:'user',text:question,time:new Date(),attachments:files.map(({file,name,type,url})=>({file,name,type,url,size:file?.size}))};
+    files=[];
+    renderAttachments();
     reviewTime.setValue(timeExampleRange());
     reviewSelects.forEach((select,index)=>select.setValue(conversationReviewFields[index].options[0]));
     input.value='';
@@ -323,6 +349,9 @@ function wireAiConversation(root,{onSubmit,onNew,onResult,previewScrollbar=false
   function cancelReview() {
     if(!pending)return;
     input.value=pending.text;
+    // Cancel puts the attachments back into the composer.
+    files=pendingFiles;pendingFiles=[];
+    renderAttachments();
     closeReview();
     input.focus();
   }
@@ -330,9 +359,10 @@ function wireAiConversation(root,{onSubmit,onNew,onResult,previewScrollbar=false
     if(!pending||reviewOverlay.hidden)return;
     const question=pending.text;
     const [source,region,metric]=reviewSelects.map(select=>select.getValue());
-    const detail={model:model.getValue(),attachments:files.map(({file,name,type})=>({file,name,type})),review:{time:reviewTime.getValue(),source,region,metric}};
+    const detail={model:model.getValue(),attachments:pending.attachments||[],review:{time:reviewTime.getValue(),source,region,metric}};
+    // Sent images keep their preview URL for the message, so they are not revoked here.
+    pendingFiles=[];
     closeReview();
-    clearAttachments();
     input.focus();
     onSubmit?.(question,detail);
   }
@@ -451,20 +481,20 @@ function wireAiConversation(root,{onSubmit,onNew,onResult,previewScrollbar=false
 }
 
 function renderAiConversationExample() {
-  return `<div class="ds-ai-example-conversation">${renderAiConversation('ai-conversation-example')}</div>`;
+  return `<div class="ds-ai-example-conversation">${renderAiConversation('ai-conversation-example',{resultsHeader:true})}</div>`;
 }
 function wireAiConversationExample() {
   const root=document.getElementById('ai-conversation-example');
   const sampleTime=timeDay(new Date());
   sampleTime.setDate(sampleTime.getDate()-1);
   sampleTime.setHours(9,14);
-  let items=[{role:'user',time:sampleTime,text:'这里是对话内容'.repeat(10)+'这里'},{role:'assistant',time:sampleTime,text:'这里是输出的内容'.repeat(11),status:'正在生成数据看板',result:{service:'Payment',total:'1876'}}];
+  let items=[{role:'user',time:sampleTime,text:'这里是对话内容'.repeat(10)+'这里'},{role:'assistant',time:sampleTime,text:'这里是输出的内容'.repeat(11),status:'已生成结果',result:{service:'Payment',total:'1876'}}];
   const controller=wireAiConversation(root,{
     previewScrollbar:true,
     onNew(){items=[];controller.setMessages(items);controller.focus();},
     onSubmit(text,detail){
       const time=new Date();
-      items.push({role:'user',text,time},{role:'assistant',time,text:detail.attachments.length?'附件已添加到本地演示对话。接入服务后可进行内容分析。':'这是组件交互演示，可以继续输入问题。'});
+      items.push({role:'user',text,time,attachments:detail.attachments},{role:'assistant',time,text:detail.attachments.length?'附件已添加到本地演示对话。接入服务后可进行内容分析。':'这是组件交互演示，可以继续输入问题。'});
       controller.setMessages(items);
     }
   });

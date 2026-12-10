@@ -2,9 +2,11 @@
 
 const notificationVariants={
   normal:{icon:'time-notifications/notice-default',ink:'color-brand',node:'542:2838'},
-  success:{icon:'icons/solid-success',ink:'green-icon',node:'542:2852'},
-  warning:{icon:'icons/solid-warning',ink:'yellow-icon',node:'542:2859'},
-  error:{icon:'icons/solid-error',ink:'red-icon',node:'542:2866'}
+  success:{icon:checkIconAsset,ink:'color-ff',node:'542:2852'},
+  warning:{icon:'icons/solid-warning',ink:'yellow',node:'542:2859'},
+  error:{icon:'icons/solid-error',ink:'red',node:'542:2866'},
+  loading:{icon:'icons/d51df',ink:'color-brand',node:'946:3378',pinned:true,spinning:true},
+  loaded:{icon:checkIconAsset,ink:'color-ff',node:'946:3385',pinned:true}
 };
 const notificationExamples=[
   ['normal','这是一条普通通知','542:2838'],
@@ -12,68 +14,204 @@ const notificationExamples=[
   ['normal','这是一条换行通知'.repeat(5),'542:2845'],
   ['warning','这是一条警告通知','542:2859'],
   ['error','这是一条错误通知','542:2866'],
-  ['error','这是一条错误通知'.repeat(3),'581:1930']
+  ['error','这是一条错误通知'.repeat(3),'581:1930'],
+  ['loading','正在加载中','946:3378'],
+  ['loaded','加载成功','946:3385']
 ];
 function notificationMarkup(message,{tone='normal',node}={}) {
   if(!Object.hasOwn(notificationVariants,tone))tone='normal';
-  const variant=notificationVariants[tone],colored=tone!=='normal';
-  const icon=specimenAsset(variant.icon,variant.ink);
-  const background=colored?'<span class="ds-data-card-background ds-data-card-background--selected" aria-hidden="true"></span>':'';
-  return `<div class="ds-notification" data-tone="${tone}" data-node-id="${node||variant.node}">${background}<span class="ds-notification-icon">${icon}</span><p>${escapeHTML(message)}</p></div>`;
+  const variant=notificationVariants[tone];
+  const icon=specimenAsset(variant.icon,variant.ink,variant.spinning?'ds-loading-icon':'');
+  return `<div class="ds-notification" data-tone="${tone}" data-node-id="${node||variant.node}"><span class="ds-notification-icon">${icon}</span><p>${escapeHTML(message)}</p></div>`;
 }
 function renderNotificationExamples() {
   return `<div class="notification-examples">${notificationExamples.map(([tone,message,node],index)=>`<button type="button" data-notification-example="${index}" aria-label="预览${message}">${notificationMarkup(message,{tone,node})}</button>`).join('')}</div>`;
 }
 window.dsNotifications=(()=>{
-  let stack;
-  const maxVisible=5;
-  const removeImmediately=new WeakMap();
-  const motionDuration=element=>Math.max(0,...getComputedStyle(element).transitionDuration.split(',').map(value=>parseFloat(value)*(value.trim().endsWith('ms')?1:1000)));
-  function removeSlot(slot) {
-    if(!slot.isConnected)return;
-    const siblings=[...stack.children].filter(child=>child!==slot),tops=new Map(siblings.map(child=>[child,child.getBoundingClientRect().top]));
-    siblings.forEach(child=>child.getAnimations().forEach(animation=>animation.cancel()));
-    slot.remove();
-    for(const sibling of siblings){
-      const delta=tops.get(sibling)-sibling.getBoundingClientRect().top,duration=motionDuration(sibling.firstElementChild);
-      if(delta&&duration)sibling.animate([{transform:`translateY(${delta}px)`},{transform:'translateY(0)'}],{duration,easing:getComputedStyle(sibling).getPropertyValue('--motion-ease-standard').trim()||'ease'});
+  let stack,pinned,pointerLeaveTimer,front,frontWidth;
+  const maxVisible=3;
+  const entries=new Map();
+  const interactions=new Set();
+  const moves=new WeakMap();
+  // Exit and stack adjustments use the standard timing independently of the longer entrance.
+  const motionDuration=element=>{
+    const value=getComputedStyle(element).getPropertyValue('--motion-duration-standard').trim();
+    return parseFloat(value)*(value.endsWith('ms')?1:1000)||0;
+  };
+  function fadePrevious(layer,slot) {
+    const notice=slot?.firstElementChild.firstElementChild;
+    if(!notice)return;
+    const style=getComputedStyle(notice);
+    const opacity=Number(style.opacity);
+    const duration=motionDuration(notice);
+    if(!opacity||!duration)return;
+
+    // Keep a presentation-only snapshot at the old card's position while its live row folds.
+    const {top,width}=notice.getBoundingClientRect();
+    const snapshot=notice.cloneNode(true);
+    snapshot.classList.add('ds-notification-handoff');
+    snapshot.removeAttribute('data-state');
+    snapshot.removeAttribute('role');
+    snapshot.removeAttribute('aria-atomic');
+    snapshot.setAttribute('aria-hidden','true');
+    snapshot.style.top=`${top}px`;
+    snapshot.style.width=`${width}px`;
+    snapshot.style.zIndex=getComputedStyle(layer).zIndex;
+    layer.before(snapshot);
+    const easing=style.getPropertyValue('--motion-ease-standard').trim();
+    for(const content of snapshot.children){
+      content.animate([{opacity:1},{opacity:0}],{duration:duration/2,easing,fill:'both'});
+    }
+    const animation=snapshot.animate([
+      {opacity,transform:'translateY(0) scale(1)'},
+      {opacity:0,transform:'translateY(4px) scale(.96)'}
+    ],{duration,easing,fill:'both'});
+    animation.finished.then(()=>snapshot.remove(),()=>snapshot.remove());
+  }
+  const foldResize=new ResizeObserver(([{target}])=>{
+    if(target!==front)return;
+    const width=target.offsetWidth;
+    const previous=frontWidth;
+    frontWidth=width;
+    if(!previous||previous===width||entries.size<2||stack.hasAttribute('data-expanded'))return;
+    const duration=motionDuration(front.querySelector('.ds-notification'));
+    if(!duration)return;
+    const easing=getComputedStyle(front).getPropertyValue('--motion-ease-enter').trim();
+    for(const edge of front.querySelectorAll('.ds-notification-edge')){
+      const scale=Math.max(.1,1-24/edge.offsetWidth);
+      moves.get(edge)?.cancel();
+      moves.set(edge,edge.animate([{transform:`scaleX(${scale})`},{transform:'scaleX(1)'}],{duration,easing}));
+    }
+  });
+  function updateLayout(change) {
+    // Preserve the on-screen position of surviving cards while their grid rows change.
+    const expanded=stack.hasAttribute('data-expanded');
+    const previous=expanded?Array.from(stack.children,slot=>[slot,slot.getBoundingClientRect().top]):[];
+    stack.setAttribute('data-reflow','');
+    change();
+    updateStack();
+    for(const [slot,top] of previous) {
+      moves.get(slot)?.cancel();
+      if(!slot.isConnected)continue;
+      const distance=top-slot.getBoundingClientRect().top;
+      const notice=slot.querySelector('.ds-notification');
+      const duration=motionDuration(notice);
+      if(distance&&duration){
+        const easing=getComputedStyle(notice).getPropertyValue('--motion-ease-enter').trim();
+        moves.set(slot,slot.animate([{transform:`translateY(${distance}px)`},{transform:'translateY(0)'}],{duration,easing}));
+      }
+    }
+    // Commit the new row sizes before enabling the separate fold/unfold transition again.
+    stack.getBoundingClientRect();
+    stack.removeAttribute('data-reflow');
+  }
+  function setInteraction(reason,active) {
+    const wasExpanded=interactions.size>0;
+    if(active)interactions.add(reason);
+    else interactions.delete(reason);
+    const expanded=interactions.size>0;
+    if(expanded===wasExpanded)return;
+    stack.toggleAttribute('data-expanded',expanded);
+    for(const entry of entries.values()) {
+      if(expanded)entry.pause();
+      else entry.resume();
     }
   }
-  function show(message,{tone='normal',duration=4000}={}) {
-    if(!stack){stack=document.createElement('div');stack.className='ds-notification-stack';stack.setAttribute('aria-label','通知');document.body.append(stack);}
-    const holder=document.createElement('div');holder.className='ds-notification-slot';holder.innerHTML=notificationMarkup(message,{tone});
-    const notice=holder.firstElementChild;
+  function setupStack() {
+    stack=document.createElement('div');
+    stack.className='ds-notification-stack';
+    stack.setAttribute('role','region');
+    stack.setAttribute('aria-label','通知');
+    stack.addEventListener('pointerenter',event=>{
+      if(event.pointerType==='touch')return;
+      clearTimeout(pointerLeaveTimer);
+      setInteraction('pointer',true);
+    });
+    stack.addEventListener('pointerleave',()=>{
+      if(!interactions.has('pointer'))return;
+      clearTimeout(pointerLeaveTimer);
+      pointerLeaveTimer=setTimeout(()=>setInteraction('pointer',false),100);
+    });
+    stack.addEventListener('focusin',()=>setInteraction('focus',stack.matches(':focus-visible')));
+    stack.addEventListener('focusout',()=>setInteraction('focus',false));
+    stack.addEventListener('pointerup',event=>{
+      if(event.pointerType==='touch'&&entries.size>1)setInteraction('touch',!interactions.has('touch'));
+    });
+    document.addEventListener('pointerdown',event=>{
+      if(!stack.contains(event.target))setInteraction('touch',false);
+    });
+    document.body.append(stack);
+  }
+  function updateStack() {
+    if(entries.size>1)stack.tabIndex=0;
+    else stack.removeAttribute('tabindex');
+    const next=stack.firstElementChild;
+    if(front!==next){
+      foldResize.disconnect();
+      front=next;
+      if(front)foldResize.observe(front,{box:'border-box'});
+      else frontWidth=undefined;
+    }
+    if(!entries.size){
+      clearTimeout(pointerLeaveTimer);
+      interactions.clear();
+      stack.removeAttribute('data-expanded');
+    }
+  }
+  function show(message,{tone='normal',duration=tone==='loading'?0:4000}={}) {
+    const isPinned=Object.hasOwn(notificationVariants,tone)&&notificationVariants[tone].pinned;
+    if(!isPinned&&!stack)setupStack();
+    const holder=document.createElement('div');
+    holder.className=isPinned?'ds-notification-pinned':'ds-notification-slot';
+    holder.innerHTML=`<div class="ds-notification-clip">${notificationMarkup(message,{tone})}</div>${isPinned?'':'<span class="ds-notification-edge" aria-hidden="true"></span><span class="ds-notification-edge" aria-hidden="true"></span>'}`;
+    const notice=holder.firstElementChild.firstElementChild;
     notice.setAttribute('role',tone==='error'?'alert':'status');
     notice.setAttribute('aria-atomic','true');
     let timer,exitTimer,started,remaining=duration,closing=false;
-    const paused=new Set();
     const finish=()=>{
       closing=true;
       clearTimeout(timer);
       clearTimeout(exitTimer);
-      removeSlot(holder);
+      moves.get(holder)?.cancel();
+      entries.delete(holder);
+      if(pinned===entry)pinned=undefined;
+      holder.remove();
     };
     const close=()=>{
       if(closing)return;closing=true;clearTimeout(timer);notice.inert=true;notice.setAttribute('aria-hidden','true');notice.dataset.state='leaving';
       const duration=motionDuration(notice);
-      if(!duration){finish();return;}
-      notice.addEventListener('transitionend',event=>{if(event.target===notice&&event.propertyName==='transform')finish();});
+      const remove=isPinned?finish:()=>updateLayout(finish);
+      if(!duration){remove();return;}
+      notice.addEventListener('transitionend',event=>{if(event.target===notice&&event.propertyName==='transform')remove();});
       // Keep its slot until the exit finishes, including when a background tab skips transition events.
-      exitTimer=setTimeout(finish,duration+50);
+      exitTimer=setTimeout(remove,duration+50);
     };
-    const resume=reason=>{
-      paused.delete(reason);if(closing||paused.size)return;
-      clearTimeout(timer);if(remaining>0){started=Date.now();timer=setTimeout(close,remaining);}
+    const resume=()=>{
+      if(closing||(!isPinned&&interactions.size)||remaining<=0||started!==undefined)return;
+      started=Date.now();
+      timer=setTimeout(close,remaining);
     };
-    const pause=reason=>{
-      if(closing)return;paused.add(reason);clearTimeout(timer);
+    const pause=()=>{
+      clearTimeout(timer);
       if(started!==undefined){remaining=Math.max(1,remaining-(Date.now()-started));started=undefined;}
     };
-    notice.addEventListener('pointerenter',()=>pause('pointer'));notice.addEventListener('pointerleave',()=>resume('pointer'));
-    notice.addEventListener('focusin',()=>pause('focus'));notice.addEventListener('focusout',()=>resume('focus'));
-    removeImmediately.set(holder,finish);
-    if(stack.childElementCount>=maxVisible)removeImmediately.get(stack.firstElementChild)();
-    notice.dataset.state='entering';stack.append(holder);
+    const entry={holder,finish,pause,resume};
+    notice.dataset.state='entering';
+    if(isPinned){
+      if(pinned)fadePrevious(pinned.holder,pinned.holder);
+      pinned?.finish();
+      pinned=entry;
+      notice.addEventListener('pointerenter',pause);
+      notice.addEventListener('pointerleave',resume);
+      document.body.append(holder);
+    }else{
+      if(!stack.hasAttribute('data-expanded'))fadePrevious(stack,stack.firstElementChild);
+      updateLayout(()=>{
+        if(entries.size>=maxVisible)entries.get(stack.lastElementChild).finish();
+        entries.set(holder,entry);
+        stack.prepend(holder);
+      });
+    }
     // Resolve the starting style before transitioning to the resting position.
     getComputedStyle(notice).transform;notice.dataset.state='visible';
     resume();return {element:notice,close};
@@ -144,7 +282,7 @@ window.dsTimePicker=(()=>{
       }
     }
     function syncPresets() {
-      host.querySelectorAll('[data-preset]').forEach(button=>{const active=button.dataset.preset===draft.preset;button.setAttribute('aria-pressed',String(active));button.querySelector('img').src=`assets/time-notifications/${active?'8a1a0':'144ed'}.svg`;});
+      host.querySelectorAll('[data-preset]').forEach(button=>{const active=button.dataset.preset===draft.preset;button.setAttribute('aria-pressed',String(active));button.querySelector('img').src=catalogueAssetURL(active?checkIconAsset:'time-notifications/144ed');});
     }
     function paintRange() {
       const start=draft.preset||!draft.start?null:timeDay(draft.start).getTime();
@@ -251,7 +389,8 @@ window.dsTimePicker=(()=>{
       const action=event.target.closest('[data-time-action]')?.dataset.timeAction;
       if(action==='confirm')apply();if(action==='cancel'){reset();close(true);}
     });
-    days.addEventListener('pointerover',event=>{const day=event.target.closest('[data-date]');if(rangePending&&day&&!day.disabled){hoverDay=Number(day.dataset.stamp);paintRange();}});
+    // Preview the range only while the pointer is on an enabled date; gaps between dates clear it.
+    days.addEventListener('pointerover',event=>{if(!rangePending)return;const day=event.target.closest('[data-date]');const next=day&&!day.disabled?Number(day.dataset.stamp):null;if(next!==hoverDay){hoverDay=next;paintRange();}});
     days.addEventListener('pointerleave',()=>{hoverDay=null;paintRange();});
     host.addEventListener('focusin',event=>{
       const input=event.target.closest('input');if(input)input.select();
@@ -348,5 +487,17 @@ window.dsTimePicker=(()=>{
 
 document.addEventListener('DOMContentLoaded',()=>{
   window.dsTimePicker.init();
-  document.querySelectorAll('[data-notification-example]').forEach(button=>button.addEventListener('click',()=>{const [tone,message]=notificationExamples[Number(button.dataset.notificationExample)];window.dsNotifications.show(message,{tone});}));
+  document.querySelectorAll('[data-notification-example]').forEach(button=>button.addEventListener('click',()=>{
+    const [tone,message]=notificationExamples[Number(button.dataset.notificationExample)];
+    const preview=window.dsNotifications.show(message,{tone});
+    if(tone==='loading')setTimeout(()=>{
+      if(preview.element.isConnected&&preview.element.dataset.state==='visible')window.dsNotifications.show('加载成功',{tone:'loaded'});
+    },1600);
+  }));
+  document.querySelector('.notification-stack-preview')?.addEventListener('click',()=>{
+    for(const index of [0,1,3]){
+      const [tone,message]=notificationExamples[index];
+      window.dsNotifications.show(message,{tone,duration:8000});
+    }
+  });
 });

@@ -613,6 +613,13 @@
     ]
   },
   {
+    "name": "勾选-大",
+    "nodeId": "897:775",
+    "assets": [
+      "assets/icons/check-large.svg"
+    ]
+  },
+  {
     "name": "关闭-小",
     "nodeId": "548:694",
     "assets": [

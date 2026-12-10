@@ -8,9 +8,9 @@
 }
 .ai-results-conversation-slot {
   /* Reserve room above the card for the owl inside the horizontal scroll area. */
-  min-width:0; position:sticky; top:calc(var(--ai-results-top) - var(--ai-owl-overhang));
-  padding-top:var(--ai-owl-overhang); margin-top:calc(-1 * var(--ai-owl-overhang));
-  height:calc(min(772px,var(--ai-results-height)) + var(--ai-owl-overhang));
+  min-width:0; position:sticky; top:calc(var(--ai-results-top) + var(--space-8) - var(--ai-owl-overhang));
+  padding-top:var(--ai-owl-overhang); margin-top:calc(var(--space-8) - var(--ai-owl-overhang));
+  height:calc(min(772px,var(--ai-results-height) - var(--space-8)) + var(--ai-owl-overhang));
 }
 .ai-results-conversation-slot > .ds-ai-conversation { overflow:visible; }
 /* Keep the owl above the follow-up review overlay. */

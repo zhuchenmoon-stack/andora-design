@@ -32,7 +32,7 @@
   const paletteTabs=renderTopFilters(modes,{label:'图表颜色模式',tabPanel:'chart-colors-palettes',node:'451:3200'});
   const defaultButtonMarkup=catalogueButton({
     id:'chart-color-default',title:'已设为默认',label:'已设为默认',
-    type:'chart-colors-default inverse left-icon',icon:'icons/dcdb7',ink:'button-inverse-text'
+    type:'chart-colors-default inverse left-icon',icon:checkIconAsset,ink:'button-inverse-text'
   },false,false,{demo:false,labelSlot:true});
   const colorScales=[...groups].map(([name,colors])=>{
     colors.sort((a,b)=>a.level-b.level);

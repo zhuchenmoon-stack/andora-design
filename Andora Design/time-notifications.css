@@ -1,51 +1,87 @@
 /* Figma 542:2837, 300:729 and 300:1037. Shared by the gallery and application. */
-.ds-notification, .ds-notification-slot, .notification-examples { width:284px; max-width:100%; }
 .ds-notification {
-  box-sizing:border-box; display:flex; align-items:flex-start; gap:var(--space-8); min-height:40px;
-  padding:var(--space-8) var(--space-12); border:1px solid var(--color-overlay-16);
-  border-radius:var(--radius-control); background:var(--bg-dropdown); color:var(--text-primary);
-  backdrop-filter:blur(6px); box-shadow:var(--shadow-modal); text-align:left;
+  box-sizing:border-box; display:flex; align-items:flex-start; gap:var(--space-8);
+  width:max-content; max-width:min(360px,100%); min-height:40px;
+  padding:var(--space-8) var(--space-12); border:1px solid var(--color-overlay-8);
+  border-radius:var(--radius-control); background:var(--bg-message); color:var(--text-primary);
+  backdrop-filter:blur(12px); box-shadow:var(--shadow-message); text-align:left;
 }
 .ds-notification p { flex:1; min-width:0; margin:0; font:var(--font-weight-regular) var(--font-size-14)/var(--line-height-22) var(--font-family-ui); overflow-wrap:anywhere; }
-.ds-notification:is([data-tone="success"],[data-tone="warning"],[data-tone="error"]) {
-  --data-card-blur:12px;
-  position:relative; isolation:isolate;
-  padding:calc(var(--space-8) + 1px) calc(var(--space-12) + 1px);
-  border:0; background:transparent; color:var(--color-ff); backdrop-filter:none;
-}
-.ds-notification:not([data-tone="normal"]) p { font-weight:var(--font-weight-semibold); }
-.ds-notification[data-tone="success"] { --data-card-tint:var(--green); }
-.ds-notification[data-tone="warning"] { --data-card-tint:var(--yellow); }
-.ds-notification[data-tone="error"] { --data-card-tint:var(--red); }
-/* The 275 × 35 tint scales with the 284 × 40 reference notice. */
-.ds-notification > .ds-data-card-background--selected {
-  --notice-gradient-top:5%;
-  --data-card-gradient-inset:var(--notice-gradient-top) calc(7 * 100% / 284) calc(12.5% - var(--notice-gradient-top)) calc(2 * 100% / 284);
-}
-.ds-notification[data-tone="success"] > .ds-data-card-background--selected { --notice-gradient-top:10%; }
 .ds-notification-icon { display:grid; place-items:center; flex:0 0 16px; height:var(--line-height-22); }
+.ds-notification[data-tone="success"] .ds-notification-icon::before,
+.ds-notification[data-tone="loaded"] .ds-notification-icon::before {
+  content:""; grid-area:1 / 1; width:16px; height:16px; border-radius:var(--radius-circle); background:var(--green);
+}
+.ds-notification[data-tone="success"] .ds-notification-icon img,
+.ds-notification[data-tone="loaded"] .ds-notification-icon img { grid-area:1 / 1; transform:scale(.75); }
 .ds-notification-icon img { display:block; max-width:none; }
-.ds-notification-icon img[data-ink="color-brand"] { filter:url(#theme-color-brand); }
-.ds-notification-icon img[data-ink="green-icon"] { filter:url(#theme-green-icon); }
-.ds-notification-icon img[data-ink="yellow-icon"] { filter:url(#theme-yellow-icon); }
-.ds-notification-icon img[data-ink="red-icon"] { filter:url(#theme-red-icon); }
-.ds-notification-stack {
-  --notification-stack-inset:var(--space-24);
-  position:fixed; inset:0; z-index:100; display:flex; align-items:flex-end; flex-direction:column;
-  gap:var(--space-12); overflow-x:hidden; overflow-y:auto; padding:var(--notification-stack-inset); pointer-events:none;
+.ds-notification-icon img[data-ink="green"] { filter:url(#theme-green); }
+.ds-notification-icon img[data-ink="yellow"] { filter:url(#theme-yellow); }
+.ds-notification-icon img[data-ink="red"] { filter:url(#theme-red); }
+.ds-notification-stack, .ds-notification-pinned {
+  position:fixed; inset:var(--space-16) var(--space-16) auto;
+  display:grid; justify-items:center; width:max-content;
+  max-width:min(360px,calc(100% - 2 * var(--space-16))); margin-inline:auto; pointer-events:none;
 }
-.ds-notification-slot { flex:none; }
-.ds-notification-stack .ds-notification { pointer-events:auto; transition:transform var(--motion-duration-standard) var(--motion-ease-standard); }
-.ds-notification-stack .ds-notification[data-tone="normal"] { transition-property:opacity,transform; }
-/* Keep the selected background's blur active for every frame of a colored notice's transition. */
-.ds-notification:is([data-state="entering"],[data-state="leaving"]) {
-  transform:translateX(calc(100% + var(--notification-stack-inset) + var(--space-12)));
+.ds-notification-stack { z-index:100; }
+.ds-notification-pinned { z-index:101; }
+.ds-notification-handoff {
+  position:fixed; left:50%; translate:-50% 0; transform-origin:center top; pointer-events:none;
+  max-width:min(360px,calc(100% - 2 * var(--space-16)));
 }
-.ds-notification[data-tone="normal"]:is([data-state="entering"],[data-state="leaving"]) { opacity:0; transform:translateX(33.333333%); }
-.ds-notification[data-state="visible"] { transform:translateX(0); }
-.ds-notification[data-state="leaving"] { pointer-events:none; }
-.notification-examples { display:flex; flex-direction:column; gap:20px; }
-.notification-examples > button { padding:0; text-align:left; }
+.ds-notification-pinned .ds-notification[data-state="visible"] { pointer-events:auto; }
+.ds-notification-stack:empty { display:none; }
+.ds-notification-stack:focus-visible { outline:1px solid var(--color-brand); outline-offset:4px; }
+.ds-notification-stack[data-expanded] { pointer-events:auto; }
+.ds-notification-slot {
+  position:relative; display:grid; grid-template-rows:1fr; min-width:0; max-width:100%;
+  transition: grid-template-rows var(--motion-duration-standard) var(--motion-ease-standard),
+    margin-block-start var(--motion-duration-standard) var(--motion-ease-standard);
+}
+.ds-notification-slot:first-child { pointer-events:auto; }
+.ds-notification-stack[data-reflow] > .ds-notification-slot { transition:none; }
+.ds-notification-clip {
+  min-height:0; min-width:0; transition:opacity var(--motion-duration-standard) var(--motion-ease-standard);
+}
+.ds-notification-slot:not(:first-child) { margin-block-start:var(--space-8); }
+.ds-notification-slot:not(:first-child) > .ds-notification-clip { overflow:clip; overflow-clip-margin:4px; }
+.ds-notification-stack:not([data-expanded]) > .ds-notification-slot:not(:first-child) {
+  grid-template-rows:0fr; margin-block-start:0;
+}
+.ds-notification-stack:not([data-expanded]) > .ds-notification-slot:not(:first-child) > .ds-notification-clip {
+  opacity:0; pointer-events:none;
+}
+.ds-notification-stack[data-reflow]:not([data-expanded]) > :not(:first-child) > .ds-notification-clip { transition:none; }
+/* Fade the folded edges while the older notices expand. */
+.ds-notification-edge {
+  position:absolute; inset:auto var(--space-8) -5px; height:5px;
+  border:1px solid var(--color-overlay-8); border-block-start:0;
+  border-radius:0 0 var(--radius-control) var(--radius-control);
+  background:var(--bg-message); backdrop-filter:blur(12px);
+  opacity:0; pointer-events:none;
+  transition:opacity var(--motion-duration-fast) var(--motion-ease-standard);
+}
+.ds-notification-edge:last-child { inset-inline:var(--space-16); bottom:-10px; }
+.ds-notification-stack:not([data-expanded]):has(> :nth-child(2)) > :first-child > .ds-notification-edge:not(:last-child) { opacity:1; }
+.ds-notification-stack:not([data-expanded]):has(> :nth-child(3)) > :first-child > .ds-notification-edge:last-child { opacity:.75; }
+:is(.ds-notification-stack,.ds-notification-pinned) .ds-notification {
+  transition:opacity var(--motion-duration-standard) var(--motion-ease-enter),
+    transform var(--motion-duration-standard) var(--motion-ease-enter);
+}
+.ds-notification[data-state="entering"] {
+  opacity:0; transform:translateY(calc(-1 * var(--space-12)));
+}
+.ds-notification[data-state="visible"] { transform:translateY(0); }
+@media (prefers-reduced-motion:no-preference) {
+  :is(.ds-notification-stack,.ds-notification-pinned) .ds-notification[data-state="visible"] {
+    transition:opacity 200ms linear, transform 400ms var(--motion-ease-enter);
+  }
+}
+.ds-notification[data-state="leaving"] {
+  opacity:0; transform:translateY(calc(-1 * var(--space-4))); pointer-events:none;
+}
+.notification-examples { display:flex; flex-direction:column; gap:20px; max-width:100%; }
+.notification-examples > button { padding:0; text-align:left; max-width:100%; }
 .time-trigger-examples { display:flex; flex-direction:column; align-items:flex-start; gap:20px; max-width:100%; }
 .ds-time-trigger { position:relative; display:flex; align-items:center; gap:12px; width:max-content; min-width:min(224px,100%); max-width:100%; height:32px; padding:0 4px 0 26px; border:0; border-radius:var(--radius-control); color:var(--text-primary); background:transparent; box-shadow:inset 0 0 0 1px var(--button-border); text-align:left; }
 .ds-time-trigger:hover { box-shadow:inset 0 0 0 1px var(--button-border-hover); }

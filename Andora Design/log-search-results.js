@@ -306,7 +306,6 @@ const logSearchResults=(()=>{
     statusMessage.classList.toggle('ds-loading-caption',loading);
     statusMessage.classList.toggle('ds-loading-text-sweep',loading);
     statusMessage.textContent=loading?'正在搜索中':empty?'搜索结果为空，请修改时间或重新搜索':'';
-    if(!root.hidden)window.pageLayout.setHeaderPinned(loading);
     syncBackToTop();
   }
 
@@ -343,7 +342,7 @@ const logSearchResults=(()=>{
     },100);
     searchTimer=setTimeout(()=>{
       clearSearchTimers();
-      // Keep the query controls in view when the header returns to normal scrolling.
+      // Keep the active query controls in view when loading finishes.
       if(!queryForm.hidden||timeTrigger.getAttribute('aria-expanded')==='true')workspace.scrollTop=0;
       updateRange(value,{empty});
     },searchDuration);
@@ -465,14 +464,10 @@ const logSearchResults=(()=>{
     setTimeout(()=>URL.revokeObjectURL(url),1000);
   });
 
-  const headerTemplate=document.createElement('template');
-  headerTemplate.innerHTML=renderBackButton('返回搜索',{className:'log-results-back'});
-  const back=headerTemplate.content.firstElementChild;
-  back.dataset.nodeId='483:1940';
-  back.addEventListener('click',()=>{
+  function returnToSearch() {
     showContentView('log-search',searchNavigation);
     $('#log-search-view').dispatchEvent(new CustomEvent('logsearchreturn',{detail:{query,range}}));
-  });
+  }
   new MutationObserver(()=>{
     if(!root.hidden)return;
     closeQueryEditor();
@@ -487,7 +482,10 @@ const logSearchResults=(()=>{
     openQueryEditor().value=value;
     syncQueryInput();
   }});
-  window.pageLayout.registerView(view,{leading:back,scrollHeaderWithContent:true});
+  window.pageLayout.registerView(view,{items:[
+    {label:'日志搜索',onSelect:returnToSearch},
+    {label:'搜索结果'}
+  ]});
 
   function setTab(index) {
     tabIndex=index;
@@ -514,7 +512,7 @@ const logSearchResults=(()=>{
     setSearch(value,timeRange);
     showContentView(view,searchNavigation);
     startSearch(timeRange);
-    back.focus({preventScroll:true});
+    $('#topbar-heading .ds-breadcrumbs button').focus({preventScroll:true});
   }};
 })();
 

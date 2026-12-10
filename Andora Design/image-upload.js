@@ -39,7 +39,7 @@ function renderImageUploadExamples() {
   </div>`;
 }
 
-function openImageUploadPreview(photo,trigger) {
+function openImageUploadPreview(photo,onClose) {
   const dialog=document.createElement('dialog');
   dialog.className='ds-modal-dialog ds-image-upload-dialog';
   dialog.setAttribute('aria-labelledby','image-upload-preview-title');
@@ -52,7 +52,7 @@ function openImageUploadPreview(photo,trigger) {
   });
   dialog.addEventListener('close',()=>{
     dialog.remove();
-    if(trigger.isConnected)trigger.focus({preventScroll:true});
+    onClose();
   },{once:true});
   document.body.append(dialog);
   dialog.showModal();
@@ -149,7 +149,15 @@ function wireImageUpload(root) {
   thumb.addEventListener('click',event=>{
     if(!actions.hidden&&!event.target.closest('button')&&matchMedia('(hover:none)').matches)thumb.toggleAttribute('data-actions-visible');
   });
-  zoom.addEventListener('click',()=>openImageUploadPreview(photo,zoom));
+  thumb.addEventListener('pointermove',()=>{
+    if(thumb.hasAttribute('data-preview-dismissed'))thumb.removeAttribute('data-preview-dismissed');
+  });
+  zoom.addEventListener('click',()=>openImageUploadPreview(photo,()=>{
+    thumb.removeAttribute('data-actions-visible');
+    thumb.setAttribute('data-preview-dismissed','');
+    if(trigger.isConnected)trigger.focus({preventScroll:true});
+    generalTooltip?.dismiss(zoom);
+  }));
   removeButton.addEventListener('click',async()=>{
     const source=photo.src;
     const confirmed=await openConfirmation({id:'image-upload-confirmation',title:'确认删除图片？',description:'删除后可重新上传图片。'});

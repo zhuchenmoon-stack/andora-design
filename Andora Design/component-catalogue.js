@@ -19,7 +19,7 @@ function showCopyButtonSuccess(button) {
     const {width,height}=getComputedStyle(icon);
     icon.style.width=width;
     icon.style.height=height;
-    icon.src=catalogueAssetURL('icons/dcdb7');
+    icon.src=catalogueAssetURL(checkIconAsset);
     button.setAttribute('data-copy-succeeded','');
   }
   state.timer=setTimeout(()=>{
@@ -101,7 +101,7 @@ const sections = [
   {id:'image-upload',title:'上传图片',node:'357:3036',kind:'image-upload'},
   {id:'file-upload',title:'上传文件',node:'363:3421',kind:'file-upload'},
   {id:'time-select',title:'时间选择下拉框',node:'300:729',kind:'time-select',aliases:['时间选择框']},
-  {id:'notifications',title:'右上角通知',node:'542:2837',kind:'notifications'},
+  {id:'notifications',title:'通知',node:'542:2837',kind:'notifications'},
   {id:'info-bar',title:'信息条',node:'542:3940',kind:'info-bar'},
   {id:'important-info-bar',title:'重要信息条',node:'775:4548',kind:'important-info-bar'},
   {id:'radio',title:'单选框',node:'125:629',kind:'choice'},
@@ -111,7 +111,8 @@ const sections = [
   {id:'underline-tabs',title:'描边选项卡',node:'488:2092',kind:'underline-tabs'},
   {id:'top-filters',title:'单选/多选-顶部筛选',node:'542:3254',kind:'top-filters'},
   {id:'breadcrumbs',title:'面包屑',node:'349:2737',kind:'breadcrumbs'},
-  {id:'steps',title:'步骤条',node:'698:7659',kind:'steps',variants:{default:'698:7296',failed:'701:4036'}},
+  {id:'steps',title:'步骤条',node:'962:4285',kind:'steps',variants:{default:'962:4284',description:'962:4286'}},
+  {id:'vertical-steps',title:'纵向步骤条',node:'698:7659',kind:'vertical-steps',variants:{default:'698:7296',failed:'701:4036'}},
   {id:'pagination',title:'翻页器',node:'201:418',kind:'pagination'},
   {id:'code-container',title:'SPL 语句容器',node:'175:499',kind:'code-container',aliases:['SPL语句容器','代码容器']},
   {id:'content-card',title:'内容卡片容器',node:'228:1394',kind:'content-card'},
@@ -734,28 +735,49 @@ function wireCatalogueSwitch(control) {
   });
 }
 const stepStatus={complete:'已完成',current:'进行中',pending:'待进行'};
-function renderStepIcon(state) {
-  const artwork=state==='complete'?specimenAsset('steps/64b0e','text-primary'):state==='pending'?specimenAsset('steps/3dbe3','icon-input'):'';
-  return `<span class="ds-step-icon" aria-hidden="true"${state==='current'?' hidden':''}>${artwork}</span>`;
+const stepNumberArtwork={2:'steps/horizontal-2',3:'steps/horizontal-3',4:'steps/horizontal-4'};
+function renderStepIcon(state,number) {
+  const ink=state==='current'?'text-primary':'text-secondary';
+  let artwork=String(number);
+  if(state==='complete')artwork=specimenAsset(checkIconAsset,'color-ff');
+  else if(stepNumberArtwork[number])artwork=specimenAsset(stepNumberArtwork[number],ink);
+  else if(number<=9)artwork=specimenAsset(`icons/password-${number}`,ink,'ds-step-number');
+  return `<span class="ds-step-icon" aria-hidden="true">${artwork}</span>`;
 }
-function renderSteps(labels,{label='步骤条',node='542:2353'}={}) {
-  return `<div class="ds-steps-scroll"><ol class="ds-steps" role="list" aria-label="${escapeHTML(label)}" data-node-id="${node}">${labels.map((text,index)=>{
-    const state=index===0?'current':'pending';
-    return `<li class="ds-step" data-step-index="${index}" data-state="${state}"${index===0?' aria-current="step"':''} aria-label="${escapeHTML(text)}，${stepStatus[state]}">${renderStepIcon(state)}<span class="ds-step-label">${escapeHTML(text)}</span><span class="ds-data-card-background ds-data-card-background--selected" aria-hidden="true"></span></li>`;
+function renderSteps(steps,{label='步骤条',node='962:4284',current=0}={}) {
+  return `<div class="ds-steps-scroll"><ol class="ds-steps" role="list" aria-label="${escapeHTML(label)}" data-node-id="${escapeHTML(node)}">${steps.map((step,index)=>{
+    const {title,description}=typeof step==='string'?{title:step}:step;
+    const state=index<current?'complete':index===current?'current':'pending';
+    const accessibleLabel=[title,stepStatus[state],description].filter(Boolean).join('，');
+    return `<li class="ds-step" data-step-index="${index}" data-state="${state}"${index===current?' aria-current="step"':''} aria-label="${escapeHTML(accessibleLabel)}">
+      <div class="ds-step-track" aria-hidden="true">${renderStepIcon(state,index+1)}</div>
+      <div class="ds-step-content">
+        <span class="ds-step-label">${escapeHTML(title)}</span>
+        ${description?`<span class="ds-step-description">${escapeHTML(description)}</span>`:''}
+      </div>
+    </li>`;
   }).join('')}</ol></div>`;
 }
-function renderStepActions({submit=false,demo=false}={}) {
-  const previous=catalogueButton({id:'steps-previous',title:'上一步',label:'上一步',type:'regular'},false,false,{demo});
-  const next=catalogueButton({id:'steps-next',title:'下一步',label:'下一步',type:'primary'},false,false,{demo,labelSlot:true,submit});
+function catalogueSteps(variants) {
+  const titles=['预览搜索字段','选择数据表','创建定时任务','字段映射'];
+  const described=titles.map(title=>({title,description:'可选的说明文字'}));
+  return `<div class="catalogue-horizontal-steps">
+    ${renderSteps(titles,{label:'默认步骤条',node:variants.default,current:1})}
+    ${renderSteps(described,{label:'带说明文字的步骤条',node:variants.description,current:1})}
+  </div>`;
+}
+function renderStepActions({submit=false,demo=false,small=false}={}) {
+  const previous=catalogueButton({id:'steps-previous',title:'上一步',label:'上一步',type:'regular'},false,small,{demo});
+  const next=catalogueButton({id:'steps-next',title:'下一步',label:'下一步',type:'primary'},false,small,{demo,labelSlot:true,submit});
   return `<div class="ds-steps-actions">${previous}${next}</div>`;
 }
 const verticalStepStatus={...stepStatus,failed:'处理失败'};
 const verticalStepSymbols={
-  complete:'M4.54801 8.477L6.52901 10.458C6.65544 10.5845 6.82693 10.6557 7.00581 10.6559C7.18468 10.6561 7.35632 10.5853 7.48301 10.459L11.452 6.497C11.5757 6.36989 11.6445 6.19919 11.6433 6.02181C11.6421 5.84444 11.5712 5.67464 11.4459 5.54915C11.3205 5.42366 11.1508 5.35255 10.9734 5.35122C10.796 5.34988 10.6253 5.41841 10.498 5.542L7.00601 9.027L5.50201 7.523C5.37406 7.40377 5.20482 7.33886 5.02994 7.34194C4.85507 7.34503 4.68823 7.41587 4.56455 7.53954C4.44088 7.66321 4.37004 7.83006 4.36696 8.00493C4.36387 8.1798 4.42878 8.34904 4.54801 8.477Z',
   failed:'M9.50399 5.54139C9.63058 5.41481 9.80227 5.34369 9.98129 5.34369C10.1603 5.34369 10.332 5.41481 10.4586 5.54139C10.5852 5.66798 10.6563 5.83967 10.6563 6.01869C10.6563 6.19772 10.5852 6.36941 10.4586 6.49599L8.95459 7.99999L10.4586 9.50399C10.5852 9.63058 10.6563 9.80227 10.6563 9.98129C10.6563 10.1603 10.5852 10.332 10.4586 10.4586C10.332 10.5852 10.1603 10.6563 9.98129 10.6563C9.80227 10.6563 9.63058 10.5852 9.50399 10.4586L7.99999 8.95459L6.49599 10.4586C6.36941 10.5852 6.19772 10.6563 6.01869 10.6563C5.83967 10.6563 5.66798 10.5852 5.54139 10.4586C5.41481 10.332 5.34369 10.1603 5.34369 9.98129C5.34369 9.80227 5.41481 9.63058 5.54139 9.50399L7.04539 7.99999L5.54139 6.49599C5.41481 6.36941 5.34369 6.19772 5.34369 6.01869C5.34369 5.83967 5.41481 5.66798 5.54139 5.54139C5.66798 5.41481 5.83967 5.34369 6.01869 5.34369C6.19772 5.34369 6.36941 5.41481 6.49599 5.54139L7.99999 7.04539L9.50399 5.54139Z',
   current:'M12.5 8.61225C12.3821 9.44422 12.0347 10.2269 11.4968 10.8725C10.959 11.518 10.2519 12.001 9.45484 12.2671C8.65782 12.5333 7.80242 12.5721 6.98456 12.3793C6.1667 12.1865 5.41874 11.7696 4.82457 11.1754C4.2304 10.5813 3.81352 9.8333 3.62069 9.01544C3.42786 8.19758 3.4667 7.34218 3.73286 6.54516C3.99902 5.74814 4.48197 5.04104 5.12755 4.50317C5.77312 3.96529 6.55578 3.61792 7.38775 3.5'
 };
 function renderVerticalStepMarker(state) {
+  if(state==='complete')return `<span class="ds-vertical-step-marker ds-vertical-step-marker-complete">${specimenAsset(checkIconAsset,'color-ff')}</span>`;
   if(state==='pending')return `<svg class="ds-vertical-step-marker" width="16" height="16" viewBox="0 0 16 16" fill="none">
     <circle cx="8" cy="8" r="6" fill="var(--color-overlay-12)"/>
     <circle cx="8" cy="8" r="7" stroke="var(--color-overlay-4)" stroke-width="2"/>
@@ -791,8 +813,8 @@ function renderVerticalSteps(items,{label='纵向步骤条',node='698:7296'}={})
   }).join('');
   return `<ol class="ds-vertical-steps" role="list" aria-label="${escapeHTML(label)}" data-node-id="${escapeHTML(node)}">${rows}</ol>`;
 }
-const catalogueStepPanels=['steps-default','steps-failed'];
-function catalogueSteps(variants) {
+const catalogueVerticalStepPanels=['vertical-steps-default','vertical-steps-failed'];
+function catalogueVerticalSteps(variants) {
   const completed={title:'第一步成功完成',description:'成功完成后的说明',state:'complete'};
   const pending={title:'等待处理中'};
   const failed={
@@ -806,16 +828,18 @@ function catalogueSteps(variants) {
     renderVerticalSteps([completed,failed,pending,pending,pending],{node:variants.failed})
   ];
   return examples.map((example,index)=>{
-    const id=catalogueStepPanels[index];
-    return `<div class="catalogue-step-example" id="${id}" role="tabpanel" aria-labelledby="${id}-tab"${index?' hidden':''}>${example}</div>`;
+    const id=catalogueVerticalStepPanels[index];
+    return `<div class="catalogue-vertical-step-example" id="${id}" role="tabpanel" aria-labelledby="${id}-tab"${index?' hidden':''}>${example}</div>`;
   }).join('');
 }
-function selectCatalogueStepsVariant(tab) {
+function selectCatalogueVerticalStepsVariant(tab) {
   const active=tab.getAttribute('aria-controls');
-  catalogueStepPanels.forEach(id=>{document.getElementById(id).hidden=id!==active;});
+  catalogueVerticalStepPanels.forEach(id=>{document.getElementById(id).hidden=id!==active;});
 }
-function wireSteps(container,{form,canAdvance=()=>true,onConfirm=()=>toast('步骤已确认')}={}) {
-  const root=$('.ds-steps',container),items=$$('.ds-step',root);
+function wireSteps(container,{form,canAdvance=()=>true,onConfirm=()=>toast('步骤已确认'),lastLabel='确认'}={}) {
+  // One set of actions may drive several step bars (e.g. the catalogue's default and described variants).
+  const roots=$$('.ds-steps',container),root=roots[0],items=$$('.ds-step',root);
+  const groups=roots.map(r=>$$('.ds-step',r));
   const [previous,nextButton]=$$('.ds-steps-actions > button',container);
   const nextLabel=$('[data-button-label]',nextButton);
   previous.dataset.stepsPrevious='';
@@ -825,15 +849,19 @@ function wireSteps(container,{form,canAdvance=()=>true,onConfirm=()=>toast('步�
     current=index;
     const previousHadFocus=document.activeElement===previous;
     previous.hidden=index===0;
-    nextLabel.textContent=index===items.length-1?'确认':'下一步';
+    nextLabel.textContent=index===items.length-1?lastLabel:'下一步';
     nextButton.setAttribute('aria-label',nextLabel.textContent);
     if(index===0&&previousHadFocus)nextButton.focus();
-    items.forEach((item,i)=>{
+    groups.flat().forEach(item=>{
+      const i=Number(item.dataset.stepIndex);
       const state=i<index?'complete':i===index?'current':'pending';
+      if(item.dataset.state===state)return;
       item.dataset.state=state;
       if(i===index)item.setAttribute('aria-current','step');else item.removeAttribute('aria-current');
-      item.setAttribute('aria-label',`${$('.ds-step-label',item).textContent}，${stepStatus[state]}`);
-      $('.ds-step-icon',item).outerHTML=renderStepIcon(state);
+      const title=$('.ds-step-label',item).textContent;
+      const description=$('.ds-step-description',item)?.textContent;
+      item.setAttribute('aria-label',[title,stepStatus[state],description].filter(Boolean).join('，'));
+      $('.ds-step-icon',item).outerHTML=renderStepIcon(state,i+1);
     });
     const viewport=root.parentElement,selected=items[index];
     const item=selected.getBoundingClientRect(),frame=viewport.getBoundingClientRect();
@@ -952,7 +980,10 @@ function renderCatalogueCard(s) {
     ];
     live=renderRiskFilter(options,{label:s.title,horizontal:true});
   }
-  if(s.kind==='notifications')live=renderNotificationExamples();
+  if(s.kind==='notifications'){
+    live=renderNotificationExamples();
+    actions=catalogueButton({title:'预览折叠',label:'预览折叠',type:'regular notification-stack-preview'},false,false,{demo:false,size:'small'});
+  }
   if(s.kind==='info-bar')live=renderInfoBarExamples();
   if(s.kind==='important-info-bar')live=renderImportantInfoBarExamples();
   if(s.kind==='number')live=catalogueNumber();
@@ -992,7 +1023,11 @@ function renderCatalogueCard(s) {
   if(s.kind==='breadcrumbs')live='<div class="breadcrumb-examples"><button type="button" class="button" data-breadcrumb-preview>预览页眉面包屑</button></div>';
   if(s.kind==='steps'){
     live=catalogueSteps(s.variants);
-    actions=`<div class="catalogue-header-actions">${catalogueTabs({labels:['默认','失败'],label:'步骤条状态',small:true,panels:catalogueStepPanels})}</div>`;
+    actions=`<div class="catalogue-header-actions" data-steps-header>${renderStepActions({small:true})}</div>`;
+  }
+  if(s.kind==='vertical-steps'){
+    live=catalogueVerticalSteps(s.variants);
+    actions=`<div class="catalogue-header-actions">${catalogueTabs({labels:['默认','失败'],label:'纵向步骤条状态',small:true,panels:catalogueVerticalStepPanels})}</div>`;
   }
   if(s.kind==='bottom-button-group')live=renderBottomButtonGroupExamples();
   if(s.kind==='pagination'){
@@ -1070,7 +1105,7 @@ const catalogueLayout = [
   ['dropdown',2,180],['split-button',2,192],['small-icon',2,140],['large-icon',2,140],['data-button',2,136],['tags',4,254],['icon-tags',4,380],['table-actions',2,160],['number',4,180],
   ['select',12,700],['image-upload',6,402],['file-upload',6,672],['time-select',4,330],['notifications',3,316],['input',4,280],['search',4,280],['checkbox',4,300],
   ['textarea',12,660],['verification-code',6,412],['risk-filter',6,525],['slider',6,346],['ai-result-card',4,357],['radio',4,300],['switch',2,140],['small-value',2,200],['chart-tooltip',3,242],['general-tooltip-example',3,272],['side-navigation',4,220],
-  ['tabs',6,300],['underline-tabs',6,234],['top-filters',6,516],['breadcrumbs',6,343],['steps',12,506],['pagination',6,412],['code-container',6,664],['content-card',6,632],['event-timeline',12,0],
+  ['tabs',6,300],['underline-tabs',6,234],['top-filters',6,516],['breadcrumbs',6,343],['steps',12,0],['vertical-steps',12,506],['pagination',6,412],['code-container',6,664],['content-card',6,632],['event-timeline',12,0],
   ['ai-conversation',4,428],['modals',6,510],['drawer',6,240],['confirmation',6,460],['table',6,724],['scroll-table',6,724],['batch-table',12,724],['table-bulk',12,1000],
   ['info-bar',6,600],['important-info-bar',12,860],['tool-entry-card',6,426],['avatar-dropdown',3,220],['personal-card',9,800],['accordion',12,672],['list',12,675],['anchor',12,584],
   ['description-list',12,1200],['settings-list',6,575],['left-label-form',12,747],['top-label-form',12,1039],
@@ -1152,6 +1187,8 @@ function wireComponentCatalogue() {
     $('.specimen-nav[aria-expanded]',list).dataset.selected=String(Boolean(b.closest('.subnavigation')));
   }));
   wireActionMenuExamples();
+  const stepsCard=$('#steps');
+  if(stepsCard&&$('[data-steps-header]',stepsCard))wireSteps(stepsCard,{lastLabel:'完成',onConfirm:()=>toast('步骤已完成')});
   $('#settings-list .ds-settings-list .button.caution').addEventListener('click',async()=>{
     const confirmed=await openConfirmation({variant:'icon',title:'确认删除个人数据？',description:'删除后无法恢复，请谨慎操作。'});
     if(confirmed)toast('已确认删除（示例）');

@@ -109,7 +109,7 @@ window.homeAnomalies=(() => {
         if(next!==undefined){event.preventDefault();select(next);tabs[next].focus();}
       });
     });
-    wireInfoBar(noticeBar,{onAction:()=>openThreatAiAnalysis(alert)});
+    wireInfoBar(noticeBar,{onAction:()=>openThreatAiAnalysis(alert,'home')});
   }
   return {render,init};
 })();

@@ -62,7 +62,7 @@ function threatAiButton(label,{primary=false,icon,size='small',submit=false,acti
   return action?html.replace('<button ',`<button data-threat-ai-action="${action}" `):html;
 }
 
-function openThreatAiAnalysis(record) {
+function openThreatAiAnalysis(record,sourceView) {
   const dialog=document.createElement('dialog');
   dialog.className='ds-modal-dialog threat-ai-confirmation';
   dialog.setAttribute('aria-labelledby','threat-ai-confirmation-title');
@@ -89,7 +89,7 @@ function openThreatAiAnalysis(record) {
     }
     if(!event.target.closest('[data-threat-ai-action="start"]'))return;
     dialog.close();
-    runThreatAiAnalysis(record);
+    runThreatAiAnalysis(record,sourceView);
   });
   dialog.addEventListener('close',()=>dialog.remove(),{once:true});
   document.body.append(dialog);
@@ -246,7 +246,7 @@ function formatThreatAiSearchFeedback(events,{start,end}) {
   return `${total}（${fromDate} ${clock(from)} 至 ${endDate}${clock(to)}）`;
 }
 
-function runThreatAiAnalysis(record) {
+function runThreatAiAnalysis(record,sourceView='threat-alerts') {
   const view='threat-ai-analysis';
   const root=document.getElementById(`${view}-view`);
   const workspace=root.closest('.workspace');
@@ -1135,7 +1135,7 @@ function runThreatAiAnalysis(record) {
 
   renderScope();
   drawSteps();
-  showContentView(view);
+  showThreatAnalysisView(view,sourceView);
   timerObserver.observe(root,{attributes:true,attributeFilter:['hidden']});
   selectPanel('scope',{focus:true});
   runChecks(scopeChecks,threatAiScopeDuration,()=>{

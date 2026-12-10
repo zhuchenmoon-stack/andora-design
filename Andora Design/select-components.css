@@ -44,7 +44,7 @@
 [data-select-popup].is-multiple .select-option{padding-left:8px}
 .select-tick{display:flex;align-items:center;justify-content:center;width:16px;height:16px;flex:0 0 16px}
 .select-tick img,.select-expand img{width:16px;height:16px}
-.select-check img{display:block}
+.select-check img,.select-check .choice-check-mark{display:block}
 .select-option-row:hover .select-check .choice-box{border-color:var(--button-border-hover)}
 .select-expand{position:absolute;right:4px;top:8px;width:16px;height:16px;display:flex;align-items:center;justify-content:center}
 .select-expand img{transform:rotate(-90deg)}

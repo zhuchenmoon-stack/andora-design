@@ -72,7 +72,7 @@
 
 接入时复用 [`page-layout.css`](page-layout.css) 和 [`page-layout.js`](page-layout.js) 的样式与滚动逻辑。按 [`index.html`](index.html) 保留 `.app-shell > .workspace > .page-header` 的结构及滚动条节点，加载 `breadcrumbs.js`、`vertical-scrollbar.js` 后再加载 `page-layout.js`。通过 `pageLayout.registerView()` 注册一级页眉的面包屑和页面操作。有专用二级页眉的页面使用 `leading` 配置。使用 `pageLayout.showView()` 初始化或切换视图。迁移到其他框架时，按相同的工作区滚动方向、页眉偏移和可见状态联动描边与阴影。
 
-日志搜索结果等使用 `scrollHeaderWithContent: true` 的页面，二级页眉随内容一起滚动，回到页眉所在位置时才重新进入视野。工作区滚离顶部后，阴影由一级页眉承接。
+配置 `scrollHeaderWithContent: true` 的页面，二级页眉随内容一起滚动，回到页眉所在位置时才重新进入视野。工作区滚离顶部后，阴影由一级页眉承接。
 
 ## 交付前检查
 

@@ -219,9 +219,9 @@
         },
         {
           "name": "--shadow-message",
-          "value": "0 0 4px var(--modal-shadow)",
+          "value": "0 0 2px var(--modal-shadow)",
           "label": "全局提示",
-          "use": "短时全局反馈，统一使用 4px 阴影。"
+          "use": "短时全局反馈，使用 2px 投影模糊半径。"
         },
         {
           "name": "--shadow-tab-border",

@@ -35,7 +35,7 @@
 }
 .ds-image-upload-thumb:is(:focus-within,[data-actions-visible]) .ds-image-upload-actions { opacity:1; pointer-events:auto; }
 @media (hover:hover) {
-  .ds-image-upload-thumb:hover .ds-image-upload-actions { opacity:1; pointer-events:auto; }
+  .ds-image-upload-thumb:hover:not([data-preview-dismissed]) .ds-image-upload-actions { opacity:1; pointer-events:auto; }
 }
 .ds-image-upload-actions .icon-button:not(:disabled):is(:hover,:focus-visible) { background:var(--ff-overlay-12); }
 .ds-image-upload-actions .icon-button:not(:disabled):is(:hover,:focus-visible) img[data-ink] { filter:url(#theme-color-ff); }

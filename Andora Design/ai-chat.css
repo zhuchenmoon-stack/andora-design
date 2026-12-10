@@ -3,7 +3,7 @@
   width:640px;
 }
 .ai-chat-dialog:modal {
-  --dialog-top:max(var(--space-16),calc(50dvh - 325px - var(--ai-chat-avatar-size)));
+  --dialog-top:calc(var(--space-16) + max(var(--space-16),50dvh - 325px - var(--ai-chat-avatar-size)));
   inset-inline-start:min(var(--space-8),max(0px,calc(100vw - 672px)));
 }
 .ai-chat-dialog::backdrop { background:var(--color-overlay-bg2); }

@@ -9,6 +9,10 @@
 }
 .threat-search > :is(.catalogue-field,.ds-select) { width:100%; min-width:0; }
 .threat-table { position:relative; display:flex; flex:1; min-block-size:120px; }
+.threat-results:has(> .threat-pagination[hidden]) > .threat-table {
+  flex:0 1 auto;
+  min-block-size:80px;
+}
 .threat-table .ds-table-frame { display:flex; flex-direction:column; max-width:none; }
 .threat-table .ds-table-viewport {
   flex:1; min-block-size:0; overscroll-behavior-y:contain;

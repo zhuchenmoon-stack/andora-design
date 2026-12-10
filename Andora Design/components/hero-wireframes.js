@@ -8,7 +8,7 @@ const renderHeroWireframes = (()=>{
   const P=(i,x,y,w,h,o={})=>`<div class="lp-ghost-piece ${o.cls||''}" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;--i:${i};--dx:${o.dx||0}px;--dy:${o.dy||0}px;${o.style||''}">${o.inner||''}</div>`;
   const R=n=>`border-radius:${n}px`;const RF='border-radius:9999px';
   const WHITE='background:var(--g-white)';
-  const check='<svg width="10" height="10" viewBox="0 0 10 10" fill="none" style="position:absolute;left:3px;top:3px"><path d="M2 5.2 4.1 7.2 8 3" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  const check=specimenAsset(checkIconAsset,'color-ff');
   const inkMix=p=>`color-mix(in srgb,var(--text-primary) ${p}%,transparent)`;
   const designs = {
     select: {width:168, height:128, pieces:

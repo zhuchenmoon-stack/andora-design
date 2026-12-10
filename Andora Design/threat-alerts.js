@@ -136,12 +136,12 @@ function wireThreatAlerts(root) {
   let filters={},filtered=[],current=[],refreshTimer;
 
   function refreshRows() {
-    const {start,end}=pager.getState();
+    const {start,end,totalPages}=pager.getState();
     const next=filtered.slice(Math.max(0,start-1),end);
     clearTimeout(refreshTimer);
     table.setAttribute('aria-busy','true');
     tableStatus.textContent='正在加载告警';
-    paginationRegion.hidden=!current.length||!next.length;
+    paginationRegion.hidden=totalPages===1;
     body.innerHTML=renderDataTableSkeleton(Math.max(1,body.rows.length>1?body.rows.length:next.length),columnCount);
 
     // The list uses local data. Keep the loading state visible for the preview.
@@ -154,7 +154,6 @@ function wireThreatAlerts(root) {
       table.removeAttribute('aria-busy');
       const hasRows=current.length>0;
       tableStatus.textContent=hasRows?`已加载 ${current.length} 条告警`:threatEmptyLabel;
-      paginationRegion.hidden=!hasRows;
     },420);
   }
 
@@ -203,7 +202,7 @@ function wireThreatAlerts(root) {
     const record=current.find(row=>row.id===button.closest('tr').dataset.row);
     if(!record)return;
     if(button.dataset.tableAction==='investigate'){
-      if(record.risk.value==='high')openThreatAiAnalysis(record);
+      if(record.risk.value==='high')openThreatAiAnalysis(record,'threat-alerts');
       else openThreatInvestigation(record,report=>{reports.set(record.id,report);showThreatReport(report);});
     }else if(reports.has(record.id)){
       showThreatReport(reports.get(record.id));

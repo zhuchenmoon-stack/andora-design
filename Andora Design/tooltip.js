@@ -140,6 +140,10 @@ document.addEventListener('DOMContentLoaded',()=>{
     showPrompt(trigger,message){
       show(trigger,{message,anchor:trigger.closest('[data-tooltip-anchor]')??trigger,placement:'bottom'});
     },
+    dismiss(trigger){
+      if(hoverTrigger===trigger)cancelHover();
+      if(activeTrigger===trigger)hide();
+    },
     dismissPrompt(trigger){
       if(!prompt||activeTrigger!==trigger)return false;
       hide();

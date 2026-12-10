@@ -12,7 +12,7 @@ function mountFlowCanvas(root) {
   const edges = [[0,1],[1,2],[2,3],[1,4],[4,5]];
   const starterCount = nodes.length;
   const initialPositions = nodes.map(({x,y}) => ({x,y}));
-  const connectionHint = '先选择输出端口，再选择同类型的输入端口。';
+  const connectionHint = '点击输出连接点，再点击另一张卡片的输入连接点。';
   const action = (name,label,title=label) => catalogueButton(
     {title,label,type:`text-button flow-canvas-${name}`},false,true,{demo:false}
   );
@@ -31,6 +31,7 @@ function mountFlowCanvas(root) {
     </p>
     <div class="flow-canvas-viewport" role="region" aria-labelledby="flow-canvas-title" aria-describedby="flow-canvas-description" tabindex="0">
       <canvas class="flow-canvas-wires" aria-hidden="true"></canvas>
+      <svg class="flow-canvas-draft" aria-hidden="true" hidden><path /></svg>
       <div class="flow-canvas-drop-target" aria-hidden="true" hidden></div>
       <div class="flow-canvas-plane">
         ${nodes.map(renderFlowCard).join('')}
@@ -50,6 +51,8 @@ function mountFlowCanvas(root) {
   const cards = [...plane.querySelectorAll('.ds-flow-card')];
   const canvas = root.querySelector('.flow-canvas-wires');
   const context = canvas.getContext('2d');
+  const draft = root.querySelector('.flow-canvas-draft');
+  const draftPath = draft.querySelector('path');
   const zoomOut = root.querySelector('.flow-canvas-zoom-out');
   const zoomIn = root.querySelector('.flow-canvas-zoom-in');
   const level = root.querySelector('.flow-canvas-level');
@@ -60,7 +63,7 @@ function mountFlowCanvas(root) {
   let adjusted = false;
   let selectedCard;
   let selectedOutput;
-  let rejectedEdge;
+  let wirePointer;
 
   function showFeedback(message=connectionHint,error=false) {
     feedback.toggleAttribute('data-error',error);
@@ -68,9 +71,10 @@ function mountFlowCanvas(root) {
     feedback.querySelector('span').textContent = message;
   }
 
-  function setConnection(source,rejection) {
+  function setConnection(source,pointer) {
     selectedOutput=source;
-    rejectedEdge=rejection;
+    wirePointer=pointer;
+    viewport.toggleAttribute('data-connecting',Boolean(source));
     const from = cards.indexOf(source?.closest('.ds-flow-card'));
     const connectedInputs = new Set();
     const connectedOutputs = new Set();
@@ -85,20 +89,14 @@ function mountFlowCanvas(root) {
         const input = port.dataset.port === 'input';
         const connected = (input ? connectedInputs : connectedOutputs).has(index);
         const target = input && Boolean(source);
-        const candidate = target && index !== from && !linkedTargets.has(index) && port.dataset.flowType === source.dataset.flowType;
-        const rejected = input && rejection?.[1] === index;
         port.toggleAttribute('data-connected',connected);
-        port.toggleAttribute('data-candidate',candidate);
-        port.toggleAttribute('data-muted',target && !candidate);
-        port.toggleAttribute('data-rejected',rejected);
         if (!input) port.setAttribute('aria-pressed',String(port === source));
 
         let description = connected ? '已有连线。' : '尚未连接。';
         if (target) {
-          if (rejected) description += '此次连线被拒绝，请选择其他输入端口。';
-          else if (candidate) description += '可连接当前输出。';
+          if (index === from) description += '请选择另一张卡片。';
           else if (linkedTargets.has(index)) description += '已与当前输出连接。';
-          else description += '无法连接当前输出。';
+          else description += '可连接当前输出。';
         } else if (port === source) {
           description += '再次选择可取消连线。';
         }
@@ -114,7 +112,29 @@ function mountFlowCanvas(root) {
     card.style.top = `${y}px`;
   }
 
+  function portCenter(port,bounds) {
+    const rect = port.getBoundingClientRect();
+    return {x:rect.left+rect.width/2-bounds.left,y:rect.top+rect.height/2-bounds.top};
+  }
+
+  function wireBend(start,end) {
+    return Math.max(28*zoom,Math.abs(end.x-start.x)*0.55);
+  }
+
+  function drawDraft() {
+    const visible = Boolean(selectedOutput && wirePointer);
+    draft.toggleAttribute('hidden',!visible);
+    if (!visible) return;
+    const bounds = viewport.getBoundingClientRect();
+    const start = portCenter(selectedOutput,bounds);
+    const end = {x:wirePointer.clientX-bounds.left,y:wirePointer.clientY-bounds.top};
+    const bend = Math.min(wireBend(start,end),Math.hypot(end.x-start.x,end.y-start.y)*0.55);
+    draftPath.setAttribute('d',`M ${start.x} ${start.y} C ${start.x+bend} ${start.y} ${end.x-bend} ${end.y} ${end.x} ${end.y}`);
+    draftPath.setAttribute('stroke-width',String(1.5*zoom));
+  }
+
   function drawWires() {
+    drawDraft();
     const width=viewport.clientWidth, height=viewport.clientHeight;
     if (!context || !width || !height) return;
     const density = Math.min(window.devicePixelRatio || 1,4096/Math.max(width,height));
@@ -126,29 +146,24 @@ function mountFlowCanvas(root) {
     }
     context.setTransform(pixelWidth/width,0,0,pixelHeight/height,0,0);
     context.clearRect(0,0,width,height);
-    const theme = getComputedStyle(plane);
     const bounds = viewport.getBoundingClientRect();
-    const portCenter = (index,side) => {
-      const port = cards[index].querySelector(`[data-port="${side}"]`).getBoundingClientRect();
-      return {x:port.left+port.width/2-bounds.left,y:port.top+port.height/2-bounds.top};
-    };
-    function drawEdge([from,to],rejected=false) {
-      const start = portCenter(from,'output');
-      const end = portCenter(to,'input');
+    const theme = getComputedStyle(viewport);
+    const wireColor = theme.getPropertyValue('--color-brand-32').trim();
+    const selectedWireColor = theme.getPropertyValue('--flow-wire-selected-color').trim();
+    context.lineCap = 'round';
+    for (const [from,to] of edges) {
+      const start = portCenter(cards[from].querySelector('[data-port="output"]'),bounds);
+      const end = portCenter(cards[to].querySelector('[data-port="input"]'),bounds);
       const active = selectedCard === cards[from] || selectedCard === cards[to];
-      const bend = Math.max(28*zoom,Math.abs(end.x-start.x)*0.55);
-      const ink = rejected ? '--red' : active ? '--color-brand' : '--button-border-hover';
-      context.strokeStyle = theme.getPropertyValue(ink).trim();
-      context.lineWidth = (active || rejected ? 2 : 1.5)*zoom;
-      context.lineCap = 'round';
-      context.setLineDash(rejected || nodes[from].status === 'running' ? [5*zoom,5*zoom] : []);
+      const bend = wireBend(start,end);
+      context.strokeStyle = active ? selectedWireColor : wireColor;
+      context.lineWidth = (active ? 2 : 1.5)*zoom;
+      context.setLineDash(nodes[from].status === 'running' ? [5*zoom,5*zoom] : []);
       context.beginPath();
       context.moveTo(start.x,start.y);
       context.bezierCurveTo(start.x+bend,start.y,end.x-bend,end.y,end.x,end.y);
       context.stroke();
     }
-    edges.forEach(edge => drawEdge(edge));
-    if (rejectedEdge && rejectedEdge[0] !== rejectedEdge[1]) drawEdge(rejectedEdge,true);
   }
 
   function usableArea() {
@@ -215,15 +230,12 @@ function mountFlowCanvas(root) {
     selectedCard?.querySelector('.ds-flow-card-select').setAttribute('aria-pressed','true');
   }
 
-  function connectPort(port) {
+  function connectPort(port,pointer) {
     if (port.dataset.port === 'output') {
       const wasSelected = selectedOutput === port;
-      setConnection(wasSelected ? undefined : port);
-      if (wasSelected) {
-        showFeedback();
-      } else {
-        showFeedback(`请选择接收${flowPortTypes[port.dataset.flowType].label}的输入端口。`);
-      }
+      if (wasSelected) setConnection();
+      else setConnection(port,pointer);
+      showFeedback(wasSelected ? connectionHint : '点击另一张卡片的输入连接点完成连线。');
       return;
     }
     if (!selectedOutput) {
@@ -232,19 +244,10 @@ function mountFlowCanvas(root) {
     }
     const from = cards.indexOf(selectedOutput.closest('.ds-flow-card'));
     const to = cards.indexOf(port.closest('.ds-flow-card'));
-    const output = nodes[from].output;
-    const input = nodes[to].input;
     if (from === to) {
-      setConnection(selectedOutput,[from,to]);
-      showFeedback('请选择另一个节点的输入端口。',true);
-    } else if (output !== input) {
-      setConnection(selectedOutput,[from,to]);
-      const suggestion = output === 'log' && input === 'event'
-        ? '可先用「聚合统计」生成指标，再用「异常检测」输出事件。' : '';
-      showFeedback(`「${nodes[from].title}」输出${flowPortTypes[output].label}，「${nodes[to].title}」需要${flowPortTypes[input].label}。${suggestion}`,true);
+      showFeedback('请选择另一张卡片的输入连接点。',true);
     } else if (edges.some(([source,target]) => source === from && target === to)) {
-      setConnection(selectedOutput);
-      showFeedback('这两个端口已经连接。');
+      showFeedback('这两个连接点已连接。');
     } else {
       edges.push([from,to]);
       setConnection();
@@ -255,7 +258,7 @@ function mountFlowCanvas(root) {
   viewport.addEventListener('click',event => {
     const port = event.target.closest('.ds-flow-card-port');
     if (port) {
-      connectPort(port);
+      connectPort(port,event.detail ? {clientX:event.clientX,clientY:event.clientY} : undefined);
     } else {
       const card = event.target.closest('.ds-flow-card');
       if (selectedOutput) setConnection();
@@ -329,6 +332,10 @@ function mountFlowCanvas(root) {
       originX:nodes[index]?.x ?? offsetX,originY:nodes[index]?.y ?? offsetY};
   });
   viewport.addEventListener('pointermove',event => {
+    if (selectedOutput && event.isPrimary) {
+      wirePointer={clientX:event.clientX,clientY:event.clientY};
+      drawDraft();
+    }
     if (gesture?.id!==event.pointerId) return;
     const x=event.clientX-gesture.x, y=event.clientY-gesture.y;
     if (!suppressClick) {
@@ -344,6 +351,11 @@ function mountFlowCanvas(root) {
       moveNode(gesture.index,gesture.originX+x/zoom,gesture.originY+y/zoom);
       drawWires();
     }
+  });
+  viewport.addEventListener('pointerleave',() => {
+    if (!wirePointer) return;
+    wirePointer=undefined;
+    drawDraft();
   });
   for (const type of ['pointerup','pointercancel','lostpointercapture','pointerleave']) {
     viewport.addEventListener(type,event => {

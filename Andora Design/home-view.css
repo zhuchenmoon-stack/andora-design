@@ -8,9 +8,7 @@
 }
 .home-metrics { display:grid; grid-template-columns:repeat(12,minmax(0,1fr)); gap:var(--space-12); align-items:start; }
 .home-metric { grid-column:span 3; --data-card-gradient-inset:29.96px 15px 9.987px 32px; }
-.home-metric--duration { --data-card-gradient-start:var(--chart-color-yellow-100); --data-card-gradient-end:var(--chart-color-red-100); }
-.home-metric--success { --data-card-gradient-start:var(--chart-color-cyan-100); --data-card-gradient-end:var(--chart-color-purple-100); --data-card-bar-color:var(--chart-color-purple-100); --data-card-bar-last:var(--chart-color-cyan-100); }
-.home-metric--indexes { --data-card-gradient-start:var(--chart-color-gray-100); --data-card-gradient-end:var(--chart-color-brown-100); }
+.home-metric--success { --data-card-bar-color:var(--chart-color-purple-100); --data-card-bar-last:var(--chart-color-cyan-100); }
 .home-metric .ds-data-card-title { color:inherit; }
 .home-metric .ds-data-card-unit { font-size:var(--font-size-16); line-height:var(--line-height-16); font-weight:700; }
 .home-metric .ds-data-card-icon img { width:32px; height:32px; }

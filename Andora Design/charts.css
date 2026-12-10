@@ -255,6 +255,7 @@
   gap:var(--space-12);
 }
 .data-card-specimens > .ds-data-card { container-type:inline-size; }
+.chart-flow-example { width:min(294px,100%); }
 @container (max-width:145px) {
   .data-card-specimens .ds-data-card-value { flex-wrap:wrap; }
   .data-card-specimens .ds-data-card-value strong { font-size:clamp(14px,20cqw,32px); }

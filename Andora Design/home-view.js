@@ -3,10 +3,10 @@
   // Start from Figma 221:1243, then simulate incoming samples for the preview.
   const data = {logs:231.23, duration:73, success:99.98, indexes:807, storage:8};
   const metrics = [
-    {id:'logs', node:'227:704', title:'今日日志提取量', precision:2, unit:'K', chart:'bars'},
-    {id:'duration', node:'227:828', title:'今日平均耗时', unit:'MS', chart:'line'},
-    {id:'success', node:'227:970', title:'今日提取成功率', precision:2, unit:'%', chart:'bars'},
-    {id:'indexes', node:'227:1095', title:'今日索引数', unit:'', chart:'storage'}
+    {id:'logs', node:'227:704', title:'今日日志提取量', precision:2, unit:'K', chart:'bars', flow:{base:'green',cool:'cyan',warm:'blue'}},
+    {id:'duration', node:'227:828', title:'今日平均耗时', unit:'MS', chart:'line', flow:{base:'pink',cool:'red',warm:'orange'}},
+    {id:'success', node:'227:970', title:'今日提取成功率', precision:2, unit:'%', chart:'bars', flow:{base:'purple',cool:'cyan',warm:'green'}},
+    {id:'indexes', node:'227:1095', title:'今日索引数', unit:'', chart:'storage', flow:{base:'blue',cool:'orange',warm:'brown'}}
   ];
   const heights=[20,17,14,28,16,22,10,16,23,14,16,28,13,22,16,27,12,25,16,13,27,17,24,14,23,11,17,17,24,22,27,10];
   const latencyHistory=[58,63,66,64,62,67,72,71,data.duration];
@@ -19,7 +19,7 @@
   const root=document.getElementById('home-view');
   const metricCards=metrics.map(metric=>renderDataCard({
     title:metric.title, titleId:`home-${metric.id}-title`, value:formatValue(metric), unit:metric.unit,
-    node:metric.node, className:`home-metric home-metric--${metric.id}`, detail:chart(metric),
+    node:metric.node, className:`home-metric home-metric--${metric.id}`, detail:chart(metric), flow:metric.flow,
     icon:`
       <img class="home-icon-light" src="assets/home/${metric.id}@3x.png" alt="" data-ink="none">
       <img class="home-icon-dark" src="assets/home/${metric.id}-dark-glass-v2@4x.png" alt="" data-ink="none">`

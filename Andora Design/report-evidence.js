@@ -120,7 +120,7 @@ function openReportEvidence(trigger,{item,service,record,references,started,ende
   };
   const sourceAction=sourceDetail?action(deployment?'在 Deployments 中打开':`查看 ${source} 记录`,'data-evidence-source','icons/edfe8'):'';
   const verifiedTag=deployment?catalogueTag({
-    ...catalogueTagVariants.find(variant=>variant.color==='green'),asset:'icons/dcdb7'
+    ...catalogueTagVariants.find(variant=>variant.color==='green'),asset:checkIconAsset
   },true,{label:'完整性已校验'}):'';
   const refs=references.length?`<section><h4>被引用于</h4>${renderAccordion(references,{bordered:true,label:'证据引用'})}</section>`:'';
   const overview=`<div class="evidence-sheet"><div class="evidence-intro">

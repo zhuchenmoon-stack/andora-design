@@ -8,11 +8,11 @@
 
 ### 浅色模式
 
-![Andora Design 浅色界面预览](黑白切换素材/首页-白.png)
+![Andora Design 浅色界面预览](黑白切换素材/1-白.png)
 
 ### 深色模式
 
-![Andora Design 深色界面预览](黑白切换素材/首页-黑.png)
+![Andora Design 深色界面预览](黑白切换素材/1-黑.png)
 
 ## 快速开始
 

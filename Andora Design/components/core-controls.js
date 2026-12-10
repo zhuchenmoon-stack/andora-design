@@ -4,6 +4,7 @@ function specimenAsset(file,ink='icon-canvas',cls='') {
   return `<img src="${catalogueAssetURL(file)}" alt="" data-ink="${ink}"${cls?` class="${cls}"`:''}>`;
 }
 
+const checkIconAsset='icons/check-large';
 const closeIconAssets={large:'icons/close-large',small:'icons/close-small'};
 
 function renderModalCloseButton(label='关闭弹窗',{submit=false}={}) {
@@ -123,6 +124,8 @@ function catalogueSteppers(label,{tabIndex}={}) {
 }
 
 function checkboxMark(state) {
-  const asset={mixed:'checkbox/9781e',checked:'f3cc1','checked-disabled':'88906'}[state];
-  return asset?`<img class="choice-${state}" src="assets/${asset}.svg" alt="">`:'<span class="choice-box"></span>';
+  if(state==='checked'||state==='checked-disabled'){
+    return `<span class="choice-check-mark choice-${state}">${specimenAsset(checkIconAsset,'color-ff','choice-check-glyph')}</span>`;
+  }
+  return state==='mixed'?'<img class="choice-mixed" src="assets/checkbox/9781e.svg" alt="">':'<span class="choice-box"></span>';
 }

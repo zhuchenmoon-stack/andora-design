@@ -69,6 +69,20 @@
 .ds-ai-return { display:flex; flex-direction:column; gap:var(--space-12); min-width:0; color:var(--text-primary); }
 .ds-ai-message-text { font-size:14px; line-height:22px; overflow-wrap:anywhere; }
 .ds-ai-message.is-user .ds-ai-message-text { width:fit-content; max-width:min(100%,328px); padding:8px; border-radius:var(--radius-control); background:var(--color-brand-8); white-space:pre-wrap; }
+/* Sent attachments: separate from the text bubble, right-aligned with it. */
+.ds-ai-message-attachments { display:flex; flex-direction:column; align-items:flex-end; gap:var(--space-4); max-width:min(100%,328px); }
+.ds-ai-message-images { display:grid; grid-template-columns:repeat(var(--cols,1),minmax(0,1fr)); gap:var(--space-4); width:100%; }
+.ds-ai-message-images[data-count="1"] { --cols:1; width:min(100%,200px); }
+.ds-ai-message-images[data-count="2"] { --cols:2; }
+.ds-ai-message-images[data-count="3"] { --cols:3; }
+.ds-ai-message-image { margin:0; overflow:hidden; border-radius:var(--radius-control); box-shadow:inset 0 0 0 1px var(--color-overlay-8); background:var(--color-overlay-4); aspect-ratio:1; }
+.ds-ai-message-images[data-count="1"] .ds-ai-message-image { aspect-ratio:auto; max-height:200px; }
+.ds-ai-message-image img { display:block; width:100%; height:100%; object-fit:cover; }
+.ds-ai-message-file { display:flex; align-items:center; gap:var(--space-8); width:min(100%,240px); padding:var(--space-8); border-radius:var(--radius-control); background:var(--bg-card); box-shadow:inset 0 0 0 1px var(--bg-card-border); }
+.ds-ai-message-file-icon { display:grid; place-items:center; flex:none; width:32px; height:32px; border-radius:var(--radius-control); background:var(--color-overlay-4); }
+.ds-ai-message-file-meta { display:flex; flex-direction:column; gap:var(--space-4); min-width:0; }
+.ds-ai-message-file-name { color:var(--text-primary); font-size:var(--font-size-14); line-height:var(--line-height-14); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.ds-ai-message-file-detail { color:var(--text-tertiary); font-size:var(--font-size-12); line-height:var(--line-height-12); }
 .ds-ai-message-tools { display:flex; align-items:center; gap:4px; min-height:24px; opacity:0; pointer-events:none; }
 .ds-ai-message:hover .ds-ai-message-tools,.ds-ai-message:focus-within .ds-ai-message-tools { opacity:1; pointer-events:auto; }
 .ds-ai-message-tools:has([data-copy-succeeded]) { opacity:1; }
@@ -88,7 +102,7 @@
   position:relative; isolation:isolate;
   display:flex; align-items:center; width:100%; min-width:0; height:56px; gap:var(--space-12);
   padding:0 var(--space-8) 0 var(--space-12);
-  border-radius:6px; text-align:left; color:var(--text-primary);
+  border-radius:var(--radius-control); text-align:left; color:var(--text-primary);
 }
 .ds-ai-result-content { display:flex; flex-direction:column; gap:var(--space-4); flex:1; min-width:0; }
 .ds-ai-result strong { font-size:var(--font-size-14); line-height:var(--line-height-16); font-weight:700; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
@@ -193,7 +207,10 @@
   width:min(100%,var(--ai-conversation-width)); overflow:auto hidden;
   scrollbar-width:thin; scrollbar-color:var(--button-border-hover) transparent;
 }
-.ds-ai-example-conversation { height:772px; }
+/* Same owl header as the page example: reserve room for the owl above the card. */
+.ds-ai-example-conversation { height:calc(772px + var(--ai-owl-overhang,0px)); padding-top:var(--ai-owl-overhang,0px); }
+.ds-ai-example-conversation > .ds-ai-conversation { overflow:visible; }
+.ds-ai-example-conversation .ds-ai-header--owl > xiaoyi-owl { z-index:2; }
 #ai-conversation .specimen-live { width:100%; min-width:0; }
 @media (hover:none) { .ds-ai-message-tools { opacity:1; pointer-events:auto; } }
 

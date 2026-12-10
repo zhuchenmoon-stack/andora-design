@@ -94,8 +94,7 @@
   }
   const conversation=wireAiConversation($('#ai-results-conversation'),{
     onSubmit(question,detail){
-      if(detail.attachments.length)toast('附件已添加到本地演示，尚未连接内容分析服务');
-      submitQuestion(question);
+      submitQuestion(question,detail.attachments);
     },
     onResult(result){
       selectResult(result);
@@ -218,8 +217,9 @@
     state.messages.push({role:'assistant',text,time,status:'已生成结果',result});
     if(result){state.selectedResult=result;showResult(query);}
   }
-  function generateResult(question,finish){
-    state.messages.push({role:'user',text:question,time:new Date()});
+  function generateResult(question,attachments,finish){
+    if(typeof attachments==='function'){finish=attachments;attachments=[];}
+    state.messages.push({role:'user',text:question,time:new Date(),attachments});
     state.busy=true;
     dismissChartTooltipWithin(resultsBody);
     renderMessages();
@@ -232,13 +232,13 @@
       if(!root.hidden)resultsPanel.scrollIntoView({block:'start',behavior:'instant'});
     },generationDuration);
   }
-  function submitQuestion(question){
+  function submitQuestion(question,attachments=[]){
     question=question.trim();if(!question||state.busy)return;
     const query=readQuery(question,state);
     // Keep only the query snapshot on a result, never the mutable conversation state.
     const next={question:query.question,title:query.title,service:query.service,period:query.period,status:query.status,mode:defaultQuery.mode,fixture:false};
     conversation.reset();
-    generateResult(question,()=>{
+    generateResult(question,attachments,()=>{
       if(/昨天|对比/.test(question)){
         addReply('当前可查看本次查询的统计。昨日记录缺失，暂时无法对比同一时段。接入日志后可以按相同条件比较两个时段。');
         state.mode=defaultQuery.mode;

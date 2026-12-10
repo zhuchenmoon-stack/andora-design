@@ -59,6 +59,7 @@
 .flow-canvas-feedback strong { color: var(--red-text); }
 .flow-canvas-frame { position: relative; height: 100%; }
 .flow-canvas-viewport {
+  --flow-wire-selected-color: var(--bg-brand, var(--color-brand));
   position: absolute;
   inset: 0;
   overflow: clip;
@@ -70,6 +71,7 @@
   outline: 1px solid var(--color-brand);
   outline-offset: -2px;
 }
+.flow-canvas-viewport[data-connecting] { cursor: pointer; }
 .flow-canvas-viewport[data-dragging],
 .flow-canvas-viewport[data-dragging] .ds-flow-card-select { cursor: grabbing; }
 .flow-canvas-plane {
@@ -81,14 +83,18 @@
 }
 .flow-canvas-plane .ds-flow-card {
   position: absolute;
-  box-shadow: var(--shadow-popover);
 }
-.flow-canvas-wires {
+.flow-canvas-wires, .flow-canvas-draft {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   pointer-events: none;
+}
+.flow-canvas-draft {
+  fill: none;
+  stroke: var(--color-brand-32);
+  stroke-linecap: round;
 }
 .flow-canvas-drop-target {
   position: absolute;

@@ -33,15 +33,15 @@
 }
 #threat-ai-analysis-view { container:threat-ai-page / inline-size; }
 .threat-ai-layout {
-  --threat-ai-top:calc(var(--content-area-top) + var(--content-padding-top));
-  --threat-ai-height:calc(100cqh - var(--threat-ai-top) - var(--content-padding-bottom));
   display:grid; grid-template-columns:var(--ai-conversation-width) minmax(0,1fr); gap:var(--space-12); align-items:start;
 }
 .threat-ai-layout .threat-ai-timeline {
   /* Reserve the owl's overhang inside the clipped timeline. */
+  --threat-ai-top:calc(var(--content-area-top) + var(--content-padding-top) + var(--space-8));
+  --threat-ai-height:calc(100cqh - var(--threat-ai-top) - var(--content-padding-bottom));
   position:sticky; top:calc(var(--threat-ai-top) - var(--ai-owl-overhang)); width:100%;
   height:calc(max(240px,var(--threat-ai-height)) + var(--ai-owl-overhang));
-  margin-top:calc(-1 * var(--ai-owl-overhang)); padding-top:var(--ai-owl-overhang);
+  margin-top:calc(var(--space-8) - var(--ai-owl-overhang)); padding-top:var(--ai-owl-overhang);
   overflow:clip;
 }
 .threat-ai-timeline > .ds-data-card-background { inset-block-start:var(--ai-owl-overhang); }

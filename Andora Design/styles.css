@@ -378,6 +378,7 @@ dialog::backdrop { background:var(--color-overlay-bg); }
 .ds-drawer-layer.is-open::before { opacity:1; }
 .ds-drawer-layer .ds-drawer {
   position:absolute; inset:0 0 0 auto; width:min(400px,100%);
+  border-block-start:1px solid var(--bg-card-border);
   border-radius:0; background:var(--bg-card);
   box-shadow:inset 1px 0 0 var(--bg-card-border), inset -1px 0 0 var(--bg-card-border);
   transform:translateX(100%); transition:transform var(--motion-duration-layout) var(--motion-ease-standard);

@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=1280">
 <title>Andora Design · 纯手搓网页端设计系统</title>
-<link rel="preload" as="image" href="Andora%20Design/assets/icons/dcdb7.svg">
+<link rel="preload" as="image" href="Andora%20Design/assets/icons/check-large.svg">
 <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
 <script defer src="/_vercel/insights/script.js"></script>
 <meta name="description" content="Andora Design：像素级、AI 友好的网页端设计系统。手搓自适应组件，规则写进设计系统，内置 10 种可视化配色与 5 种主题切换。">
@@ -194,8 +194,25 @@ html[data-theme="light"] .lp-wordmark{filter:brightness(0) opacity(.88)}
 
 /* Hero 舞台：光晕和分界线保留动效，截图固定在原位。 */
 .lp-hero-stage{max-width:var(--lp-hero-max);margin:28px auto 0}
-.lp-hero-pages{position:relative;z-index:1;margin-bottom:var(--space-16)}
-.lp-hero-pages .ds-top-filters{justify-content:center}
+.lp-hero-pages{
+  position:relative;z-index:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:var(--space-12);width:min(440px,100%);margin:0 auto 3px
+}
+.lp-hero-page{display:grid;align-items:center;height:28px;border-radius:var(--radius-control)}
+.lp-hero-page::before,.lp-hero-page::after{
+  content:"";grid-area:1 / 1;height:6px;border-radius:var(--radius-inner)
+}
+.lp-hero-page::before{background:var(--color-overlay-12)}
+.lp-hero-page::after{justify-self:start;inline-size:0;background:var(--color-brand)}
+.lp-hero-page:hover::before{background:var(--color-brand-32)}
+.lp-hero-page[data-complete]::after{inline-size:100%}
+.lp-hero-pages[data-counting] .lp-hero-page[aria-checked="true"]::after{animation:lp-slide-progress 6s linear forwards}
+.lp-hero-pages[data-counting][data-paused] .lp-hero-page::after,
+.lp-hero-stage:has(.lp-hero-handle:focus-visible) .lp-hero-page::after{animation-play-state:paused}
+@keyframes lp-slide-progress{to{inline-size:100%}}
+@media (prefers-reduced-motion:reduce){
+  .lp-hero-pages[data-counting] .lp-hero-page[aria-checked="true"]::after{animation:none;inline-size:100%}
+}
 /* 边缘光：组件库三色（brand 蓝 / chart 青 / chart 紫）conic 渐变，外晕 + 贴边 rim 双层 */
 .lp-hero-glow{
   position:absolute;inset:-12px -16px;z-index:-2;border-radius:24px;pointer-events:none;
@@ -509,13 +526,17 @@ html[data-theme="light"] .lp-wordmark{filter:brightness(0) opacity(.88)}
     </div>
 
     <div class="lp-hero-stage lp-enter lp-enter-4">
-      <div class="lp-hero-pages"></div>
+      <div class="lp-hero-pages" data-top-filters="single" role="radiogroup" aria-label="切换预览示例">
+        <button type="button" class="lp-hero-page" data-filter-value="1" role="radio" aria-label="首页" aria-checked="true" tabindex="0"></button>
+        <button type="button" class="lp-hero-page" data-filter-value="2" role="radio" aria-label="智能体对话" aria-checked="false" tabindex="-1"></button>
+        <button type="button" class="lp-hero-page" data-filter-value="3" role="radio" aria-label="列表页" aria-checked="false" tabindex="-1"></button>
+      </div>
       <div class="lp-hero-float">
         <div class="lp-hero-glow" aria-hidden="true"></div>
         <div class="lp-hero-orbit" aria-hidden="true"></div>
         <div class="lp-hero-frame" id="lp-hero-frame" role="group" aria-label="首页深浅主题预览">
-          <img class="lp-hero-img lp-hero-img--dark" src="黑白切换素材/首页-黑.png" alt="首页深色主题预览" draggable="false">
-          <img class="lp-hero-img lp-hero-img--light" src="黑白切换素材/首页-白.png" alt="首页浅色主题预览" draggable="false">
+          <img class="lp-hero-img lp-hero-img--dark" src="黑白切换素材/1-黑.png" alt="首页深色主题预览" draggable="false">
+          <img class="lp-hero-img lp-hero-img--light" src="黑白切换素材/1-白.png" alt="首页浅色主题预览" draggable="false">
           <div class="lp-hero-divider" aria-hidden="true"></div>
           <div class="lp-hero-handle" id="lp-hero-handle" role="slider" tabindex="0"
                aria-label="深浅主题对比分界线" aria-orientation="horizontal"
@@ -821,30 +842,47 @@ const nav=$('#lp-nav');
 const onScroll=()=>nav.classList.toggle('is-scrolled',window.scrollY>8);
 window.addEventListener('scroll',onScroll,{passive:true});onScroll();
 
-/* ===== Hero：手动切换页面，成对更新深浅主题图 ===== */
+/* ===== Hero：按进度轮播，成对更新深浅主题图 ===== */
 (()=>{
   const frame=$('#lp-hero-frame');
-  const pages=[
-    {value:'首页',label:'示例一',checked:true},
-    {value:'智能体对话',label:'示例二'},
-    {value:'列表页',label:'示例三'}
-  ];
-  const pagePicker=$('.lp-hero-pages');
-  pagePicker.innerHTML=renderTopFilters(pages,{label:'切换预览示例'});
-  const filters=$('.ds-top-filters',pagePicker);
+  const filters=$('.lp-hero-pages');
   const pageControl=wireTopFilters(filters);
   const themes=[
     {variant:'dark',suffix:'黑',label:'深色'},
     {variant:'light',suffix:'白',label:'浅色'}
   ];
-  let shownPage=pages[0].value;
+  const buttons=$$('[data-filter-value]',filters);
+  const pages=new Map(buttons.map(button=>[button.dataset.filterValue,button]));
+  let shownPage=buttons[0].dataset.filterValue;
   let request=0;
+  let comparing=false;
+
+  function startProgress(){
+    const active=buttons.indexOf(pages.get(shownPage));
+    buttons.forEach((button,index)=>button.toggleAttribute('data-complete',index<active));
+    filters.setAttribute('data-counting','');
+  }
+  function updatePause(){
+    filters.toggleAttribute('data-paused',document.hidden||comparing);
+  }
+  frame.addEventListener('gotpointercapture',()=>{comparing=true;updatePause();});
+  frame.addEventListener('lostpointercapture',()=>{comparing=false;updatePause();});
+  document.addEventListener('visibilitychange',updatePause);
+  filters.addEventListener('animationend',event=>{
+    if(event.animationName!=='lp-slide-progress'||event.target!==pages.get(shownPage))return;
+    buttons[(buttons.indexOf(event.target)+1)%buttons.length].click();
+  });
+  updatePause();
+  startProgress();
 
   filters.addEventListener('topfilterchange',async event=>{
     const [page]=event.detail.values;
+    const title=pages.get(page).getAttribute('aria-label');
     const currentRequest=++request;
+    filters.removeAttribute('data-counting');
     if(page===shownPage){
       frame.removeAttribute('aria-busy');
+      startProgress();
       return;
     }
 
@@ -853,7 +891,7 @@ window.addEventListener('scroll',onScroll,{passive:true});onScroll();
       const images=themes.map(({variant,suffix,label})=>{
         const image=new Image();
         image.className=`lp-hero-img lp-hero-img--${variant}`;
-        image.alt=`${page}${label}主题预览`;
+        image.alt=`${title}${label}主题预览`;
         image.draggable=false;
         image.src=`黑白切换素材/${page}-${suffix}.png`;
         return image;
@@ -862,7 +900,7 @@ window.addEventListener('scroll',onScroll,{passive:true});onScroll();
       if(currentRequest!==request)return;
 
       themes.forEach(({variant},index)=>$(`.lp-hero-img--${variant}`,frame).replaceWith(images[index]));
-      frame.setAttribute('aria-label',`${page}深浅主题预览`);
+      frame.setAttribute('aria-label',`${title}深浅主题预览`);
       shownPage=page;
     }catch{
       if(currentRequest===request){
@@ -870,7 +908,10 @@ window.addEventListener('scroll',onScroll,{passive:true});onScroll();
         toast('预览图片加载失败，请重试');
       }
     }finally{
-      if(currentRequest===request)frame.removeAttribute('aria-busy');
+      if(currentRequest===request){
+        frame.removeAttribute('aria-busy');
+        startProgress();
+      }
     }
   });
 })();
@@ -1035,7 +1076,7 @@ window.addEventListener('scroll',onScroll,{passive:true});onScroll();
     menu.innerHTML=options.map((label,i)=>`
       <div class="select-option-row" role="none">
         <button type="button" class="select-option" role="option" aria-selected="${i===selected}" data-index="${i}">
-          <span class="select-tick" aria-hidden="true">${i===selected?asset('8a1a0','icon-canvas'):''}</span><span>${label}</span>
+          <span class="select-tick" aria-hidden="true">${i===selected?asset(checkIconAsset,'icon-canvas'):''}</span><span>${label}</span>
         </button>
       </div>`).join('');
     anchor.append(menu);

@@ -36,7 +36,7 @@
   --shadow-modal: 0 0 12px var(--modal-shadow);
   --shadow-header: 0 2px 4px var(--modal-shadow);
   --shadow-menu: 0 0 4px var(--modal-shadow);
-  --shadow-message: 0 0 4px var(--modal-shadow);
+  --shadow-message: 0 0 2px var(--modal-shadow);
   --shadow-tab-border: 0 0 0 1px var(--button-border);
   --shadow-inset-border: inset 0 0 0 1px var(--button-border);
   --shadow-overlay-border: inset 0 0 0 1px var(--color-overlay-4);

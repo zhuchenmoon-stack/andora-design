@@ -70,7 +70,7 @@ const investigationSteps=[
 ];
 
 
-const investigationCheckIcon=()=>specimenAsset('icons/64e67','green-text','investigation-success');
+const investigationCheckIcon=()=>specimenAsset(checkIconAsset,'green-text','investigation-success');
 function investigationButton(action,label,{primary=false,icon}={}) {
   const graphic=icon==='stop'?'<span class="investigation-stop" aria-hidden="true"></span>':
     icon?specimenAsset(icon,primary?'color-ff':'icon-input'):'';
@@ -359,7 +359,6 @@ function showThreatReport({record,selected,started,finishedAt,tickMs}) {
     const button=event.target.closest('[data-evidence]');
     if(button)showEvidence(Number(button.dataset.evidence),button);
   };
-  window.pageLayout.registerView('threat-report',{items:[{label:'列表信息',onSelect:()=>showContentView('threat-alerts')},{label:record.name+'分析'}]});
-  showContentView('threat-report');
+  showThreatAnalysisView('threat-report','threat-alerts',record.name+'分析');
   root.querySelector('h2').focus({preventScroll:true});
 }

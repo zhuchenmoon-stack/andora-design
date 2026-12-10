@@ -173,7 +173,7 @@ function renderThreatAiAlternativeCharts(samples,release) {
   const position=100*(release-samples[0].time)/(samples.at(-1).time-samples[0].time);
   const releaseMark=`<span class="threat-ai-alternative-release" style="inset-inline-start:${position}%"
     title="发布 ${threatAiClock.format(release)}"><span>发布</span></span>`;
-  const status=catalogueTag({...catalogueTagVariants[0],asset:'icons/close-small'},true,{label:'不支持该原因'});
+  const status=catalogueTag({...catalogueTagVariants[0],asset:closeIconAssets.large},true,{label:'不支持该原因'});
   const spike=threatAiMinute.format(threatAiBucketTime(threatAiSpikeStart));
   const note=renderImportantInfoBar(`用来排除替代原因：如果是数据库、网络或 risk_v2 开关的问题，这些指标应该在 ${spike} 后明显变差。`,{
     tone:'yellow',node:'74:4492'
@@ -254,7 +254,7 @@ function renderThreatAiConclusion(report) {
       .replace('<button ','<button aria-haspopup="dialog" ')
     :'';
   const groups=[
-    ['支持的证据','支持的','blue','icons/64e67','color-brand','86:9417',report.support],
+    ['支持的证据','支持的','blue',checkIconAsset,'color-brand','86:9417',report.support],
     ['已排除证据','排除的','neutral','threat-ai/evidence-excluded','text-secondary','86:9654',[
       ['database','数据库负载：CPU、慢查询未在发布时间同步突变','86:9747'],
       ['network','网络抖动：TCP 超时率未在发布时间同步突变','86:9772'],
