@@ -1111,6 +1111,7 @@
     "height": 46,
     "descriptionVariantHeight": 68,
     "markerSize": 20,
+    "markerBorderWidth": 1,
     "radius": 4,
     "iconSize": 12,
     "connectorHeight": 2,
@@ -1124,7 +1125,7 @@
       "default": "962:4284",
       "description": "962:4286"
     },
-    "completedIcon": "assets/icons/check-large.svg",
+    "completedIcon": "assets/steps/horizontal-check.svg",
     "numberIcons": {
       "2": "assets/steps/horizontal-2.svg",
       "3": "assets/steps/horizontal-3.svg",
@@ -1142,6 +1143,7 @@
       "currentBackground": "--bg-card",
       "currentBorder": "--color-brand",
       "currentOutline": "--color-brand-16",
+      "markerBorder": "--color-overlay-8",
       "completedBackground": "--color-brand",
       "pendingBackground": "--color-overlay-4",
       "activeConnector": "--color-brand-32",

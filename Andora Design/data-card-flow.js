@@ -34,7 +34,7 @@
   new MutationObserver(()=>{
     for(const card of visible)card.readColors();
     schedule();
-  }).observe(document.documentElement,{attributeFilter:['data-chart-color-mode','data-theme']});
+  }).observe(document.documentElement,{subtree:true,attributeFilter:['data-chart-color-mode','data-theme']});
   reduced.addEventListener('change',schedule);
   document.addEventListener('visibilitychange',schedule);
 

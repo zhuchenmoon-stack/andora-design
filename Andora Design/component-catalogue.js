@@ -739,7 +739,7 @@ const stepNumberArtwork={2:'steps/horizontal-2',3:'steps/horizontal-3',4:'steps/
 function renderStepIcon(state,number) {
   const ink=state==='current'?'text-primary':'text-secondary';
   let artwork=String(number);
-  if(state==='complete')artwork=specimenAsset(checkIconAsset,'color-ff');
+  if(state==='complete')artwork=specimenAsset('steps/horizontal-check','none');
   else if(stepNumberArtwork[number])artwork=specimenAsset(stepNumberArtwork[number],ink);
   else if(number<=9)artwork=specimenAsset(`icons/password-${number}`,ink,'ds-step-number');
   return `<span class="ds-step-icon" aria-hidden="true">${artwork}</span>`;

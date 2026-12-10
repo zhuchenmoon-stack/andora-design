@@ -3,11 +3,13 @@
 #home-view {
   container-type:inline-size;
   gap:var(--space-12);
-  --home-card-radius:6px;
   --home-number-font:"Avenir Next", var(--font-family-ui);
 }
 .home-metrics { display:grid; grid-template-columns:repeat(12,minmax(0,1fr)); gap:var(--space-12); align-items:start; }
-.home-metric { grid-column:span 3; --data-card-gradient-inset:29.96px 15px 9.987px 32px; }
+.home-metric {
+  grid-column:span 3; --data-card-gradient-inset:29.96px 15px 9.987px 32px;
+  --home-card-radius:6px; --home-number-font:"Avenir Next", var(--font-family-ui);
+}
 .home-metric--success { --data-card-bar-color:var(--chart-color-purple-100); --data-card-bar-last:var(--chart-color-cyan-100); }
 .home-metric .ds-data-card-title { color:inherit; }
 .home-metric .ds-data-card-unit { font-size:var(--font-size-16); line-height:var(--line-height-16); font-weight:700; }

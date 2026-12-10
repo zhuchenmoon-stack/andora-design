@@ -177,11 +177,11 @@ img[data-ink="green-text"] { filter:url(#theme-green-text); }
 .ds-step[data-state="complete"] .ds-step-track::after { background:var(--color-brand-32); }
 .ds-step-icon {
   display:grid; place-items:center; inline-size:20px; block-size:20px;
-  border-radius:var(--radius-control); background:var(--color-overlay-4);
+  border:1px solid var(--color-overlay-8); border-radius:var(--radius-control); background:var(--color-overlay-4);
   color:var(--text-secondary); font-size:var(--font-size-12); line-height:var(--line-height-12);
 }
 .ds-step[data-state="current"] .ds-step-icon {
-  background:var(--bg-card); border:1px solid var(--color-brand);
+  background:var(--bg-card); border-color:var(--color-brand);
   box-shadow:0 0 0 2px var(--color-brand-16); color:var(--text-primary);
 }
 .ds-step[data-state="complete"] .ds-step-icon { background:var(--color-brand); }

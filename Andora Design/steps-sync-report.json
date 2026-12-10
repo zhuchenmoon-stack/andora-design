@@ -14,7 +14,7 @@
     "组件库与步骤表单共用 renderSteps，表单继续由 wireSteps 控制进度"
   ],
   "assets": {
-    "complete": "assets/icons/check-large.svg",
+    "complete": "assets/steps/horizontal-check.svg",
     "number2": "assets/steps/horizontal-2.svg",
     "number3": "assets/steps/horizontal-3.svg",
     "number4": "assets/steps/horizontal-4.svg"

@@ -166,8 +166,8 @@ html[data-theme="light"] .lp-wordmark{filter:brightness(0) opacity(.88)}
 }
 .lp-cta:is(:hover,:focus-visible) code{padding-inline:var(--space-12) var(--lp-cta-label-inset)}
 .lp-cta:is(:hover,:focus-visible) .lp-cta-icon{inset-inline-start:calc(100% - var(--lp-cta-icon-size))}
-.lp-help-button.button{padding-inline:var(--space-16);border-color:var(--button-inverse-bg)}
-.lp-help-button.button:hover{border-color:var(--button-inverse-bg)}
+.lp-help-button.button{padding-inline:var(--space-16);border-color:var(--button-border)}
+.lp-help-button.button:hover{border-color:var(--button-border-hover)}
 
 .lp-help-dialog:modal{
   --dialog-max-height:calc(100dvh - var(--space-32));
@@ -715,6 +715,9 @@ html[data-theme="light"] .lp-wordmark{filter:brightness(0) opacity(.88)}
 <script src="Andora%20Design/form-page.js"></script>
 <script src="Andora%20Design/time-notifications.js"></script>
 <script src="Andora%20Design/components/hero-wireframes.js"></script>
+<script src="Andora%20Design/data-card.js"></script>
+<script src="Andora%20Design/data-card-flow.js"></script>
+<script src="Andora%20Design/home-metrics.js"></script>
 <script>
 'use strict';
 /* ===== 工具函数 ===== */
@@ -792,7 +795,7 @@ const themeToggle=$('#lp-theme-toggle');
 function setTheme(theme){
   document.documentElement.dataset.theme=theme;
   themeToggle.setAttribute('aria-label',theme==='dark'?'切换为白天模式':'切换为黑夜模式');
-  $('img',themeToggle).src=theme==='dark'?`${DS}assets/2ac25.svg`:`${DS}assets/header/moon.svg`;
+  $('img',themeToggle).src=theme==='dark'?`${DS}assets/header/sun.svg`:`${DS}assets/header/moon.svg`;
   try{localStorage.setItem('andora-landing-theme',theme);}catch{}
 }
 let initialTheme='light';
@@ -1312,36 +1315,9 @@ window.addEventListener('scroll',onScroll,{passive:true});onScroll();
     if(next!=null){e.preventDefault();options[next].click();options[next].focus();}
   });
 
-  /* 数据卡片（复用 ds-data-card / home-metric 渐变与玻璃图标） */
-  const heights=[20,17,14,28,16,22,10,16,23,14,16,28,13,22,16,27,12,25,16,13,27,17,24,14,23,11,17,17,24,22,27,10];
-  const bars=label=>`<div class="ds-data-card-bars" role="img" aria-label="${label}（设计示例）">${heights.map(h=>`<span class="ds-data-card-bar" style="--bar-height:${h}px"></span>`).join('')}</div>`;
-  const latency=[58,63,66,64,62,67,72,71,73];
-  const points=latency.map((v,i)=>({x:1+262*i/(latency.length-1),y:31-(v-48)*30/38}));
-  let path=`M${points[0].x} ${points[0].y}`;
-  for(let i=1;i<points.length;i++){
-    const p=points[i-1],c=points[i],m=(p.x+c.x)/2;
-    path+=` C${m} ${p.y} ${m} ${c.y} ${c.x} ${c.y}`;
-  }
-  const trend=`<div class="home-trend" role="img" aria-label="今日平均耗时趋势（设计示例）"><svg viewBox="0 0 264 33" preserveAspectRatio="none" aria-hidden="true">
-    <path d="${path} L263 33 H1 Z" fill="var(--red-16)"/>
-    <path d="${path}" fill="none" stroke="var(--chart-color-red-100)" stroke-width="2" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
-  </svg></div>`;
-  const storage=`<div class="home-storage" style="--storage-used:50%"><span>占用存储</span><strong>8GB</strong></div>`;
-  const icon=id=>`<img class="home-icon-light" src="${DS}assets/home/${id}@3x.png" alt="" data-ink="none"><img class="home-icon-dark" src="${DS}assets/home/${id}-dark-glass-v2@4x.png" alt="" data-ink="none">`;
-  const metrics=[
-    {id:'logs',title:'今日日志提取量',value:'231.23',unit:'K',detail:bars('今日日志提取量趋势')},
-    {id:'duration',title:'今日平均耗时',value:'73',unit:'MS',detail:trend},
-    {id:'success',title:'今日提取成功率',value:'99.98',unit:'%',detail:bars('今日提取成功率趋势')},
-    {id:'indexes',title:'今日索引数',value:'807',unit:'',detail:storage}
-  ];
-  const metricsHTML=`<div class="lp-chart-metrics">${metrics.map(m=>`
-    <article class="ds-data-card home-metric home-metric--${m.id}" aria-label="${m.title}">
-      <span class="ds-data-card-background" aria-hidden="true"></span>
-      <h3 class="ds-data-card-title">${m.title}</h3>
-      <p class="ds-data-card-value"><strong>${m.value}</strong>${m.unit?`<span class="ds-data-card-unit">${m.unit}</span>`:''}</p>
-      ${m.detail}
-      <span class="ds-data-card-icon" aria-hidden="true">${icon(m.id)}</span>
-    </article>`).join('')}</div>`;
+  const metricsHTML=`<div class="lp-chart-metrics">${renderHomeMetricCards({
+    assetBase:DS+'assets/',idPrefix:'lp-metric',inheritPalette:true
+  })}</div>`;
 
   /* 条形图：接口错误数 TOP10（复用 horizontal-bar 结构） */
   const samples=[
