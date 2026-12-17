@@ -1,6 +1,6 @@
 {
   "name": "andora-ui",
-  "version": "0.2.3",
+  "version": "1.0.0",
   "description": "完整 Andora 设计系统与 Web UI 组件",
   "type": "module",
   "bin": {
