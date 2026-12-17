@@ -65,25 +65,20 @@ function threatAiButton(label,{primary=false,icon,size='small',submit=false,acti
 function openThreatAiAnalysis(record,sourceView) {
   const dialog=document.createElement('dialog');
   dialog.className='ds-modal-dialog threat-ai-confirmation';
-  dialog.setAttribute('aria-labelledby','threat-ai-confirmation-title');
+  dialog.setAttribute('aria-label','使用小易分析告警');
   dialog.setAttribute('aria-describedby','threat-ai-confirmation-copy');
-  dialog.dataset.nodeId='106:4581';
-  dialog.innerHTML=modalMarkup({
-    id:'threat-ai-confirmation',title:'使用小易分析',close:false,resizable:false,
-    background:'<span class="ds-data-card-background" data-chart-color-mode="141:8" aria-hidden="true"></span>',
-    headingIcon:'<xiaoyi-owl class="threat-ai-confirmation-avatar" state="idle" paused aria-hidden="true" data-node-id="119:2902"></xiaoyi-owl>',
-    body:`<div id="threat-ai-confirmation-copy" class="threat-ai-confirmation-copy">
-      <p>我可以从这条告警开始，检索和分析相关日志，找出原因并给出有证据的建议。</p>
+  dialog.dataset.nodeId='9:5934';
+  dialog.innerHTML=`
+    <search-owl class="threat-ai-confirmation-avatar" entrance follow-pointer aria-hidden="true" data-node-id="236:3830"></search-owl>
+    <div id="threat-ai-confirmation-copy" class="threat-ai-confirmation-copy" data-node-id="106:4581">
+      <span class="ds-data-card-background" data-chart-color-mode="141:8" aria-hidden="true"></span>
+      <p>我可以从这条告警开始，检索和分析相关日志，找出原因并给出有证据的建议</p>
       <p>分析过程只读，任何变更都会先请你确认。</p>
-    </div>`,
-    actions:renderBottomButtonGroup({
-      node:'106:4634',label:'调查操作',
-      buttons:threatAiButton('取消',{size:'regular',action:'cancel'})+
-        threatAiButton('开始调查',{primary:true,size:'regular',action:'start'})
-    })
-  });
+    </div>
+    ${threatAiButton('开始调查',{primary:true,size:'regular',action:'start'})}
+    ${catalogueButton({type:'icon-button large threat-ai-close',title:'关闭告警分析',icon:'threat-ai/close-large',ink:'color-ff'},false,false,{demo:false})}`;
   dialog.addEventListener('click',event=>{
-    if(event.target.closest('[data-threat-ai-action="cancel"]')){
+    if(event.target.closest('.threat-ai-close')){
       dialog.close();
       return;
     }
@@ -340,7 +335,7 @@ function runThreatAiAnalysis(record,sourceView='threat-alerts') {
     <aside class="ds-ai-conversation threat-ai-timeline" aria-label="告警分析进度" data-node-id="9:5822" data-chart-color-fallback="141:9">
       <span class="ds-data-card-background" aria-hidden="true"></span>
       <header class="ds-ai-header ds-ai-header--owl threat-ai-timeline-header" data-node-id="120:3105">
-        <xiaoyi-owl state="working" aria-hidden="true"></xiaoyi-owl>
+        <search-owl state="working" follow-pointer aria-hidden="true" data-node-id="240:4198"></search-owl>
         <span class="visually-hidden" role="status">正在进行第一步</span>
         <div class="threat-ai-step-indicators" role="progressbar" aria-label="告警分析进度" aria-valuemin="0" aria-valuemax="${stages.length}" data-node-id="120:3106">
           ${stages.map(()=>'<span data-state="pending"></span>').join('')}
@@ -354,7 +349,7 @@ function runThreatAiAnalysis(record,sourceView='threat-alerts') {
   </div>`;
   const timeline=root.querySelector('.threat-ai-timeline');
   const timelineHeader=timeline.querySelector('.threat-ai-timeline-header');
-  const avatar=timelineHeader.querySelector('xiaoyi-owl');
+  const avatar=timelineHeader.querySelector('search-owl');
   const timelineStatus=timelineHeader.querySelector('[role="status"]');
   const timelineIndicators=timelineHeader.querySelector('.threat-ai-step-indicators');
   const timelineSteps=Array.from(timelineIndicators.children);
@@ -445,7 +440,9 @@ function runThreatAiAnalysis(record,sourceView='threat-alerts') {
     const finished=Object.hasOwn(reviews,'verification');
     const conclusionReady=activeKey==='conclusion'&&Object.hasOwn(reviews,'conclusion');
     const working=running>=0||(phase==='review'&&!conclusionReady&&!finished);
-    const avatarState=working?'working':'idle';
+    const analysisComplete=finished||(conclusionReady&&!conclusionReport?.actionable);
+    const needsAction=canEditScope()||(conclusionReady&&conclusionReport?.actionable);
+    const avatarState=working?'working':analysisComplete?'complete':needsAction?'found':'idle';
     if(avatar.state!==avatarState)avatar.state=avatarState;
     const ordinal=threatAiStepOrdinals[activeStage];
     const conclusionStatus=conclusionReport?.actionable?'请查看处置建议并执行':'已形成分析结论';

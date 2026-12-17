@@ -1,73 +1,158 @@
-// 生成新增空状态插画的浅色 / 深色 SVG。
-// 沿用现有三张空状态的设计语言：1.5px 圆角描边主体、品牌蓝 64% / 32% 点缀、
-// 8% 叠加色占位条，以及 0.9px 虚线三角、圆和短线装饰。
+// 空状态插画共用 96px 画板。两套主题使用相同的轮廓和图层顺序。
 import { writeFile } from 'node:fs/promises';
-import { fileURLToPath } from 'node:url';
 
-const out = fileURLToPath(new URL('../../assets/empty-artwork/', import.meta.url));
+const output = new URL('../../assets/empty-artwork/', import.meta.url);
 const palettes = {
-  light: { surface: 'white', stroke: '#D6D7D8', ink: '#0B0B0B' },
-  dark: { surface: '#17181A', stroke: '#404143', ink: 'white' }
+  light: {
+    outline: '#C1C4C9', edge: '#D1D4D8', gleam: '#FFFFFF', motif: '#C5C9CF',
+    face: ['#FFFFFF', '#FBFBFC', '#E9EBEE'], back: ['#F4F5F7', '#D8DCE1'],
+    detail: ['#E0E3E7', '#CDD1D7'], metal: ['#C1C6CD', '#9299A3'],
+    inside: ['#AEB4BD', '#D3D7DD'], ink: '#8E959F', shadow: '#7C8592'
+  },
+  dark: {
+    outline: '#666A70', edge: '#565A60', gleam: '#91959B', motif: '#60646A',
+    face: ['#414449', '#34373B', '#26292D'], back: ['#393C41', '#24262A'],
+    detail: ['#696D74', '#52565D'], metal: ['#C6C9CD', '#8F969F'],
+    inside: ['#15171A', '#36393E'], ink: '#BEC3CA', shadow: '#000000'
+  }
 };
-const brand = '#389FFA';
 
-const shape = (p, d) => `<path d="${d}" fill="${p.surface}" stroke="${p.stroke}" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>`;
-const placeholder = (p, d) => `<path d="${d}" fill="${p.ink}" fill-opacity="0.08"/>`;
-const accent = (d, opacity = 0.64) => `<path d="${d}" fill="${brand}" fill-opacity="${opacity}"/>`;
-const deco = (p, d) => `<path d="${d}" stroke="${p.ink}" stroke-opacity="0.12" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 2.4"/>`;
-const rect = (x, y, w, h, r) => `M${x + r} ${y}H${x + w - r}A${r} ${r} 0 0 1 ${x + w} ${y + r}V${y + h - r}A${r} ${r} 0 0 1 ${x + w - r} ${y + h}H${x + r}A${r} ${r} 0 0 1 ${x} ${y + h - r}V${y + r}A${r} ${r} 0 0 1 ${x + r} ${y}Z`;
-const pill = (x, y, w, h = 5.2) => rect(x, y, w, h, h / 2);
-const circle = (cx, cy, r) => `M${cx - r} ${cy}A${r} ${r} 0 1 0 ${cx + r} ${cy}A${r} ${r} 0 1 0 ${cx - r} ${cy}Z`;
+function definitions(p) {
+  const gradients = ['face', 'back', 'detail', 'metal', 'inside'].map(name => {
+    const shades = p[name];
+    const stops = shades.map((color, i) =>
+      `<stop offset="${i / (shades.length - 1)}" stop-color="${color}"/>`).join('');
+    return `<linearGradient id="${name}" x1="0.35" y1="0" x2="0.58" y2="1">${stops}</linearGradient>`;
+  });
+  gradients.push(`<radialGradient id="ground"><stop stop-color="${p.shadow}" stop-opacity=".21"/><stop offset="1" stop-color="${p.shadow}" stop-opacity="0"/></radialGradient>`);
+  return `<defs>${gradients.join('')}</defs>`;
+}
 
-const artworks = {
-  // 暂无数据：看板卡片 + 叠放的环形图卡片。
+const path = (d, fill, stroke = 'none', weight = 1.15) =>
+  `<path d="${d}" fill="${fill}" stroke="${stroke}" stroke-width="${weight}"/>`;
+const line = (d, color, weight) => path(d, 'none', color, weight);
+const rect = (x, y, w, h, r, fill, stroke = 'none', weight = 1.15) =>
+  `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${fill}" stroke="${stroke}" stroke-width="${weight}"/>`;
+const dot = (cx, cy, r, fill, stroke = 'none', weight = 1.15) =>
+  `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${fill}" stroke="${stroke}" stroke-width="${weight}"/>`;
+const group = (name, items) => `<g id="${name}">${items.join('')}</g>`;
+const face = 'url(#face)';
+const back = 'url(#back)';
+const detail = 'url(#detail)';
+const metal = 'url(#metal)';
+const inside = 'url(#inside)';
+
+function castShadow(cx, cy, rx) {
+  return `<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="4" fill="url(#ground)"/>`;
+}
+
+function glint(x, y, size, color) {
+  return `<g transform="translate(${x} ${y}) scale(${size / 8})">` +
+    path('M0 -4C.65 -1.15 1.15 -.65 4 0C1.15 .65 .65 1.15 0 4C-.65 1.15 -1.15 .65 -4 0C-1.15 -.65 -.65 -1.15 0 -4Z', color) + '</g>';
+}
+
+const drawings = {
+  search: p => [
+    castShadow(49, 78, 32),
+    glint(76, 22, 8, p.motif),
+    group('纸张', [
+      `<g transform="rotate(9 45 46)">${rect(27, 20, 41, 54, 6, back, p.edge)}</g>`,
+      rect(21, 17, 42, 55, 6, face, p.outline),
+      line('M23 64V23Q23 19 27 19H56', p.gleam, 1),
+      rect(29, 26, 16, 3.5, 1.75, metal),
+      rect(29, 36, 26, 3, 1.5, detail),
+      rect(29, 43, 20, 3, 1.5, detail),
+      rect(29, 50, 14, 3, 1.5, detail)
+    ]),
+    group('放大镜', [
+      line('M68 67L77 76', p.ink, 5.5),
+      line('M68 66L77 75', p.motif, 3),
+      dot(59, 58, 15, face, p.outline),
+      dot(59, 58, 12.5, 'none', p.edge, .8),
+      line('M55 54L63 62M63 54L55 62', p.ink, 2.6)
+    ])
+  ],
+  messages: p => [
+    castShadow(47, 76, 30),
+    glint(22, 21, 8, p.motif),
+    path('M45 20H69C75 20 79 24 79 30V43C79 46 78 48 76 50L80 58L67 52H45C39 52 35 48 35 42V30C35 24 39 20 45 20Z', back, p.outline),
+    group('消息', [
+      path('M28 30H55C62 30 67 35 67 42V52C67 59 62 64 55 64H38L24 73L27 64C20 63 16 59 16 52V42C16 35 21 30 28 30Z', face, p.outline),
+      line('M18 49V42C18 36.5 22.5 32 28 32H53', p.gleam, 1),
+      ...[31, 41.5, 52].map(x => dot(x, 47, 3, metal))
+    ])
+  ],
+  content: p => [
+    castShadow(48, 77, 32),
+    glint(48, 14, 8, p.motif),
+    group('箱盖', [
+      path('M29 33L32 21H64L67 33Z', face, p.outline),
+      path('M29 33H67L72 46H24Z', inside, p.outline),
+      path('M29 33L24 46L11 41L16 28Z', back, p.outline),
+      path('M67 33L72 46L85 41L80 28Z', back, p.outline)
+    ]),
+    group('箱体', [
+      path('M24 46H72V69Q72 74 67 74H29Q24 74 24 69Z', face, p.outline),
+      rect(24.6, 50, 46.8, 6, 0, back),
+      path('M24 46H72L77 54H19Z', face, p.outline),
+      rect(40, 61, 16, 4, 2, inside, p.edge, .7),
+      line('M27 68V58', p.gleam, 1)
+    ])
+  ],
   data: p => [
-    shape(p, rect(12.75, 14.45, 68, 74, 8)),
-    placeholder(p, pill(22.75, 24.45, 30)),
-    accent(circle(60.75, 27.05, 2.8), 0.32),
-    `<path d="M20.75 80.45H60.75" stroke="${p.ink}" stroke-opacity="0.12" stroke-width="1.2" stroke-linecap="round"/>`,
-    placeholder(p, rect(22.75, 56.45, 8, 22, 2)),
-    accent(rect(34.75, 44.45, 8, 34, 2), 0.32),
-    placeholder(p, rect(46.75, 64.45, 8, 14, 2)),
-    shape(p, rect(62.75, 46.45, 40, 40, 6)),
-    `<path d="${circle(82.75, 66.45, 10)}" stroke="${p.ink}" stroke-opacity="0.08" stroke-width="5"/>`,
-    `<path d="M82.75 56.45A10 10 0 0 1 91.41 71.45" stroke="${brand}" stroke-opacity="0.64" stroke-width="5"/>`,
-    deco(p, 'M2.45 4.45L11.71 6.49L5.38 13.19L2.45 4.45Z'),
-    deco(p, circle(105.75, 9.45, 5.5)),
-    deco(p, 'M4.75 50.45V70.45M110.75 24.45V40.45'),
-    deco(p, 'M6.75 99.45L10.75 96.45M10.75 103.45L13.75 99.45')
+    castShadow(48, 76, 34),
+    glint(75, 27, 8, p.motif),
+    group('统计图', [
+      rect(17, 20, 48, 53, 6, face, p.outline),
+      line('M19 60V26Q19 22 23 22H56', p.gleam, 1),
+      rect(24, 28, 20, 3.5, 1.75, detail),
+      rect(24, 49, 6, 15, 1.8, detail),
+      rect(33, 39, 6, 25, 1.8, metal),
+      rect(42, 44, 6, 20, 1.8, detail)
+    ]),
+    group('环形图', [
+      rect(50, 42, 30, 30, 6, face, p.outline),
+      dot(65, 57, 8, 'none', p.edge, 4),
+      line('M65 49A8 8 0 0 1 72.35 60.15', p.ink, 4)
+    ])
   ],
-  // 网络异常：云朵 + 感叹号徽标。
   network: p => [
-    shape(p, 'M30.75 76.45H86.75C95.59 76.45 102.75 69.29 102.75 60.45C102.75 52.05 96.28 45.16 88.05 44.5C85.66 32.55 75.11 23.45 62.35 23.45C52.18 23.45 43.36 29.23 39.05 37.7C37.86 37.54 36.64 37.45 35.39 37.45C23.97 37.45 14.75 46.67 14.75 58.09C14.75 68.24 21.96 76.45 30.75 76.45Z'),
-    placeholder(p, pill(34.75, 50.45, 30)),
-    placeholder(p, pill(34.75, 60.45, 20)),
-    shape(p, circle(82.75, 76.45, 16)),
-    `<path d="M82.75 67.45V77.45" stroke="${brand}" stroke-opacity="0.64" stroke-width="4.6" stroke-linecap="round"/>`,
-    accent(circle(82.75, 84.45, 2.6)),
-    deco(p, circle(9.75, 9.45, 5.5)),
-    deco(p, 'M100.45 4.45L109.71 6.49L103.38 13.19L100.45 4.45Z'),
-    deco(p, 'M58.75 2.45V10.45M4.75 66.45V86.45M110.75 40.45V56.45'),
-    deco(p, 'M98.75 101.45L102.75 98.45M102.75 105.45L105.75 101.45')
+    castShadow(48, 76, 34),
+    glint(20, 27, 7, p.motif),
+    group('云端', [
+      path('M29 63C19 63 13 56 13 48C13 39 20 32 29 32H31C34 25 40 21 48 21C58 21 66 28 67 37C76 37 82 43 82 50C82 57 76 63 68 63Z', face, p.outline),
+      line('M32 35C35 27 41 23 48 23C55 23 61 27 64 34', p.gleam, 1.15),
+      rect(27, 43, 23, 3.5, 1.75, detail),
+      rect(27, 50, 14, 3.5, 1.75, detail)
+    ]),
+    group('异常', [
+      dot(65, 61, 13, face, p.outline),
+      line('M65 54.5V61.5', p.ink, 2.9),
+      dot(65, 67, 1.7, p.ink)
+    ])
   ],
-  // 暂无权限：挂锁 + 品牌色锁孔。
   permission: p => [
-    shape(p, 'M34.75 46.45V36.45A25 25 0 0 1 84.75 36.45V46.45H76.75V36.45A17 17 0 0 0 42.75 36.45V46.45Z'),
-    shape(p, rect(21.75, 44.45, 76, 50, 8)),
-    accent(`${circle(59.75, 63.45, 6.6)}M57.25 66.45H62.25V77.95A2.5 2.5 0 0 1 59.75 80.45A2.5 2.5 0 0 1 57.25 77.95Z`),
-    placeholder(p, pill(31.75, 84.45, 16)),
-    placeholder(p, pill(71.75, 84.45, 16)),
-    deco(p, 'M4.45 4.45L13.71 6.49L7.38 13.19L4.45 4.45Z'),
-    deco(p, circle(106.75, 64.45, 5.5)),
-    deco(p, 'M8.75 56.45V80.45M104.75 14.45V36.45M59.75 0.45V6.45'),
-    deco(p, 'M96.75 100.45L100.75 97.45M100.75 104.45L103.75 100.45')
+    castShadow(48, 77, 30),
+    glint(76, 27, 7, p.motif),
+    group('锁梁', [
+      path('M30 42V34A18 18 0 0 1 66 34V42H59V34A11 11 0 0 0 37 34V42Z', back, p.outline),
+      line('M32 37V34A16 16 0 0 1 60 23.4', p.gleam, 1)
+    ]),
+    group('锁身', [
+      rect(22, 38, 52, 36, 7, face, p.outline),
+      line('M24 62V45Q24 40 29 40H65', p.gleam, 1),
+      path('M45.8 56.6A5 5 0 1 1 50.2 56.6L51 62Q51.2 64 49.3 64H46.7Q44.8 64 45 62Z', metal, p.ink, .7)
+    ])
   ]
 };
 
-for (const [name, build] of Object.entries(artworks)) {
+for (const [name, draw] of Object.entries(drawings)) {
   for (const [theme, palette] of Object.entries(palettes)) {
-    const svg = `<svg width="114" height="106" viewBox="0 0 114 106" fill="none" xmlns="http://www.w3.org/2000/svg">\n${build(palette).join('\n')}\n</svg>\n`;
-    await writeFile(`${out}${name}${theme === 'dark' ? '-dark' : ''}.svg`, svg);
+    const suffix = theme === 'dark' ? '-dark' : name === 'search' ? '-light' : '';
+    const svg = [
+      '<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 96 96" fill="none" stroke-linecap="round" stroke-linejoin="round">',
+      definitions(palette), ...draw(palette), '</svg>', ''
+    ].join('\n');
+    await writeFile(new URL(name + suffix + '.svg', output), svg);
   }
 }
-console.log('empty artwork written:', Object.keys(artworks).join(', '));

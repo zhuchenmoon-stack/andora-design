@@ -17,6 +17,15 @@ function renderLoadingIconPreview(id,title,renderIcon) {
   </section>`;
 }
 
+function renderDotLoader(variant='swap',size=18) {
+  const file=variant==='spiral'?'dots-spiral':'dots-swap';
+  const src=catalogueAssetURL('loading-animations/'+file);
+  return `<picture style="display:flex">
+    <source media="(prefers-reduced-motion:reduce)" srcset="${src}#${file}">
+    <img src="${src}" data-ink="icon-canvas" width="${size}" height="${size}" alt="正在加载" loading="lazy">
+  </picture>`;
+}
+
 function renderLoadingArtwork(name) {
   return ['light','dark'].map(theme=>`<img src="assets/loading-animations/${name}-${theme}.svg" data-preview-theme="${theme}" data-ink="none" alt="" loading="lazy" width="500" height="500">`).join('');
 }
@@ -25,6 +34,8 @@ $('#loading-animations-view .catalogue-grid').insertAdjacentHTML('afterbegin',
   renderLoadingIconPreview('loading-icon-heading','正在加载',size=>
     `<span style="transform:scale(${size/16})">${specimenAsset('icons/d51df','icon-canvas','ds-loading-icon')}</span>`) +
   renderLoadingIconPreview('thinking-icon-heading','思考中',size=>renderAiStatusIcon({size,lazy:true})) +
+  renderLoadingIconPreview('loading-dots-swap-heading','换位',size=>renderDotLoader('swap',size)) +
+  renderLoadingIconPreview('loading-dots-spiral-heading','旋合',size=>renderDotLoader('spiral',size)) +
   [
     ['search','正在搜索','searching'],
     ['analysis','正在分析','analyzing'],

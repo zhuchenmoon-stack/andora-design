@@ -1,4 +1,4 @@
-/* Figma 新布局 927:4214 / 927:7668 / 927:7937 and secondary header 182:1556. */
+/* Figma Header 930:1115 / 930:1117 / 931:1214 and secondary header 182:1556. */
 .app-shell {
   --primary-header-height:56px;
   --page-header-height:48px;
@@ -11,7 +11,7 @@
 .topbar-context { gap:var(--space-8); }
 .topbar-page-actions { display:flex; align-items:center; flex:none; gap:var(--space-8); }
 .topbar-page-actions:empty { display:none; }
-.app-shell:not(.sidebar-collapsed) > .topbar::before {
+:is(.app-shell,.header-example):not(.sidebar-collapsed) > .topbar::before {
   content:""; position:absolute; inset-block:0; inset-inline-start:0;
   box-sizing:border-box; inline-size:var(--sidebar-width);
   z-index:-1; pointer-events:none; background:var(--bg-canvas); border-inline-end:1px solid var(--bg-card-border);

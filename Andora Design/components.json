@@ -1225,30 +1225,35 @@
   "shellSpec": {
     "sidebarWidth": 196,
     "header": {
-      "node": "927:4214",
-      "collapsedNode": "927:7668",
+      "node": "930:1115",
+      "componentSet": "930:1116",
+      "breadcrumbNode": "931:1214",
+      "collapsedNode": "930:1117",
       "scrolledNode": "927:7937",
       "height": 56,
       "background": "--bg-card",
       "scrollDivider": "--bg-card-border"
     },
     "logo": {
-      "node": "927:3519",
+      "node": "930:1020",
       "mark": {
-        "node": "927:3527",
+        "node": "930:1028",
         "asset": "assets/header/brand-mark-source.png",
         "size": 32
       },
       "wordmark": {
-        "node": "927:3520",
+        "node": "930:1021",
         "asset": "assets/header/brand-wordmark.svg",
         "color": "--text-primary"
       },
       "staysVisibleOnSidebarCollapse": false
     },
     "assistant": {
-      "node": "927:4370",
+      "node": "930:1035",
       "label": "智能助手",
+      "iconSize": 28,
+      "componentSet": "1015:3509",
+      "states": {"入场":"1015:3505","待机":"1015:3506","查看":"1015:3507","聆听":"1021:1516","工作":"1015:3508"},
       "height": 32
     }
   },

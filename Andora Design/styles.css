@@ -75,12 +75,12 @@ a { color: inherit; }
   min-width:0; padding-inline:var(--space-4); gap:var(--space-4);
   font-size:var(--font-size-16); line-height:var(--line-height-24); font-weight:700;
 }
-.topbar .ai-entry-dot { --ai-dot-size:32px; }
+.topbar .ai-entry-dot { --ai-dot-size:28px; }
 .topbar-actions { display:flex; align-items:center; gap:var(--space-12); flex:none; }
 .topbar-tools { display:flex; align-items:center; gap:var(--space-8); }
 .icon-button { width: 24px; height: 24px; border-radius: var(--radius-control); display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
 .icon-button.large, .avatar { width: 28px; height: 28px; }
-#theme-toggle img { width: 20px; height: 20px; object-fit: contain; }
+[data-theme-switch] img { width: 20px; height: 20px; object-fit: contain; }
 .icon-button:not(:disabled):is(:hover,[data-state="hover"]) { background: var(--color-overlay-4); }
 img[data-ink="icon-canvas"] { filter: url(#theme-icon-canvas); }
 img[data-ink="icon-input"] { filter: url(#theme-icon-input); }

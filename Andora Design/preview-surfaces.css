@@ -61,7 +61,7 @@
   width:min(var(--loading-animation-size),100%);
 }
 .ds-search-state .ds-loading-animation { width:100%; }
-.ds-empty-artwork { display:grid; place-items:center; width:min(var(--empty-artwork-size,150px),100%); aspect-ratio:1; }
-.ds-empty-artwork img { max-width:100%; height:auto; }
+.ds-empty-artwork { display:grid; grid-template-columns:minmax(0,1fr); place-items:center; width:min(var(--empty-artwork-size,96px),100%); aspect-ratio:1; }
+.ds-empty-artwork img { width:100%; height:auto; }
 [data-theme="light"] :is(.ds-loading-animation,.ds-empty-artwork) [data-preview-theme="dark"],
 [data-theme="dark"] :is(.ds-loading-animation,.ds-empty-artwork) [data-preview-theme="light"] { display:none; }

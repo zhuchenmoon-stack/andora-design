@@ -1,32 +1,30 @@
 /* High-risk alert analysis, Figma 9:5934, 9:4101 and 15:9462. */
-.threat-ai-confirmation:modal { --dialog-top:max(var(--space-16),21.1111dvh); }
-.threat-ai-confirmation::backdrop { background:var(--color-overlay-bg2); }
-.threat-ai-confirmation .ds-modal {
-  width:540px; isolation:isolate; border-radius:6px; background:transparent; box-shadow:none;
+.threat-ai-confirmation:modal {
+  --bottom-inset:clamp(var(--space-16),7.1111dvh,64px);
+  display:flex; flex-direction:column; align-items:center; gap:var(--space-16);
+  width:500px; height:calc(100dvh - var(--dialog-top) - var(--bottom-inset));
+  overflow:auto; overscroll-behavior:contain;
 }
-.threat-ai-confirmation .ds-modal::after { content:none; }
+.threat-ai-confirmation > * { flex:none; }
+.threat-ai-confirmation::backdrop { background:var(--color-overlay-bg2); }
+.threat-ai-confirmation-avatar { --ai-dot-size:clamp(64px,18dvh,100px); }
 .threat-ai-confirmation .ds-data-card-background {
   --data-card-gradient-start:var(--chart-color-green-100);
   --data-card-gradient-end:var(--chart-color-blue-100);
-  --data-card-gradient-angle:117.37deg;
+  --data-card-gradient-angle:144.4244deg;
   --data-card-gradient-inset:6.39% 1.71% 2.3% 2.76%;
   --data-card-tint-radius:6px;
 }
-.threat-ai-confirmation .ds-modal-heading {
-  min-height:52px; gap:var(--space-4); padding:0 var(--space-12); box-shadow:none;
-}
-.threat-ai-confirmation-avatar { --ai-dot-size:48px; }
-.threat-ai-confirmation .ds-modal-body { padding-block-start:var(--space-12); }
 .threat-ai-confirmation-copy {
-  display:grid; align-content:center; min-height:52px; padding:var(--space-8) var(--space-12);
-  border-radius:var(--radius-control); background:var(--color-overlay-4);
-  line-height:var(--line-height-22); overflow-wrap:anywhere;
+  position:relative; isolation:isolate; display:grid; align-content:center;
+  width:100%; min-height:72px; padding:var(--space-12); border-radius:6px;
+  text-align:center; font-size:var(--font-size-14); line-height:var(--line-height-22);
+  overflow-wrap:anywhere; text-wrap:balance;
 }
 .threat-ai-confirmation-copy p { margin:0; }
-.threat-ai-confirmation .ds-modal-footer { display:block; height:auto; padding:0; }
-.threat-ai-confirmation .ds-modal-footer::before { content:none; }
-.threat-ai-confirmation .ds-bottom-actions { box-shadow:inset 0 1px var(--color-overlay-4); }
-.threat-ai-confirmation .ds-bottom-actions .primary { min-width:82px; }
+.threat-ai-confirmation .primary { min-width:82px; }
+.threat-ai-confirmation .threat-ai-close { margin-top:auto; padding-top:2px; outline-offset:-1px; }
+.threat-ai-confirmation .threat-ai-close:hover { background:var(--ff-overlay-16); }
 
 .workspace:has(> #main > #threat-ai-analysis-view:not([hidden])) {
   container-type:size; --content-padding-bottom:var(--space-16);

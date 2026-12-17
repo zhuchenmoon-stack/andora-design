@@ -1,7 +1,17 @@
 .workspace:has(> #main > #log-search-results-view:not([hidden])) {
-  --content-scrollbar-width:0px;
   --content-padding-bottom:var(--space-16);
   overflow-anchor:none;
+}
+
+/* As in the alert list, only the records use the space left below the controls. */
+#main:has(> #log-search-results-view:not([hidden]) .log-results-events[data-state="ready"]) {
+  block-size:calc(100% - var(--page-header-height));
+}
+#log-search-results-view:has(.log-results-events[data-state="ready"]) {
+  flex:1; min-block-size:0; grid-template-rows:minmax(0,auto) 1fr;
+}
+#log-search-results-view:has(.log-results-events[data-state="ready"]) .log-results-query {
+  align-content:start; overflow:auto; scrollbar-width:thin;
 }
 
 #log-search-results-view, .log-results-query, .log-results-events, .log-results-tab-area, .log-results-controls, .log-results-list-panel {
@@ -18,13 +28,8 @@
 }
 .log-results-query-heading .ds-time-trigger { margin-inline-start:auto; padding-inline-end:var(--space-8); }
 .log-results-events { gap:0; }
-.log-results-tab-area {
-  /* A short panel still leaves enough scroll room for the tabs to reach the header. */
-  min-block-size:calc(100dvh - var(--primary-header-height) - var(--content-padding-bottom));
-  align-content:start; gap:0;
-}
+.log-results-tab-area { grid-template-rows:auto 1fr; gap:0; }
 .log-results-controls {
-  position:sticky; top:0; z-index:2;
   padding-block:var(--space-8); background:var(--bg-card);
 }
 #log-search-results-view h2 {
@@ -79,7 +84,6 @@
   position:static; order:-1; display:grid; place-items:center; width:14px; height:14px; flex:none;
 }
 .log-results-count[data-state="loading"] .ds-data-card-value strong { font-size:var(--font-size-14); }
-#log-search-results-view:has(.log-results-list[data-full-event],.log-results-record[data-expanded]) .log-results-count[data-state="ready"] { gap:var(--space-12); }
 .log-results-status {
   text-align:center; color:var(--text-secondary);
 }
@@ -100,14 +104,22 @@
   --log-single-row-height:34px;
   display:grid; align-content:start; gap:var(--space-8); min-width:0; margin:0; padding:0; list-style:none;
 }
-.log-results-list-panel { gap:var(--space-8); }
+.log-results-list-panel { grid-template-rows:1fr auto; }
+.log-results-list-frame { min-width:0; min-block-size:80px; }
+#log-results-viewport {
+  position:absolute; inset:0; max-block-size:none;
+  overflow-x:hidden; overscroll-behavior-y:contain;
+}
+#log-results-viewport .log-results-record-head { padding-inline-end:var(--space-12); }
+.log-results-list-frame .ds-list-scrollbar { inset-block:1px; inline-size:10px; }
+.log-results-list-frame .ds-list-scrollbar-thumb { inset-inline-end:2px; opacity:1; }
 .log-results-record {
   min-width:0; background:var(--color-overlay-2); border-radius:var(--radius-control);
 }
 .log-results-record:hover { background:var(--color-overlay-4); }
 .log-results-record[data-expanded] {
   background:var(--bg-modal);
-  /* Keep the edge visible when the card meets the sticky toolbar. */
+  /* Keep the edge visible against the toolbar. */
   box-shadow:inset 0 0 0 1px var(--color-overlay-12), 0 0 8px var(--modal-shadow);
 }
 .log-results-record-head {
@@ -174,10 +186,13 @@
   .log-results-raw::-webkit-scrollbar-thumb { background:var(--button-border); border-radius:var(--radius-xs); }
 }
 .log-results-pagination { justify-self:end; max-width:100%; margin-inline:0; padding-inline:0; }
-.log-results-back-to-top { position:fixed; inset-inline-end:var(--space-24); inset-block-end:58px; z-index:2; }
+.log-results-list-panel :is(.ds-pagination,.pagination-pages) {
+  flex-wrap:wrap; justify-content:flex-end; max-width:100%; height:auto;
+}
+.log-results-back-to-top { position:absolute; inset-inline-end:var(--space-16); inset-block-end:var(--space-12); z-index:2; }
 .log-results-back-to-top img { transform:translateY(-.25px); }
-.log-results-list[data-full-event] ~ .log-results-back-to-top { display:none; }
 .log-results-extra {
+  align-self:start; max-block-size:100%; overflow:auto;
   display:grid; gap:var(--space-16); padding:var(--space-16); min-width:0;
   border:1px solid var(--bg-card-border); border-radius:var(--radius-control);
 }

@@ -798,3 +798,17 @@ img[data-ink="green-text"] { filter:url(#theme-green-text); }
 @container description-examples (max-width:240px) {
   .ds-desc.is-vertical { --desc-columns:1; }
 }
+
+#header-examples .specimen-live { display:grid; grid-template-columns:minmax(0,1fr); width:100%; min-width:0; gap:var(--space-16); }
+.header-example { min-width:0; overflow-x:auto; }
+.header-example-label { color:var(--text-secondary); font-size:var(--font-size-12); margin-bottom:var(--space-8); }
+.header-example > .topbar { height:56px; min-width:780px; grid-area:auto; }
+#xiaoyi-states .specimen-live { width:100%; min-width:0; container:xiaoyi / inline-size; }
+#xiaoyi-states .loading-icon-sizes figure { grid-template-rows:100px auto; }
+/* Keep all seven previews together, then wrap into balanced rows of four and three. */
+@container xiaoyi (796px <= width < 844px) {
+  #xiaoyi-states .loading-icon-sizes { column-gap:var(--space-16); }
+}
+@container xiaoyi (width < 796px) {
+  #xiaoyi-states .loading-icon-sizes { max-width:472px; }
+}

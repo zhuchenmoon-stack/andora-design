@@ -141,6 +141,8 @@
 
 图标旁已有「加载中」文字时使用空的 `alt`。系统启用减少动态效果时，图标显示为静止的圆弧。通过 `catalogueButton` 的 `loadingLabel` 配置按钮加载文案，操作执行期间设置 `aria-busy="true"` 和 `aria-disabled="true"` 并拦截重复触发。
 
+三点加载动画使用 `renderDotLoader('swap', 18)`（换位）或 `renderDotLoader('spiral', 18)`（旋合）。两款均为 1.8 秒循环，三个点均为 100% 不透明，使用 `data-ink="icon-canvas"` 跟随主题。独立 SVG 位于 `assets/loading-animations/dots-*.svg`，内联时读取 `--icon-canvas`。开启减少动态效果时显示静态三点。
+
 ## 图表库
 
 图表库首项为 Figma「自适应图表-周数量」（241:3983）。左侧为周一至周日，右侧为 24 列 14px 小时点阵，时间标签随对应列居中，列间距随可用宽度变化。宽度不足时，时间区域可横向滚动，星期标签留在左侧。预览用图表橙色色阶展示示例数量，零值保留原稿的淡色点阵。可通过侧栏「图表库」或 `?view=charts` 进入。

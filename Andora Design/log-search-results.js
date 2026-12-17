@@ -36,7 +36,7 @@ const logSearchResults=(()=>{
   },false,false,{demo:false,labelSlot:true,size:'small'});
   const backToTopButton=catalogueButton({
     title:'回到顶部',label:'回到顶部',type:'icon-button large log-results-back-to-top',icon:'icons/a98b9'
-  },false,false,{demo:false,floating:true}).replace('<button ','<button data-node-id="499:8445" aria-controls="workspace" hidden ');
+  },false,false,{demo:false,floating:true}).replace('<button ','<button data-node-id="499:8445" aria-controls="log-results-viewport" hidden ');
   const code=(text,label)=>catalogueCodeContainer({source:text.split(/\r?\n/),label,lineNumbers:false,language:'plain',highlightedLines:new Set()});
   const querySubmit=catalogueButton({title:'搜索',label:'搜索',type:'primary'},false,true,{demo:false,submit:true});
   root.innerHTML=`
@@ -78,9 +78,16 @@ const logSearchResults=(()=>{
           </div>
         </div>
         <div id="log-results-list-panel" class="log-results-list-panel" role="tabpanel" data-node-id="490:2629">
-          <ul class="log-results-list" data-node-id="834:3783" aria-label="日志列表"></ul>
-          <div class="log-results-pagination pagination-scroll" data-node-id="834:3794">${renderPagination('log-results-page-size',{size:'small',node:'834:3795',label:'日志结果分页'})}</div>
-          ${backToTopButton}
+          <div class="ds-list-frame log-results-list-frame">
+            <div class="ds-list-scroll" id="log-results-viewport" role="region" aria-label="日志记录" tabindex="0">
+              <ul class="log-results-list" data-node-id="834:3783" aria-label="日志列表"></ul>
+            </div>
+            <div class="ds-list-scrollbar" role="scrollbar" aria-label="日志列表纵向滚动" aria-orientation="vertical" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0" hidden>
+              <span class="ds-list-scrollbar-thumb" aria-hidden="true"></span>
+            </div>
+            ${backToTopButton}
+          </div>
+          <div class="log-results-pagination" data-node-id="834:3794">${renderPagination('log-results-page-size',{size:'small',node:'834:3795',label:'日志结果分页'})}</div>
         </div>
         <div id="log-results-chart-panel" class="log-results-extra" role="tabpanel" hidden></div>
         <div id="log-results-ai-panel" class="log-results-extra" role="tabpanel" hidden></div>
@@ -102,23 +109,21 @@ const logSearchResults=(()=>{
   const countTitle=$('#log-results-count-title',countCard);
   const count=$('strong',countCard);
   const tabArea=$('.log-results-tab-area',root);
-  const controls=$('.log-results-controls',root);
   const toolbar=$('.log-results-toolbar',root);
   const list=$('.log-results-list',root);
+  const viewport=$('#log-results-viewport',root);
+  wireDataList(viewport.closest('.ds-list-frame'));
   const workspace=root.closest('.workspace');
   const backToTop=$('.log-results-back-to-top',root);
   backToTop.addEventListener('click',()=>{
     const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;
-    workspace.scrollTo({top:0,behavior:reducedMotion?'instant':'smooth'});
+    viewport.scrollTo({top:0,behavior:reducedMotion?'instant':'smooth'});
   });
   const topbar=$('.topbar',workspace.closest('.app-shell'));
-  const tabsPinOffset=()=>tabArea.getBoundingClientRect().top-topbar.getBoundingClientRect().bottom;
   function syncBackToTop() {
-    backToTop.hidden=root.hidden||tabArea.hidden||tabsPinOffset()>0;
+    backToTop.hidden=list.hasAttribute('data-full-event')||viewport.scrollTop<=0;
   }
-  const backToTopObserver=new ResizeObserver(syncBackToTop);
-  backToTopObserver.observe(root);
-  backToTopObserver.observe(workspace);
+  viewport.addEventListener('scroll',syncBackToTop,{passive:true});
   const timeTrigger=$('[data-time-picker]',root);
   const timePicker=window.dsTimePicker.attach(timeTrigger);
   const pageControl=$('.ds-pagination',root);
@@ -129,6 +134,7 @@ const logSearchResults=(()=>{
   const downloadLabel=$('[data-button-label]',download);
   const tabs=$$('.tabs-underline .tab',root);
   const panels=$$('[role="tabpanel"]',root);
+  const scrollers=[viewport,...panels.slice(1)];
   const tabScrollOffsets=panels.map(()=>0);
   const displayControl=$('[data-select="log-results-display"]',root);
   displayControl.dataset.nodeId='834:3775';
@@ -143,6 +149,7 @@ const logSearchResults=(()=>{
   function setDisplayMode(value) {
     const full=value==='full';
     list.toggleAttribute('data-full-event',full);
+    syncBackToTop();
     toolbar.dataset.nodeId=full?'492:3118':'834:3774';
     settingsIcon.src=catalogueAssetURL(full?'log-search-results/ef76d':'log-search/config');
     downloadLabel.textContent=full?'下载CSV':'下载';
@@ -263,9 +270,11 @@ const logSearchResults=(()=>{
     list.innerHTML=filtered.slice(Math.max(0,start-1),end).map(event=>row(event,skeleton)).join('');
     if(!skeleton)list.removeAttribute('aria-busy');
   }
-  function revealBelowControls(element) {
-    const overlap=controls.getBoundingClientRect().bottom-element.getBoundingClientRect().top;
-    if(overlap>0)workspace.scrollBy({top:-overlap,behavior:'instant'});
+  function revealRecord(record) {
+    const bounds=viewport.getBoundingClientRect();
+    const row=record.getBoundingClientRect();
+    // Scroll only as far as needed. For tall details keep the row header visible.
+    viewport.scrollTop+=Math.min(row.top-bounds.top,Math.max(0,row.bottom-bounds.bottom));
   }
 
   function renderChartOrSummary() {
@@ -320,6 +329,8 @@ const logSearchResults=(()=>{
     renderList();
     renderChartOrSummary();
     showResultState(filtered.length?'ready':'empty');
+    scrollers[tabIndex].scrollTop=0;
+    syncBackToTop();
   }
 
   function clearSearchTimers() {
@@ -350,13 +361,11 @@ const logSearchResults=(()=>{
 
   function switchTab(index) {
     if(index===tabIndex)return;
-    const scrollTop=workspace.scrollTop;
-    const pinTop=scrollTop+tabsPinOffset();
-    // Share the page position above the sticky tabs and remember each panel's reading position below them.
-    tabScrollOffsets[tabIndex]=Math.max(0,scrollTop-pinTop);
+    tabScrollOffsets[tabIndex]=scrollers[tabIndex].scrollTop;
     setTab(index);
     renderChartOrSummary();
-    workspace.scrollTop=scrollTop<pinTop?scrollTop:pinTop+tabScrollOffsets[index];
+    scrollers[index].scrollTop=tabScrollOffsets[index];
+    syncBackToTop();
   }
 
   tabs.forEach((tab,index)=>{
@@ -373,7 +382,6 @@ const logSearchResults=(()=>{
     });
   });
   workspace.addEventListener('scroll',()=>{
-    syncBackToTop();
     if(timeTrigger.getAttribute('aria-expanded')==='true'&&timeTrigger.getBoundingClientRect().bottom<=topbar.getBoundingClientRect().bottom){
       timePicker.close();
     }
@@ -381,7 +389,8 @@ const logSearchResults=(()=>{
   pageControl.addEventListener('paginationchange',()=>{
     if(root.hidden||results.dataset.state!=='ready')return;
     renderList(true);
-    if(tabIndex===0)revealBelowControls(list);
+    viewport.scrollTop=0;
+    syncBackToTop();
     // Local results are immediate, so let the loading state show briefly as in the alert list.
     pageTimer=setTimeout(renderList,420);
   });
@@ -423,7 +432,7 @@ const logSearchResults=(()=>{
       if(expanded)setRecordExpanded(expanded,false);
       if(trigger!==expanded){
         setRecordExpanded(trigger,true);
-        revealBelowControls(trigger.closest('.log-results-record'));
+        revealRecord(trigger.closest('.log-results-record'));
       }
     }else if(trigger.hasAttribute('data-log-field')){
       toggleEventField(trigger.dataset.logField);

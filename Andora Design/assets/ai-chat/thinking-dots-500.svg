@@ -1,39 +1,32 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="500" height="500" viewBox="0 0 500 500" role="img" aria-label="思考中">
   <title>思考中</title>
-  <desc>中心大点停留 0.3 秒，回弹分成三点，沿初始倾角 45° 的椭圆环绕。随后轨道压平到 30° 并缓慢摆动。</desc>
+  <desc>三点从中心依次弹出，沿左右起伏的椭圆环绕，近大远小。</desc>
   <style>
     @import url("../../tokens.css");
 
-    :root { color-scheme: light dark; }
+    :root { color-scheme: only light; background: transparent; }
     .dot {
-      fill: var(--color-brand, #389ffa);
-      transform-box: fill-box;
-      transform-origin: 50% 50%;
-      transform: scale(1.4);
-      will-change: transform;
+      fill: var(--icon-canvas, #4e5152);
     }
+    :root[data-theme="dark"] .dot { fill: var(--icon-canvas, #75787b); }
   </style>
-    <circle class="dot" cx="250" cy="250" r="46"/>
-    <circle class="dot" cx="250" cy="250" r="46"/>
-    <circle class="dot" cx="250" cy="250" r="46"/>
+    <circle class="dot" cx="250" cy="250" r="57.2"/>
+    <circle class="dot" cx="250" cy="250" r="57.2"/>
+    <circle class="dot" cx="250" cy="250" r="57.2"/>
   <script><![CDATA[
   (function () {
+    function syncTheme() {
+      document.documentElement.dataset.theme = location.hash === '#dark' ? 'dark' : 'light';
+    }
+    syncTheme();
+    window.addEventListener('hashchange', syncTheme);
     var dots = [].slice.call(document.querySelectorAll('.dot'));
     if (!dots.length) return;
 
-    var R = 195;
-    var ORBIT = 2.5, W = 0.45, PH = Math.PI * 1.5;
+    // 与换位、旋合的最大半径一致：1.51 / 13.2 × 500。
+    var R = 154, TAU = 2 * Math.PI, ORBIT = 2.4;
     var HOLD = 0.3, STAGGER = 0.1, SPLIT_DURATION = 0.4;
     var SPLIT = HOLD + (dots.length - 1) * STAGGER + SPLIT_DURATION;
-    var FLATTEN = 1.6, INTRO = SPLIT + FLATTEN;
-    var INITIAL_TILT = 45, REST_TILT = 30, TILT_PERIOD = 12;
-    var COS30 = Math.cos(REST_TILT * Math.PI / 180);
-
-    // 单圈缓入：远端慢、近端快
-    function turns(t) {
-      var x = t / ORBIT, lap = Math.floor(x), f = x - lap;
-      return lap + (1 - W) * f + W * f * f;
-    }
 
     // easeOutBack：快速弹出、轻微过冲、回弹落位；每点错峰出发
     function splitAt(t, i) {
@@ -42,35 +35,27 @@
       return 1 + c3 * Math.pow(u - 1, 3) + c1 * Math.pow(u - 1, 2);
     }
 
-    // 分解时保持 45°，开始环绕后再逐渐压平。
-    function state(t) {
-      if (t < SPLIT) return { tilt: INITIAL_TILT, orb: 0 };
-      if (t < INTRO) {
-        var tau = t - SPLIT, v = tau / FLATTEN;
-        return { tilt: INITIAL_TILT + (REST_TILT - INITIAL_TILT) * (0.5 - 0.5 * Math.cos(Math.PI * v)), orb: turns(tau) };
-      }
-      var tau = t - INTRO;
-      return { tilt: REST_TILT * Math.cos(2 * Math.PI * tau / TILT_PERIOD), orb: turns(FLATTEN + tau) };
-    }
-
     function render(t) {
-      var st = state(t);
-      var tilt = st.tilt * Math.PI / 180;
-      var depth = Math.cos(tilt) / COS30;
+      var phase = TAU * Math.max(0, t - SPLIT) / ORBIT;
+      // 两圈回到同一姿态，速度在跨圈时保持连续。
+      var orbit = phase - 0.27 * Math.sin(phase);
+      var pitch = Math.sin((31 + 12 * Math.cos(phase)) * Math.PI / 180);
+      var roll = 0.42 * Math.sin(phase / 2) + 0.10 * Math.sin(phase * 1.5);
+      var cos = Math.cos(roll), sin = Math.sin(roll);
       dots.forEach(function (dot, i) {
-        var angle = 2 * Math.PI * (st.orb + i / dots.length) + PH;
+        var angle = orbit + TAU * i / dots.length - Math.PI / 2;
         var spread = splitAt(t, i);
-        var dx = R * spread * Math.cos(angle);
-        var dy = R * spread * Math.sin(angle) * Math.sin(tilt);
-        var orbitScale = 0.9 + 0.1 * Math.sin(angle) * depth;
-        var scale = 1.4 + (orbitScale - 1.4) * Math.min(1, spread);
-        dot.style.transform = 'translate(' + dx.toFixed(2) + 'px,' + dy.toFixed(2) +
-                              'px) scale(' + scale.toFixed(3) + ')';
+        var x = R * spread * Math.cos(angle);
+        var y = R * spread * Math.sin(angle) * pitch;
+        var scale = 1 - 0.17 * (1 - Math.sin(angle)) * Math.min(1, spread);
+        dot.setAttribute('cx', (250 + x * cos - y * sin).toFixed(2));
+        dot.setAttribute('cy', (250 + x * sin + y * cos).toFixed(2));
+        dot.setAttribute('r', (57.2 * scale).toFixed(2));
       });
     }
 
     var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (reduce || !window.requestAnimationFrame) { render(INTRO); return; }
+    if (reduce || !window.requestAnimationFrame) { render(SPLIT); return; }
 
     var start = null;
     function loop(now) {

@@ -55,12 +55,12 @@ async function copyButtonText(button,text,{fallback=false}={}) {
 
 // A quiet gallery: one live specimen, its caption, and disabled variants below.
 const emptyArtworkExamples=[
-  ['search','搜索内容为空','493:6255'],
-  ['messages','暂无消息','493:6289'],
-  ['content','暂无内容','493:6303'],
-  ['data','暂无数据'],
-  ['network','网络异常'],
-  ['permission','暂无权限']
+  ['search','搜索内容为空','1034:1280'],
+  ['messages','暂无消息','1034:1319'],
+  ['content','暂无内容','1034:1342'],
+  ['data','暂无数据','1034:1373'],
+  ['network','网络异常','1034:1404'],
+  ['permission','暂无权限','1034:1431']
 ];
 const cataloguePagesWithRail={components:'通用组件目录','data-display':'内容展示目录'};
 const dataDisplayCards=new Set([
@@ -68,7 +68,7 @@ const dataDisplayCards=new Set([
   'small-value','chart-tooltip','code-container','content-card','event-timeline','info-bar','important-info-bar','tool-entry-card','personal-card','accordion','list','description-list','settings-list',
   'left-label-form','top-label-form','empty-artwork','multi-select-list','title-description'
 ]);
-const agentCards=new Set(['ai-conversation','ai-result-card']);
+const agentCards=new Set(['xiaoyi-states','ai-conversation','ai-result-card']);
 function componentCataloguePage(id) {
   if(agentCards.has(id))return 'agent-components';
   return dataDisplayCards.has(id)?'data-display':'components';
@@ -110,6 +110,8 @@ const sections = [
   {id:'tabs',title:'选项卡',node:'241:2909',kind:'tabs'},
   {id:'underline-tabs',title:'描边选项卡',node:'488:2092',kind:'underline-tabs'},
   {id:'top-filters',title:'单选/多选-顶部筛选',node:'542:3254',kind:'top-filters'},
+  {id:'header-examples',title:'Header 页眉',node:'930:1116',kind:'header-examples'},
+  {id:'xiaoyi-states',title:'小易 · 智能体形象',node:'1015:3509',kind:'xiaoyi-states'},
   {id:'breadcrumbs',title:'面包屑',node:'349:2737',kind:'breadcrumbs'},
   {id:'steps',title:'步骤条',node:'962:4285',kind:'steps',variants:{default:'962:4284',description:'962:4286'}},
   {id:'vertical-steps',title:'纵向步骤条',node:'698:7659',kind:'vertical-steps',variants:{default:'698:7296',failed:'701:4036'}},
@@ -144,7 +146,7 @@ const sections = [
   {id:'confirmation',title:'对话框',node:'608:2825',kind:'confirmation'},
   {id:'ai-conversation',title:'AI 对话框',node:'542:3478',kind:'ai-conversation'},
   {id:'ai-result-card',title:'AI 结果卡片',node:'542:3991',kind:'ai-result-card'},
-  {id:'empty-artwork',title:'空状态',node:'493:4840',kind:'empty-artwork',aliases:['缺省图标',...emptyArtworkExamples.map(([,title])=>title)]}
+  {id:'empty-artwork',title:'空状态',node:'1034:1454',kind:'empty-artwork',aliases:['缺省图标',...emptyArtworkExamples.map(([,title])=>title)]}
 ];
 function renderSidebarNavItem(label,icon,attributes='',{example=false,chevron=false}={}) {
   const artwork=icon?`<span class="nav-icon">${specimenAsset(icon,'text-secondary')}</span>`:'';
@@ -1020,6 +1022,16 @@ function renderCatalogueCard(s) {
     live=catalogueTabs({labels:['列表','统计','模式'],label:'描边选项卡 · 列表选中',underline:true,node:'488:2091'});
   }
   if(s.kind==='top-filters')live=renderTopFilterExamples();
+  if(s.kind==='header-examples')live=renderHeaderExamples();
+  if(s.kind==='xiaoyi-states')live='<div class="loading-icon-sizes">'+[
+    ['entry','入场','1015:3505'],['idle','待机','1015:3506'],
+    ['viewing','查看','1015:3507'],['listening','聆听','1021:1516'],
+    ['working','工作','1015:3508'],['found','有发现'],['complete','分析完成']
+  ].map(([state,label,node])=>`
+    <figure${node?` data-node-id="${node}"`:''}>
+      <search-owl state="${state}" preview-loop max-fps="30" style="--ai-dot-size:100px" aria-hidden="true"></search-owl>
+      <figcaption>${label}</figcaption>
+    </figure>`).join('')+'</div>';
   if(s.kind==='breadcrumbs')live='<div class="breadcrumb-examples"><button type="button" class="button" data-breadcrumb-preview>预览页眉面包屑</button></div>';
   if(s.kind==='steps'){
     live=catalogueSteps(s.variants);
@@ -1104,14 +1116,30 @@ const catalogueLayout = [
   ['text-button',2,208],['background-button',2,168],['buttons',2,196],['primary-button',2,196],['inverse-button',2,196],['caution-button',2,196],['icon-label',2,196],['icon-primary',2,196],['text-icon',2,224],
   ['dropdown',2,180],['split-button',2,192],['small-icon',2,140],['large-icon',2,140],['data-button',2,136],['tags',4,254],['icon-tags',4,380],['table-actions',2,160],['number',4,180],
   ['select',12,700],['image-upload',6,402],['file-upload',6,672],['time-select',4,330],['notifications',3,316],['input',4,280],['search',4,280],['checkbox',4,300],
-  ['textarea',12,660],['verification-code',6,412],['risk-filter',6,525],['slider',6,346],['ai-result-card',4,357],['radio',4,300],['switch',2,140],['small-value',2,200],['chart-tooltip',3,242],['general-tooltip-example',3,272],['side-navigation',4,220],
-  ['tabs',6,300],['underline-tabs',6,234],['top-filters',6,516],['breadcrumbs',6,343],['steps',12,0],['vertical-steps',12,506],['pagination',6,412],['code-container',6,664],['content-card',6,632],['event-timeline',12,0],
+  ['textarea',12,660],['verification-code',6,412],['risk-filter',6,525],['slider',6,346],['xiaoyi-states',12,0],['ai-result-card',4,357],['radio',4,300],['switch',2,140],['small-value',2,200],['chart-tooltip',3,242],['general-tooltip-example',3,272],['side-navigation',4,220],
+  ['tabs',6,300],['underline-tabs',6,234],['top-filters',6,516],['header-examples',12,0],['breadcrumbs',6,343],['steps',12,0],['vertical-steps',12,506],['pagination',6,412],['code-container',6,664],['content-card',6,632],['event-timeline',12,0],
   ['ai-conversation',4,428],['modals',6,510],['drawer',6,240],['confirmation',6,460],['table',6,724],['scroll-table',6,724],['batch-table',12,724],['table-bulk',12,1000],
   ['info-bar',6,600],['important-info-bar',12,860],['tool-entry-card',6,426],['avatar-dropdown',3,220],['personal-card',9,800],['accordion',12,672],['list',12,675],['anchor',12,584],
   ['description-list',12,1200],['settings-list',6,575],['left-label-form',12,747],['top-label-form',12,1039],
   ['multi-select-list',12,0],['title-description',12,0],['empty-artwork',12,0],
   ['bottom-button-group',12,440]
 ];
+function renderHeaderExamples() {
+  const source=document.querySelector('.app-shell > .topbar');
+  return [['默认','930:1115'],['收起侧栏','930:1117'],['面包屑','931:1214']].map(([label,node])=>{
+    const bar=source.cloneNode(true);
+    bar.inert=true;
+    bar.querySelector('.ai-entry-dot').removeAttribute('follow-pointer');
+    bar.dataset.nodeId=node;
+    bar.querySelectorAll('[id]').forEach(el=>el.removeAttribute('id'));
+    bar.querySelectorAll('[aria-controls]').forEach(el=>el.removeAttribute('aria-controls'));
+    bar.querySelector('.topbar-title').outerHTML='<span class="topbar-title">首页</span>';
+    if(label==='面包屑')bar.querySelector('.topbar-heading').replaceChildren(
+      createBreadcrumbs(['数据库配置','数据库输出','新建输出'].map(label=>({label}))));
+    return `<div class="header-example${label==='收起侧栏'?' sidebar-collapsed':''}"><div class="header-example-label">${label}</div>${bar.outerHTML}</div>`;
+  }).join('');
+}
+
 function renderComponentCatalogue() {
   const orderedSections=catalogueLayout.map(([id])=>sections.find(section=>section.id===id));
   const rails=Object.entries(cataloguePagesWithRail).map(([page,label])=>{

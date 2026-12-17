@@ -47,11 +47,12 @@ const interactive = selector => $$(selector).filter(node => !node.closest('[iner
 function toast(message, options) { return window.dsNotifications.show(message, options); }
 function setTheme(theme) {
   document.documentElement.dataset.theme=theme;
+  $$('iframe.ds-ai-status-icon').forEach(frame=>frame.src=frame.src.split('#')[0]+'#'+theme);
   const button=$('#theme-toggle'), next=theme==='dark'?'白天模式':'黑夜模式';
   button.setAttribute('aria-label',`切换为${next}`);
   button.dataset.name=next;
-  $('img',button).src=theme==='dark'?'assets/header/sun.svg':'assets/header/moon.svg';
-  $('#account-menu-toggle img').src=`assets/header/avatar-${theme}.svg`;
+  $$('.topbar [data-theme-switch] img').forEach(icon=>icon.src=theme==='dark'?'assets/header/moon.svg':'assets/header/sun.svg');
+  $$('.topbar .avatar img').forEach(icon=>icon.src=`assets/header/avatar-${theme}.svg`);
   updateStepperFilters();
   try {localStorage.setItem('design-system-theme',theme);}catch{}
 }

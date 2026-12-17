@@ -64,7 +64,7 @@ function renderMessageAttachments(list=[]) {
 function renderAiConversation(id,{resultsHeader=false}={}) {
   const title='<strong>你的日志分析助手</strong>';
   const header=resultsHeader
-    ? `<header class="ds-ai-header ds-ai-header--owl" data-node-id="120:3511"><xiaoyi-owl state="idle" aria-hidden="true"></xiaoyi-owl>${title}</header>`
+    ? `<header class="ds-ai-header ds-ai-header--owl" data-node-id="120:3511"><search-owl state="idle" aria-hidden="true"></search-owl>${title}</header>`
     : `<header class="ds-ai-header"><log-ai-dot state="default" aria-hidden="true"></log-ai-dot>${title}${conversationButton('新对话','new',{type:'left-icon',icon:'ai-conversation/d6929'})}</header>`;
   const controls=`${conversationButton('添加附件','attach',{icon:'ai-conversation/fa31f',type:'icon-button large',small:false})}<div class="ds-ai-composer-actions">${selectControl(`${id}-model`,'选择模型')}${conversationButton('发送','send',{type:'primary',disabled:true})}</div>`;
   return `<section class="ds-ai-conversation" id="${escapeHTML(id)}" aria-label="AI 对话框" data-node-id="542:3479" data-chart-color-fallback="141:9">
@@ -95,13 +95,14 @@ function renderAiAnalysisCardExamples() {
   return `<div class="ds-ai-result-examples">${renderAiAnalysisCard({...result,title:'错误日志里出现最多的异常'})}${renderAiAnalysisCard(result,{selected:true})}</div>`;
 }
 
-function renderAiStatusIcon({size=20,lazy=false}={}) {
-  return `<iframe class="ds-ai-status-icon" src="assets/ai-chat/thinking-dots-500.svg" width="${size}" height="${size}"${lazy?' loading="lazy"':''} sandbox="allow-scripts" title="思考中" tabindex="-1" aria-hidden="true"></iframe>`;
+function renderAiStatusIcon({size=18,lazy=false,variant='thinking'}={}) {
+  if(variant==='spiral')return `<span class="ds-ai-status-icon" aria-hidden="true">${renderDotLoader('spiral',size)}</span>`;
+  return `<iframe class="ds-ai-status-icon" src="assets/ai-chat/thinking-dots-500.svg#${document.documentElement.dataset.theme}" width="${size}" height="${size}"${lazy?' loading="lazy"':''} sandbox="allow-scripts" title="思考中" tabindex="-1" aria-hidden="true"></iframe>`;
 }
 
 function renderAiStatus(status,announce=false) {
   const loading=status==='正在生成数据看板'||status==='正在拆解自然语言';
-  const icon=loading?renderAiStatusIcon():'';
+  const icon=loading?renderAiStatusIcon({variant:status==='正在拆解自然语言'?'spiral':'thinking'}):'';
   return `<div class="ds-ai-status"${announce?' role="status"':''}>${icon}<span class="ds-ai-status-label${loading?' ds-loading-text-sweep':''}">${escapeHTML(status)}</span></div>`;
 }
 
@@ -131,7 +132,7 @@ refreshAiMessageWeekdays();
 
 function wireAiConversation(root,{onSubmit,onNew,onResult,previewScrollbar=false}={}) {
   const messages=root.querySelector('.ds-ai-messages');
-  const owl=root.querySelector('.ds-ai-header xiaoyi-owl');
+  const owl=root.querySelector('.ds-ai-header search-owl');
   const dot=root.querySelector('.ds-ai-header log-ai-dot');
   const form=root.querySelector('form');
   const field=form.querySelector('.catalogue-field');
@@ -166,6 +167,7 @@ function wireAiConversation(root,{onSubmit,onNew,onResult,previewScrollbar=false
     return control;
   });
   let items=[],files=[],pendingFiles=[],busy=false,composing=false,selected=-1,pending=null,previewLatestTurn=false;
+  let analysisComplete=false;
   let parseTimer,uploadTimer;
 
   function syncScrollbarExample() {
@@ -191,8 +193,9 @@ function wireAiConversation(root,{onSubmit,onNew,onResult,previewScrollbar=false
   }
   function syncOwl() {
     if(!owl)return;
-    const working=busy||Boolean(pending&&reviewOverlay.hidden);
-    const pose=working?'working':input.value.trim()?'thinking':'idle';
+    if(pending||input.value.trim())analysisComplete=false;
+    const pose=!reviewOverlay.hidden?'found':busy||pending?'working':
+      input.value.trim()?'thinking':analysisComplete?'complete':'idle';
     if(owl.state!==pose)owl.state=pose;
   }
   function syncInput() {
@@ -455,6 +458,8 @@ function wireAiConversation(root,{onSubmit,onNew,onResult,previewScrollbar=false
   window.addEventListener('pagehide',clearAttachments);
   return {
     setMessages(next,{loading=false,selectedResult=null,showLatestTurn=false}={}){
+      // Celebrate whenever an active analysis finishes with an assistant reply, never on restored history.
+      analysisComplete=busy&&!loading&&next.at(-1)?.role==='assistant';
       items=next;
       busy=loading;
       selected=selectedResult?items.findIndex(item=>item.result===selectedResult):-1;
@@ -462,7 +467,7 @@ function wireAiConversation(root,{onSubmit,onNew,onResult,previewScrollbar=false
       renderMessages();
     },
     focus(){input.focus();},
-    reset(){closeReview();input.value='';clearAttachments();syncInput();},
+    reset(){analysisComplete=false;closeReview();input.value='';clearAttachments();syncInput();},
     setDraft(text){
       closeReview();
       input.value=text;

@@ -76,6 +76,7 @@
   <script src="pagination-components.js" defer></script>
   <script src="code-container.js" defer></script>
   <script src="components/xiaoyi-owl.js" defer></script>
+  <script src="components/search-owl.js" defer></script>
   <script src="ai-chat.js" defer></script>
   <script src="ai-conversation.js" defer></script>
   <script src="report-evidence-data.js" defer></script>
@@ -118,34 +119,34 @@
 </head>
 <body>
   <div class="app-shell" data-node-id="502:247" data-name="设计系统-页面布局">
-    <header class="topbar" data-node-id="927:4214" aria-label="一级页眉">
-      <div class="topbar-brand" data-node-id="927:6705">
-        <button type="button" class="icon-button large" id="directory-toggle" aria-label="隐藏侧边栏" data-tooltip aria-controls="sidebar" aria-expanded="true" data-node-id="927:6704">
+    <header class="topbar" data-node-id="930:1115" aria-label="一级页眉">
+      <div class="topbar-brand" data-node-id="930:1019">
+        <button type="button" class="icon-button large" id="directory-toggle" aria-label="隐藏侧边栏" data-tooltip aria-controls="sidebar" aria-expanded="true" data-node-id="930:1031">
           <img class="topbar-collapse-icon" src="assets/header/collapse-sidebar.svg" alt="">
           <img class="topbar-expand-icon" src="assets/header/expand-sidebar.svg" alt="">
         </button>
-        <div class="topbar-logo" role="img" aria-label="Andora" data-node-id="927:3519">
-          <span class="topbar-mark" data-node-id="927:3527"><img src="assets/header/brand-mark-source.png" width="37" height="37" alt="" data-ink="none"></span>
-          <img class="topbar-wordmark" src="assets/header/brand-wordmark.svg" alt="" data-ink="text-primary" data-node-id="927:3520">
+        <div class="topbar-logo" role="img" aria-label="Andora" data-node-id="930:1020">
+          <span class="topbar-mark" data-node-id="930:1028"><img src="assets/header/brand-mark-source.png" width="37" height="37" alt="" data-ink="none"></span>
+          <img class="topbar-wordmark" src="assets/header/brand-wordmark.svg" alt="" data-ink="text-primary" data-node-id="930:1021">
         </div>
       </div>
       <div class="topbar-context">
         <div class="topbar-heading" id="topbar-heading">
-          <h1 class="topbar-title" id="page-title" data-node-id="927:3530">首页</h1>
+          <h1 class="topbar-title" id="page-title" data-node-id="930:1033">首页</h1>
         </div>
         <div class="topbar-page-actions" id="topbar-page-actions"></div>
       </div>
-      <div class="topbar-actions" data-node-id="927:3531">
-        <button class="button text-button ai-entry" id="ai-prompt" type="button" aria-label="智能助手，打开小易对话" aria-haspopup="dialog" aria-controls="ai-chat-dialog" aria-keyshortcuts="Meta+K Control+K" data-node-id="927:4370">
-          <xiaoyi-owl class="ai-entry-dot" state="idle" aria-hidden="true" data-node-id="927:4371"></xiaoyi-owl>
-          <span class="ai-entry-label" data-node-id="927:4419">智能助手</span>
+      <div class="topbar-actions" data-node-id="930:1034">
+        <button class="button text-button ai-entry" id="ai-prompt" type="button" aria-label="智能助手，打开小易对话" aria-haspopup="dialog" aria-controls="ai-chat-dialog" aria-keyshortcuts="Meta+K Control+K" data-node-id="930:1035">
+          <search-owl follow-pointer class="ai-entry-dot" state="idle" aria-hidden="true" data-node-id="930:1036"></search-owl>
+          <span class="ai-entry-label" data-node-id="930:1037">智能助手</span>
         </button>
-        <div class="topbar-tools" data-node-id="927:4421">
-          <button class="icon-button large" id="search-open" aria-label="全局搜索" aria-haspopup="dialog" aria-controls="search-dialog" data-tooltip data-node-id="927:3537" data-name="搜索按钮"><img src="assets/header/search.svg" alt=""></button>
-          <button type="button" class="icon-button large" id="notifications-open" aria-label="通知" aria-controls="messages-view" data-tooltip data-node-id="927:3544" data-name="通知按钮"><img src="assets/header/notifications.svg" alt=""></button>
-          <button type="button" class="icon-button large" id="theme-toggle" aria-label="切换为白天模式" data-tooltip data-node-id="927:3551" data-name="白天模式"><img src="assets/header/sun.svg" alt=""></button>
+        <div class="topbar-tools" data-node-id="930:1038">
+          <button class="icon-button large" id="search-open" aria-label="全局搜索" aria-haspopup="dialog" aria-controls="search-dialog" data-tooltip data-node-id="930:1039" data-name="搜索按钮"><img src="assets/header/search.svg" alt=""></button>
+          <button type="button" class="icon-button large" id="notifications-open" aria-label="通知" aria-controls="messages-view" data-tooltip data-node-id="930:1046" data-name="通知按钮"><img src="assets/header/notifications.svg" alt=""></button>
+          <button type="button" class="icon-button large" id="theme-toggle" data-theme-switch aria-label="切换为白天模式" data-tooltip data-node-id="930:1053" data-name="白天模式"><img src="assets/header/sun.svg" alt=""></button>
         </div>
-        <button type="button" class="avatar" id="account-menu-toggle" aria-label="登录 Andora" data-node-id="927:3532" data-name="默认头像"><img src="assets/header/avatar-dark.svg" alt="" data-ink="none"></button>
+        <button type="button" class="avatar" id="account-menu-toggle" aria-label="登录 Andora" data-node-id="930:1058" data-name="默认头像"><img src="assets/header/avatar-dark.svg" alt="" data-ink="none"></button>
       </div>
     </header>
     <aside class="sidebar" id="sidebar" aria-label="左侧导航" data-node-id="502:1184">

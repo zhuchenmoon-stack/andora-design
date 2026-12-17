@@ -1,12 +1,12 @@
 'use strict';
 
 const aiChatRecentQuestions=[
-  'Ckeck out错误日志里出现最多的异常',
-  '今天部署过的服务',
-  '哪些下游依赖拖慢了服务',
-  '问过的日志查询问题问过的日志查询问题问过的日志查询问题问过的日志查询问题',
-  '问过的日志查询问题，问过的日志查询问题',
-  '问过的日志查询问题问过的日志查询问题问过的日志查询问题'
+  'Checkout 服务近 1 小时错误日志里出现最多的异常',
+  '今天 14:00 之后部署过的服务和配置变更记录',
+  '哪些下游依赖接口响应变慢拖累了支付主链路',
+  '对比昨天同时段 payment-service 的 5xx 错误率变化趋势',
+  '统计网关层触发超时重试最多的上游服务与状态码分布',
+  '排查数据库连接池耗尽告警前 10 分钟的慢查询日志'
 ];
 
 const aiChatFields=[
@@ -20,7 +20,7 @@ function renderAiChat() {
   const field=({id,label})=>selectControl(`ai-chat-${id}`,label);
   const actionButton=(id,label,type='')=>catalogueButton({id,title:label,label,type},false,false,{demo:false})
     .replace('<button ',`<button data-ai-chat-action="${id}" `);
-  return `<xiaoyi-owl class="ai-chat-avatar" state="idle" entrance paused aria-hidden="true"></xiaoyi-owl>
+  return `<search-owl class="ai-chat-avatar" state="idle" entrance paused aria-hidden="true"></search-owl>
   <div class="ai-chat-flow">
     <form class="ai-chat-composer" data-node-id="434:7617">
       <span class="ds-data-card-background ds-data-card-background--ai-dialog" data-chart-color-mode="141:10" aria-hidden="true"></span>
@@ -98,7 +98,7 @@ function wireAiChat(trigger) {
     closeButton.hidden=showAsk;
     ask.hidden=!showAsk;
     ask.disabled=!canAsk;
-    const pose=step==='parsing'?'working':canAsk?'thinking':'idle';
+    const pose=step==='review'?'found':step==='parsing'?'working':canAsk?'thinking':'idle';
     if(avatar.state!==pose)avatar.state=pose;
     form.dataset.nodeId=step==='compose'?(canAsk?'434:7679':'434:7617'):'434:7737';
   }
@@ -110,7 +110,7 @@ function wireAiChat(trigger) {
     statusText.classList.toggle('ds-loading-text-sweep',next==='parsing');
     statusText.textContent=next==='review'?'已拆解自然语言':'正在拆解自然语言';
     $('.ds-ai-status-icon',status)?.remove();
-    if(next==='parsing')status.insertAdjacentHTML('afterbegin',renderAiStatusIcon());
+    if(next==='parsing')status.insertAdjacentHTML('afterbegin',renderAiStatusIcon({variant:'spiral'}));
     parameters.hidden=next==='compose';
     parameters.inert=next!=='review';
     footer.hidden=next!=='review';
@@ -148,6 +148,7 @@ function wireAiChat(trigger) {
   }
 
   trigger.addEventListener('click',open);
+  if(new URLSearchParams(location.search).get("preview")==="xiaoyi") requestAnimationFrame(open);
   closeButton.addEventListener('click',()=>dialog.close());
   document.addEventListener('keydown',event=>{
     if(shell?.hidden||event.isComposing||!(event.metaKey||event.ctrlKey)||event.key.toLowerCase()!=='k'||$('dialog:modal'))return;

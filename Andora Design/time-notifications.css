@@ -19,7 +19,7 @@
 .ds-notification-icon img[data-ink="yellow"] { filter:url(#theme-yellow); }
 .ds-notification-icon img[data-ink="red"] { filter:url(#theme-red); }
 .ds-notification-stack, .ds-notification-pinned {
-  position:fixed; inset:var(--space-16) var(--space-16) auto;
+  position:fixed; inset:var(--space-12) var(--space-16) auto;
   display:grid; justify-items:center; width:max-content;
   max-width:min(360px,calc(100% - 2 * var(--space-16))); margin-inline:auto; pointer-events:none;
 }

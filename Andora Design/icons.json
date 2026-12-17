@@ -757,5 +757,19 @@
       "旗子",
       "todo"
     ]
+  },
+  {
+    "name": "语音",
+    "nodeId": "1026:1281",
+    "assets": [
+      "assets/icons/voice.svg"
+    ],
+    "aliases": [
+      "声音",
+      "声波",
+      "语音输入",
+      "voice",
+      "audio"
+    ]
   }
 ]

@@ -29,10 +29,10 @@
   background:linear-gradient(to bottom,var(--chart-color-blue-20),var(--chart-color-purple-0));
 }
 .ds-ai-header--owl strong { flex:none; width:100%; text-align:center; }
-.ds-ai-header--owl xiaoyi-owl {
+.ds-ai-header--owl search-owl {
   --ai-dot-size:72px;
   position:absolute; top:calc(-1 * var(--ai-owl-overhang)); left:50%;
-  transform:translateX(-50%); pointer-events:none;
+  transform:translateX(-50%) scale(.86); transform-origin:center bottom; pointer-events:none;
 }
 .ds-ai-history {
   position:relative; display:flex; flex-direction:column; flex:1;
@@ -89,8 +89,9 @@
 .ds-ai-message-tools time { display:inline-flex; align-items:center; gap:var(--space-4); margin-inline-start:var(--space-4); color:var(--text-tertiary); font-size:14px; line-height:14px; white-space:nowrap; }
 .ds-ai-conversation img { flex:none; }
 .ds-ai-message-tools img { width:auto; height:auto; }
-.ds-ai-status { display:flex; align-items:center; gap:var(--space-8); min-height:20px; flex:none; padding-inline-end:var(--space-8); color:var(--text-secondary); font-size:var(--font-size-14); line-height:var(--line-height-14); }
+.ds-ai-status { display:flex; align-items:center; gap:var(--space-4); min-height:20px; flex:none; padding-inline-end:var(--space-8); color:var(--text-secondary); font-size:var(--font-size-14); line-height:var(--line-height-14); }
 .ds-ai-status-icon {
+  color-scheme:only light;
   display:block; flex:none; border:0; pointer-events:none;
 }
 .ds-ai-status-label { min-width:0; overflow-wrap:anywhere; }
@@ -210,7 +211,7 @@
 /* Same owl header as the page example: reserve room for the owl above the card. */
 .ds-ai-example-conversation { height:calc(772px + var(--ai-owl-overhang,0px)); padding-top:var(--ai-owl-overhang,0px); }
 .ds-ai-example-conversation > .ds-ai-conversation { overflow:visible; }
-.ds-ai-example-conversation .ds-ai-header--owl > xiaoyi-owl { z-index:2; }
+.ds-ai-example-conversation .ds-ai-header--owl > search-owl { z-index:2; }
 #ai-conversation .specimen-live { width:100%; min-width:0; }
 @media (hover:none) { .ds-ai-message-tools { opacity:1; pointer-events:auto; } }
 
