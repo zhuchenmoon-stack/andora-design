@@ -21,10 +21,10 @@
   const analysis = conversation.querySelector('.analysis');
   const analysisSpiral = analysis.querySelector('.analysis-spiral');
   const analysisThinking = analysis.querySelector('.analysis-thinking');
+  const thinkingDots = [...analysisThinking.querySelectorAll('.dot')];
   const themeColorMeta = document.querySelector('meta[name="theme-color"]');
   const toggleThemeBtn = home.querySelector('#toggle-theme');
   let currentTheme = 'light';
-  const thinkingIconSrc = () => `assets/thinking-dots.svg#${currentTheme}`;
   const statusText = analysis.querySelector('span');
   const analyzingLabel = statusText.textContent;
   const panel = home.querySelector('.voice-panel');
@@ -199,15 +199,58 @@
   let activeUserMessage = null;
   let pendingFollowup = false;
 
+  let thinkingFrame = null;
+  let thinkingStart = null;
+  function renderThinkingDots(t) {
+    const R = 154, TAU = 2 * Math.PI, ORBIT = 2.4;
+    const HOLD = 0.3, STAGGER = 0.1, SPLIT_DURATION = 0.4;
+    const SPLIT = HOLD + (thinkingDots.length - 1) * STAGGER + SPLIT_DURATION;
+    const phase = TAU * Math.max(0, t - SPLIT) / ORBIT;
+    const orbit = phase - 0.27 * Math.sin(phase);
+    const pitch = Math.sin((31 + 12 * Math.cos(phase)) * Math.PI / 180);
+    const roll = 0.42 * Math.sin(phase / 2) + 0.10 * Math.sin(phase * 1.5);
+    const cos = Math.cos(roll), sin = Math.sin(roll);
+    thinkingDots.forEach((dot, i) => {
+      const u = Math.max(0, Math.min(1, (t - HOLD - i * STAGGER) / SPLIT_DURATION));
+      const c1 = 1.70158, c3 = c1 + 1;
+      const spread = 1 + c3 * Math.pow(u - 1, 3) + c1 * Math.pow(u - 1, 2);
+      const angle = orbit + TAU * i / thinkingDots.length - Math.PI / 2;
+      const x = R * spread * Math.cos(angle);
+      const y = R * spread * Math.sin(angle) * pitch;
+      const scale = 1 - 0.17 * (1 - Math.sin(angle)) * Math.min(1, spread);
+      dot.setAttribute('cx', (250 + x * cos - y * sin).toFixed(2));
+      dot.setAttribute('cy', (250 + x * sin + y * cos).toFixed(2));
+      dot.setAttribute('r', (57.2 * scale).toFixed(2));
+    });
+  }
+  function stopThinkingAnimation() {
+    if (thinkingFrame !== null) {
+      cancelAnimationFrame(thinkingFrame);
+      thinkingFrame = null;
+    }
+    thinkingStart = null;
+  }
+  function startThinkingAnimation() {
+    stopThinkingAnimation();
+    if (reducedMotion.matches) {
+      renderThinkingDots(0.9);
+      return;
+    }
+    renderThinkingDots(0);
+    const tick = now => {
+      if (thinkingStart === null) thinkingStart = now;
+      renderThinkingDots((now - thinkingStart) / 1000);
+      thinkingFrame = requestAnimationFrame(tick);
+    };
+    thinkingFrame = requestAnimationFrame(tick);
+  }
+
   function setAnalysisIcon(kind) {
     const isThinking = kind === 'thinking';
     analysisSpiral.hidden = isThinking;
     analysisThinking.hidden = !isThinking;
-    if (isThinking) {
-      analysisThinking.src = thinkingIconSrc();
-    } else if (analysisThinking.getAttribute('src')) {
-      analysisThinking.removeAttribute('src');
-    }
+    if (isThinking) startThinkingAnimation();
+    else stopThinkingAnimation();
   }
 
   function fillFollowup(text) {
@@ -528,9 +571,6 @@
     if (themeColorMeta) themeColorMeta.content = currentTheme === 'dark' ? '#17181a' : '#ffffff';
     if (toggleThemeBtn) toggleThemeBtn.textContent = currentTheme === 'dark' ? '切换浅色模式' : '切换深色模式';
     owl.setAttribute('theme', home.hasAttribute('data-query-review') ? 'dark' : currentTheme);
-    if (!analysisThinking.hidden && analysisThinking.getAttribute('src')) {
-      analysisThinking.src = thinkingIconSrc();
-    }
     if (persist) {
       try { localStorage.setItem('xiaoyi-mobile-theme', currentTheme); } catch {}
     }

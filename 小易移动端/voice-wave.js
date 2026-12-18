@@ -130,7 +130,7 @@ fn evalSpeechEnvelope(s: f32) -> f32 {
   let shapeMask = (1.0 - smoothstep(-aa, aa, sdf)) * insideBounds;
 
   let outA = clamp(shapeMask * barOpacity * edgeMask * uniforms.color.a, 0.0, 1.0);
-  return vec4f(uniforms.color.rgb, outA);
+  return vec4f(uniforms.color.rgb * outA, outA);
 }
 `;
     frame.state.module = device.createShaderModule({ code: wgsl });

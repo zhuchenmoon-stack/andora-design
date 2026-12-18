@@ -37,10 +37,6 @@
         <feFlood flood-color="var(--text-primary)"/>
         <feComposite in2="SourceGraphic" operator="in"/>
       </filter>
-      <filter id="wave-white" color-interpolation-filters="sRGB">
-        <feFlood flood-color="white"/>
-        <feComposite in2="SourceAlpha" operator="in"/>
-      </filter>
     </defs>
   </svg>
   <!-- 日志智能体 / 语音球 / 小易首页-空 · 291:124 -->
@@ -81,7 +77,11 @@
       <template id="voice-message"><p class="user-message">昨天下午的异常日志主要来自哪里？跟前段时间的集中报错属于同一问题吗？</p></template>
       <div class="analysis" role="status" hidden>
         <img class="analysis-spiral" src="../Andora Design/assets/loading-animations/dots-spiral.svg" width="20" height="20" data-ink="icon-input" alt="">
-        <iframe class="analysis-thinking" width="20" height="20" sandbox="allow-scripts" title="思考中" tabindex="-1" aria-hidden="true" hidden></iframe>
+        <svg class="analysis-thinking" width="20" height="20" viewBox="0 0 500 500" aria-hidden="true" hidden>
+          <circle class="dot" cx="250" cy="250" r="57.2"/>
+          <circle class="dot" cx="250" cy="250" r="57.2"/>
+          <circle class="dot" cx="250" cy="250" r="57.2"/>
+        </svg>
         <span>正在分析用户语言</span>
       </div>
     </section>
