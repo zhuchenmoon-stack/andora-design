@@ -1,0 +1,554 @@
+/* 已生成看板 · Figma 307:867 & 内容超出 · Figma 376:1433 */
+.dashboard-report {
+  flex: none;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-8);
+  animation: message-in 320ms var(--motion-ease-enter) backwards;
+}
+
+.dashboard-status {
+  color: var(--text-secondary);
+  font-size: var(--font-size-16);
+  line-height: var(--line-height-24);
+}
+
+.dashboard-summary {
+  color: var(--text-primary);
+  font-size: var(--font-size-16);
+  line-height: var(--line-height-24);
+  overflow-wrap: anywhere;
+}
+
+.dashboard-tag {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 32px;
+  padding: 6px var(--space-8);
+  border-radius: var(--radius-control);
+  border: 1px solid var(--button-border);
+  background: var(--bg-button-info);
+  color: var(--text-primary);
+  font-size: var(--font-size-14);
+  line-height: var(--line-height-14);
+  white-space: nowrap;
+}
+
+.dashboard-tag--time {
+  min-width: 224px;
+  max-width: 100%;
+  justify-content: flex-start;
+  font-variant-numeric: tabular-nums;
+}
+
+.dashboard-tags {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-8);
+  width: 100%;
+}
+
+/* Shared card container */
+.dashboard-card {
+  width: 100%;
+  padding: var(--space-12);
+  border-radius: var(--radius-control);
+  border: 1px solid var(--bg-card-border);
+  background: var(--bg-card);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-8);
+}
+
+.dashboard-card-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-8);
+  width: 100%;
+}
+
+.dashboard-card-title {
+  margin: 0;
+  color: var(--text-primary);
+  font-size: var(--font-size-16);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--line-height-24);
+}
+
+/* 1. 分析结论卡片 · 307:889 (reuses Andora .ds-data-card-background) */
+.dashboard-card--summary {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-color: transparent;
+  background: transparent;
+}
+
+.dashboard-card--summary > .ds-data-card-background {
+  --data-card-gradient-start: var(--chart-color-orange-100);
+  --data-card-gradient-end: var(--chart-color-red-100);
+  --data-card-gradient-inset: 21.71% 5.1% 7.24% 10.88%;
+  --data-card-gradient-angle: 121.56deg;
+  --data-card-tint-radius: 6px;
+  border-radius: 6px;
+}
+
+.dashboard-card--summary > .ds-data-card-background::after {
+  -webkit-backdrop-filter: blur(var(--data-card-blur, 24px));
+}
+
+.dashboard-metric {
+  margin: 0;
+  color: var(--red);
+  font: 600 32px/36px "Avenir Next", var(--font-family-ui);
+  font-variant-numeric: tabular-nums;
+}
+
+.dashboard-desc {
+  color: var(--text-primary);
+  font-size: 13px;
+  line-height: 19px;
+}
+
+/* 2. 最近一小时错误分布 · 307:898 */
+.dashboard-detail-btn {
+  flex: none;
+  color: var(--color-brand);
+  font-size: var(--font-size-14);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--line-height-22);
+}
+
+.trend-bars {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  width: 100%;
+  height: 76px;
+}
+
+.trend-bar {
+  position: relative;
+  flex: none;
+  width: 9px;
+  height: var(--bar-h);
+  border-radius: 99px;
+  background: var(--chart-color-red-20);
+  transition: transform var(--motion-duration-fast) ease, background-color var(--motion-duration-fast) ease;
+}
+
+.trend-bar::after {
+  content: "";
+  position: absolute;
+  inset: -12px -3px 0;
+}
+
+.trend-bar.is-peak {
+  background: var(--chart-color-red-100);
+}
+
+.trend-bar.is-selected {
+  background: var(--red);
+  transform: scaleX(1.12);
+}
+
+.trend-axis {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  width: 100%;
+  color: var(--text-secondary);
+  font-size: var(--font-size-12);
+  line-height: var(--line-height-16);
+  font-variant-numeric: tabular-nums;
+}
+
+.trend-detail-panel {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding: var(--space-8) 10px;
+  border-radius: var(--radius-control);
+  background: var(--color-overlay-4);
+  color: var(--text-secondary);
+  font-size: var(--font-size-12);
+  line-height: 18px;
+}
+
+.trend-detail-panel strong {
+  color: var(--text-primary);
+  font-weight: var(--font-weight-semibold);
+}
+
+/* 3. 接口错误数TOP10 · 359:12129 */
+.dashboard-card--top10 {
+  gap: var(--space-4);
+}
+
+.top10-legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-8) var(--space-16);
+  padding-block: var(--space-8);
+  color: var(--text-secondary);
+  font-size: var(--font-size-14);
+  line-height: var(--line-height-14);
+}
+
+.top10-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.top10-swatch {
+  flex: none;
+  width: 12px;
+  height: 12px;
+  border-radius: var(--radius-xs);
+}
+
+.top10-swatch.is-504, .top10-seg.is-504 { background: var(--chart-color-blue-100); }
+.top10-swatch.is-503, .top10-seg.is-503 { background: var(--chart-color-green-100); }
+.top10-swatch.is-502, .top10-seg.is-502 { background: var(--chart-color-purple-100); }
+
+.top10-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  width: 100%;
+}
+
+.top10-cols {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  color: var(--text-secondary);
+  font-size: var(--font-size-14);
+  line-height: var(--line-height-14);
+}
+
+.top10-row {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  width: 100%;
+}
+
+.top10-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-8);
+  width: 100%;
+  color: var(--text-primary);
+  font-size: var(--font-size-14);
+}
+
+.top10-path {
+  line-height: var(--line-height-16);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.top10-count {
+  flex: none;
+  font: 700 var(--font-size-14)/var(--line-height-12) "Avenir Next", var(--font-family-ui);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.top10-track {
+  display: flex;
+  align-items: stretch;
+  width: 100%;
+  height: 6px;
+  border-radius: var(--radius-inner);
+  background: var(--color-overlay-8);
+  overflow: hidden;
+}
+
+.top10-seg {
+  flex: none;
+  height: 100%;
+}
+
+.top10-seg:first-child {
+  border-radius: var(--radius-inner) 0 0 var(--radius-inner);
+}
+
+.top10-seg:last-child {
+  border-radius: 0 var(--radius-inner) var(--radius-inner) 0;
+}
+
+/* 4. 排查建议 · 359:12253 */
+.dashboard-card--advice {
+  gap: var(--space-8);
+}
+
+.advice-list {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-8);
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.advice-item {
+  width: fit-content;
+  max-width: 100%;
+  padding: var(--space-8) var(--space-12);
+  border-radius: var(--space-8);
+  background: var(--color-brand-16);
+  color: var(--text-primary);
+  font-size: var(--font-size-16);
+  line-height: var(--line-height-24);
+}
+
+/* 5. 回答底部操作栏 · 401:7513 */
+.reply-actions {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--space-16);
+  padding: var(--space-4) var(--space-8) 0 var(--space-4);
+}
+
+.reply-action-btn {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  color: var(--icon-canvas);
+}
+
+.reply-action-btn::after {
+  content: "";
+  position: absolute;
+  inset: -8px;
+}
+
+.reply-action-btn img {
+  display: block;
+}
+
+.reply-action-dots {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+}
+
+.reply-action-toast {
+  color: var(--text-secondary);
+  font-size: var(--font-size-12);
+  line-height: var(--line-height-16);
+  white-space: nowrap;
+}
+
+.reply-more-menu {
+  position: absolute;
+  left: 76px;
+  bottom: calc(100% + 6px);
+  z-index: 6;
+  display: flex;
+  flex-direction: column;
+  min-width: 108px;
+  padding: var(--space-4) 0;
+  border-radius: var(--space-8);
+  border: 1px solid var(--bg-card-border);
+  background: var(--bg-card);
+  box-shadow: var(--shadow-popover);
+}
+
+.reply-more-menu button {
+  padding: 8px 14px;
+  text-align: left;
+  font-size: var(--font-size-14);
+  line-height: var(--line-height-20);
+  color: var(--text-primary);
+  white-space: nowrap;
+}
+
+@media (hover: hover) {
+  .reply-more-menu button:hover {
+    background: var(--color-overlay-4);
+  }
+}
+
+/* Follow-up conversational reply bubble */
+.followup-reply {
+  flex: none;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  animation: message-in 280ms var(--motion-ease-enter) backwards;
+}
+
+.followup-reply-card {
+  width: 100%;
+  padding: var(--space-12);
+  border-radius: var(--radius-control);
+  border: 1px solid var(--bg-card-border);
+  background: var(--bg-card);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  font-size: var(--font-size-14);
+  line-height: var(--line-height-22);
+}
+
+.followup-reply-card ul {
+  margin: 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+/* 追问问题 · 376:1576 / 379:1779 */
+.followups-wrap {
+  position: relative;
+  margin-inline: calc(-1 * var(--space-12));
+}
+
+.followups-wrap::before,
+.followups-wrap::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 40px;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0;
+  transition: opacity var(--motion-duration-fast) ease;
+}
+
+.followups-wrap::before {
+  left: 0;
+  background: linear-gradient(
+    to right,
+    var(--bg-card) 15%,
+    color-mix(in srgb, var(--bg-card) 68%, transparent) 45%,
+    color-mix(in srgb, var(--bg-card) 22%, transparent) 75%,
+    color-mix(in srgb, var(--bg-card) 0%, transparent) 100%
+  );
+}
+
+.followups-wrap::after {
+  right: 0;
+  background: linear-gradient(
+    to left,
+    var(--bg-card) 15%,
+    color-mix(in srgb, var(--bg-card) 68%, transparent) 45%,
+    color-mix(in srgb, var(--bg-card) 22%, transparent) 75%,
+    color-mix(in srgb, var(--bg-card) 0%, transparent) 100%
+  );
+}
+
+.followups-wrap[data-fade-left]::before,
+.followups-wrap[data-fade-right]::after {
+  opacity: 1;
+}
+
+.followups {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-inline: var(--space-12);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+}
+
+.followups::-webkit-scrollbar {
+  display: none;
+}
+
+.followup-chip {
+  flex: none;
+  padding: var(--space-8) var(--space-12);
+  border-radius: var(--radius-control);
+  border: 1px solid var(--color-overlay-16);
+  background: var(--bg-card);
+  color: var(--text-primary);
+  font-size: var(--font-size-14);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--line-height-22);
+  white-space: nowrap;
+}
+
+@media (hover: hover) {
+  .followup-chip:hover {
+    background: var(--color-overlay-4);
+  }
+  .dashboard-detail-btn:hover {
+    color: var(--color-brand-hover);
+  }
+}
+
+/* 内容超出 · 384:2494 悬浮回到底部液态玻璃按钮 */
+.scroll-bottom {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + var(--space-8));
+  transform: translateX(-50%);
+  z-index: 4;
+  opacity: 1;
+  visibility: visible;
+  transition:
+    opacity var(--motion-duration-standard) ease,
+    transform var(--motion-duration-standard) var(--motion-ease-enter),
+    visibility 0s;
+}
+
+.scroll-bottom[aria-hidden="true"] {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translate(-50%, 6px);
+  transition:
+    opacity var(--motion-duration-fast) ease,
+    transform var(--motion-duration-fast) var(--motion-ease-exit),
+    visibility 0s var(--motion-duration-fast);
+}
+
+.scroll-bottom:active {
+  transform: translateX(-50%) scale(.95);
+}
+
+.scroll-bottom img {
+  position: relative;
+  width: 28px;
+  height: 28px;
+  transform: scaleY(-1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dashboard-report,
+  .followup-reply {
+    animation: none;
+  }
+  .scroll-bottom,
+  .trend-bar,
+  .followups-wrap::before,
+  .followups-wrap::after {
+    transition: none;
+  }
+}

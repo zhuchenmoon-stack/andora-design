@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=1280">
 <title>Andora Design · 纯手搓网页端设计系统</title>
 <link rel="preload" as="image" href="Andora%20Design/assets/icons/check-large.svg">
+<link rel="preload" as="image" href="Andora%20Design/assets/checkbox/check.svg">
 <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
 <script defer src="/_vercel/insights/script.js"></script>
 <meta name="description" content="Andora Design：像素级、AI 友好的网页端设计系统。手搓自适应组件，规则写进设计系统，内置 10 种可视化配色与 5 种主题切换。">
@@ -792,11 +793,23 @@ helpCopy.addEventListener('click',async()=>{
 
 /* ===== 主题切换 ===== */
 const themeToggle=$('#lp-theme-toggle');
+function syncDesignSystemLinks(theme){
+  $$('a[href^="Andora%20Design/index.html"]').forEach(link=>{
+    const [base,query='']=link.getAttribute('href').split('?');
+    const params=new URLSearchParams(query);
+    params.set('theme',theme);
+    link.setAttribute('href',`${base}?${params}`);
+  });
+}
 function setTheme(theme){
   document.documentElement.dataset.theme=theme;
   themeToggle.setAttribute('aria-label',theme==='dark'?'切换为白天模式':'切换为黑夜模式');
   $('img',themeToggle).src=theme==='dark'?`${DS}assets/header/sun.svg`:`${DS}assets/header/moon.svg`;
-  try{localStorage.setItem('andora-landing-theme',theme);}catch{}
+  syncDesignSystemLinks(theme);
+  try{
+    localStorage.setItem('andora-landing-theme',theme);
+    localStorage.setItem('design-system-theme',theme);
+  }catch{}
 }
 let initialTheme='light';
 try{const saved=localStorage.getItem('andora-landing-theme');if(['dark','light'].includes(saved))initialTheme=saved;}catch{}
@@ -1147,7 +1160,10 @@ window.addEventListener('scroll',onScroll,{passive:true});onScroll();
         <span class="ds-tool-entry-description">在秒级、毫秒级时间戳和日期时间之间互转，支持本地时区与UTC</span>
       </span>
     </button>`;
-  $('#lp-tool-entry').addEventListener('click',()=>{location.href=`${DS}index.html?view=log-search`;});
+  $('#lp-tool-entry').addEventListener('click',()=>{
+    const theme=document.documentElement.dataset.theme==='dark'?'dark':'light';
+    location.href=`${DS}index.html?view=log-search&theme=${theme}`;
+  });
 })();
 
 /* ===== 组件演示：弹窗 ===== */

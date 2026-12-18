@@ -4,7 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>首页 · 设计系统-组件库</title>
+  <script>(()=>{const q=new URLSearchParams(location.search).get('theme');let t=['dark','light'].includes(q)?q:'';if(!t){try{const s=localStorage.getItem('design-system-theme');if(['dark','light'].includes(s))t=s;}catch{}}if(t)document.documentElement.dataset.theme=t;})();</script>
   <link rel="preload" as="image" href="assets/icons/check-large.svg">
+  <link rel="preload" as="image" href="assets/checkbox/check.svg">
   <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
   <script defer src="/_vercel/insights/script.js"></script>
   <link rel="stylesheet" href="tokens.css">

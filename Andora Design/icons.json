@@ -771,5 +771,19 @@
       "voice",
       "audio"
     ]
+  },
+  {
+    "name": "手机",
+    "nodeId": "1066:1441",
+    "assets": [
+      "assets/icons/phone.svg"
+    ],
+    "aliases": [
+      "移动端",
+      "电话",
+      "手机端",
+      "phone",
+      "mobile"
+    ]
   }
 ]

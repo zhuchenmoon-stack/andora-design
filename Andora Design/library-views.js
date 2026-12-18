@@ -81,7 +81,7 @@ wireCatalogueField($('.library-filter',$('#icons-view')));
 function iconCategory(icon) {
   if(/^(?:[1-9]|密码-[0-9])$/.test(icon.name)||icon.name.startsWith('勾选'))return '步骤与状态';
   if(/安全|病毒|攻击|防火墙|告警|钓鱼|修复|debug/.test(icon.name))return '安全与诊断';
-  if(/节点|服务器|路由|网关|无线|MESH|芯片|数据库/.test(icon.name))return '设备与数据';
+  if(/节点|服务器|路由|网关|无线|MESH|芯片|数据库|手机/.test(icon.name))return '设备与数据';
   if(/首页|导航|侧边栏|图表库|日志库|文档检索|监控|智能体|账单|促销/.test(icon.name))return '导航与业务';
   if(/成功|失败|警告|消息|通知|时间|沙漏|日历|上涨|下跌|加载/.test(icon.name))return '状态与通知';
   return '工具操作';

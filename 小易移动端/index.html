@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <meta name="theme-color" content="#ffffff">
+  <title>日志分析助手</title>
+  <link rel="stylesheet" href="../Andora Design/tokens.css">
+  <link rel="stylesheet" href="../Andora Design/foundation-tokens.css">
+  <link rel="stylesheet" href="../Andora Design/spacing.css">
+  <link rel="stylesheet" href="../Andora Design/chart-colors.css">
+  <link rel="stylesheet" href="../Andora Design/data-card.css">
+  <link rel="stylesheet" href="home.css">
+  <link rel="stylesheet" href="voice.css">
+  <link rel="stylesheet" href="query.css">
+  <link rel="stylesheet" href="dashboard.css">
+  <script defer src="../Andora Design/components/search-owl.js"></script>
+  <script defer src="../Andora Design/components/core-controls.js"></script>
+  <script defer src="../Andora Design/components/list-renderers.js"></script>
+  <script defer src="voice-wave.js"></script>
+  <script defer src="query.js"></script>
+  <script defer src="dashboard.js"></script>
+  <script defer src="home.js"></script>
+</head>
+<body>
+  <svg width="0" height="0" aria-hidden="true" style="position:absolute">
+    <defs>
+      <filter id="theme-icon-canvas" color-interpolation-filters="sRGB">
+        <feFlood flood-color="var(--icon-canvas)"/>
+        <feComposite in2="SourceGraphic" operator="in"/>
+      </filter>
+      <filter id="theme-icon-input" color-interpolation-filters="sRGB">
+        <feFlood flood-color="var(--icon-input)"/>
+        <feComposite in2="SourceGraphic" operator="in"/>
+      </filter>
+      <filter id="theme-text-primary" color-interpolation-filters="sRGB">
+        <feFlood flood-color="var(--text-primary)"/>
+        <feComposite in2="SourceGraphic" operator="in"/>
+      </filter>
+      <filter id="wave-white" color-interpolation-filters="sRGB">
+        <feFlood flood-color="white"/>
+        <feComposite in2="SourceAlpha" operator="in"/>
+      </filter>
+    </defs>
+  </svg>
+  <!-- 日志智能体 / 语音球 / 小易首页-空 · 291:124 -->
+  <main class="home ds-ai-conversation" aria-labelledby="title" data-state="home" data-chart-color-mode="141:10">
+    <div class="status-bar" id="status-bar">
+      <span class="time"></span><span class="island"></span><span class="levels"></span>
+    </div>
+    <header class="navigation">
+      <button class="glass-button" type="button" aria-label="展开侧栏" aria-controls="history" aria-expanded="false">
+        <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+        <path d="M23 10H5" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
+        <path d="M23 18H5" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
+        </svg>
+      </button>
+      <h1 id="title">小易</h1>
+      <button class="glass-button" type="button" aria-label="更多" aria-controls="options" aria-expanded="false">
+        <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+        <path d="M5.0068 12.5C5.83113 12.5001 6.49952 13.172 6.5 14C6.5 14.8284 5.83143 15.4999 5.0068 15.5H4.9932C4.16853 15.5 3.5 14.8284 3.5 14C3.50048 13.172 4.16882 12.5 4.9932 12.5H5.0068Z" fill="currentColor"/>
+        <path d="M14.0068 12.5C14.8311 12.5001 15.4995 13.172 15.5 14C15.5 14.8284 14.8314 15.4999 14.0068 15.5H13.9932C13.1685 15.5 12.5 14.8284 12.5 14C12.5005 13.172 13.1688 12.5 13.9932 12.5H14.0068Z" fill="currentColor"/>
+        <path d="M23.0068 12.5C23.8311 12.5001 24.4995 13.172 24.5 14C24.5 14.8284 23.8314 15.4999 23.0068 15.5H22.9932C22.1685 15.5 21.5 14.8284 21.5 14C21.5005 13.172 22.1688 12.5 22.9932 12.5H23.0068Z" fill="currentColor"/>
+        </svg>
+      </button>
+      <aside class="popup" id="history" hidden>暂无历史对话</aside>
+      <div class="popup" id="options" hidden>
+        <button type="button" id="toggle-theme">切换深色模式</button>
+        <button type="button" id="toggle-status">隐藏状态栏</button>
+      </div>
+    </header>
+
+    <section class="welcome" aria-label="小易问候">
+      <search-owl state="idle" theme="light" role="img" aria-label="小易"></search-owl>
+      <p id="greeting">有什么要查询的么？</p>
+      <p id="transcript" hidden></p>
+    </section>
+
+    <!-- 松手后 · 319:6539 -->
+    <section class="conversation" aria-label="对话" hidden>
+      <template id="voice-message"><p class="user-message">昨天下午的异常日志主要来自哪里？跟前段时间的集中报错属于同一问题吗？</p></template>
+      <div class="analysis" role="status" hidden>
+        <img class="analysis-spiral" src="../Andora Design/assets/loading-animations/dots-spiral.svg" width="20" height="20" data-ink="icon-input" alt="">
+        <iframe class="analysis-thinking" width="20" height="20" sandbox="allow-scripts" title="思考中" tabindex="-1" aria-hidden="true" hidden></iframe>
+        <span>正在分析用户语言</span>
+      </div>
+    </section>
+
+    <div class="composer">
+      <!-- 内容超出 · 384:2494 向下回到底部按钮 -->
+      <button type="button" id="scroll-bottom" class="glass-button scroll-bottom" aria-label="回到底部" aria-hidden="true" inert>
+        <img data-ink="icon-canvas" src="assets/scroll-down.svg" width="28" height="28" alt="">
+      </button>
+      <button type="button" id="attachment" aria-label="移除附件" hidden>
+        <span></span><span aria-hidden="true">×</span>
+      </button>
+      <!-- 追问问题 · 379:1779 / 376:1576 -->
+      <div class="followups-wrap" hidden>
+        <div class="followups" id="followups" role="group" aria-label="追问问题" hidden></div>
+      </div>
+      <div class="input-bar">
+        <input id="file" type="file" hidden>
+        <button type="button" id="add" class="icon-button" aria-label="添加附件">
+          <img data-ink="icon-canvas" src="assets/add-active.png" width="28" height="28" alt="">
+        </button>
+        <textarea id="ai-chat-question" rows="1" placeholder="向小易提问…" aria-label="向小易提问" autocomplete="off" inputmode="text"></textarea>
+        <button id="hold" type="button" aria-label="按住说话，松开发送，上移取消" aria-pressed="false" hidden>按住说话</button>
+        <button id="mode" class="icon-button" type="button" aria-label="切换语音">
+          <img class="to-voice" data-ink="icon-canvas" src="assets/voice-active.png" width="28" height="28" alt="">
+          <img class="to-text" data-ink="icon-canvas" src="assets/keyboard.png" width="28" height="28" alt="">
+          <img class="stop-analysis" data-ink="icon-canvas" src="assets/stop.png" width="28" height="28" alt="">
+        </button>
+        <button type="button" id="send" aria-label="发送" hidden>
+          <img src="assets/send.png" width="24" height="24" alt="">
+        </button>
+      </div>
+    </div>
+    <div class="home-indicator" aria-hidden="true"></div>
+    <!-- 按住说话 · 307:1285 / 上移取消 · 319:7117 -->
+    <div class="voice-panel" aria-hidden="true">
+      <div class="voice-glow blue"></div>
+      <div class="voice-glow red"></div>
+      <p id="voice-hint" role="status">松开发送，上移取消</p>
+      <div id="voice-wave" aria-hidden="true"><canvas width="592" height="64"></canvas></div>
+    </div>
+    <!-- 319:9136 · Interactive keyboard for desktop previews. Phones use their own IME. -->
+    <section class="keyboard" aria-label="屏幕键盘" hidden>
+      <div class="suggestions">
+        <button type="button" data-text="Design">“Design”</button>
+        <button type="button" data-text="Designs">Designs</button>
+        <button type="button" data-text="Designed">Designed</button>
+      </div>
+      <div class="key-rows">
+        <div class="key-row" data-letters></div>
+        <div class="key-row middle" data-letters></div>
+        <div class="key-row lower">
+          <button type="button" data-action="shift" aria-label="切换大小写" aria-pressed="true">
+            <img src="assets/shift.png" width="23" height="20" alt="">
+          </button>
+          <div class="key-row" data-letters></div>
+          <button type="button" data-action="delete" aria-label="退格">
+            <img src="assets/delete.png" width="20" height="17" alt="">
+          </button>
+        </div>
+        <div class="key-row bottom">
+          <button type="button" data-action="numbers">123</button>
+          <button type="button" data-text=" " aria-label="空格"></button>
+          <button type="button" data-action="return" aria-label="换行">
+            <img src="assets/return.png" width="20" height="17" alt="">
+          </button>
+        </div>
+      </div>
+      <div class="keyboard-tools">
+        <button type="button" data-action="emoji" aria-label="表情">
+          <img src="assets/emoji.png" width="27" height="27" alt="">
+        </button>
+        <button type="button" data-action="voice" aria-label="切换语音">
+          <img src="assets/mic.png" width="17" height="24" alt="">
+        </button>
+      </div>
+    </section>
+    <!-- 拆解弹窗 · 350:10881 -->
+    <section class="query-overlay" role="dialog" aria-modal="true" aria-labelledby="query-title" aria-hidden="true" inert>
+      <form class="query-sheet">
+        <header>
+          <h2 id="query-title" tabindex="-1">确认查询条件</h2>
+          <button type="button" id="cancel-query">取消</button>
+        </header>
+        <footer></footer>
+      </form>
+    </section>
+  </main>
+</body>
+</html>

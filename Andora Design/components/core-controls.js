@@ -5,6 +5,7 @@ function specimenAsset(file,ink='icon-canvas',cls='') {
 }
 
 const checkIconAsset='icons/check-large';
+const checkboxCheckIconAsset='checkbox/check';
 const closeIconAssets={large:'icons/close-large',small:'icons/close-small'};
 
 function renderModalCloseButton(label='关闭弹窗',{submit=false}={}) {
@@ -125,7 +126,7 @@ function catalogueSteppers(label,{tabIndex}={}) {
 
 function checkboxMark(state) {
   if(state==='checked'||state==='checked-disabled'){
-    return `<span class="choice-check-mark choice-${state}">${specimenAsset(checkIconAsset,'color-ff','choice-check-glyph')}</span>`;
+    return `<span class="choice-check-mark choice-${state}">${specimenAsset(checkboxCheckIconAsset,'none','choice-check-glyph')}</span>`;
   }
   return state==='mixed'?'<img class="choice-mixed" src="assets/checkbox/9781e.svg" alt="">':'<span class="choice-box"></span>';
 }

@@ -57,6 +57,9 @@ function renderAiChat() {
         </div>
       </footer>
     </section>
+    <div class="ai-chat-mobile-bar">
+      <a class="button left-icon ai-chat-mobile-entry" href="../%E5%B0%8F%E6%98%93%E7%A7%BB%E5%8A%A8%E7%AB%AF/index.html">${specimenAsset('icons/phone','icon-canvas')}<span>手机端体验</span></a>
+    </div>
   </div>`;
 }
 

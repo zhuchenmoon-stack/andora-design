@@ -775,11 +775,11 @@ function renderStepActions({submit=false,demo=false,small=false}={}) {
 }
 const verticalStepStatus={...stepStatus,failed:'处理失败'};
 const verticalStepSymbols={
+  complete:'M4.548 8.47688L6.529 10.4579C6.65543 10.5844 6.82692 10.6556 7.00579 10.6558C7.18467 10.656 7.3563 10.5852 7.483 10.4589L11.452 6.49688C11.5757 6.36977 11.6444 6.19907 11.6433 6.02169C11.6421 5.84431 11.5712 5.67452 11.4458 5.54903C11.3205 5.42354 11.1508 5.35243 10.9734 5.35109C10.796 5.34976 10.6252 5.41829 10.498 5.54188L7.006 9.02688L5.502 7.52288C5.37404 7.40365 5.2048 7.33874 5.02993 7.34182C4.85506 7.34491 4.68821 7.41575 4.56454 7.53942C4.44087 7.66309 4.37003 7.82994 4.36694 8.00481C4.36386 8.17968 4.42877 8.34892 4.548 8.47688Z',
   failed:'M9.50399 5.54139C9.63058 5.41481 9.80227 5.34369 9.98129 5.34369C10.1603 5.34369 10.332 5.41481 10.4586 5.54139C10.5852 5.66798 10.6563 5.83967 10.6563 6.01869C10.6563 6.19772 10.5852 6.36941 10.4586 6.49599L8.95459 7.99999L10.4586 9.50399C10.5852 9.63058 10.6563 9.80227 10.6563 9.98129C10.6563 10.1603 10.5852 10.332 10.4586 10.4586C10.332 10.5852 10.1603 10.6563 9.98129 10.6563C9.80227 10.6563 9.63058 10.5852 9.50399 10.4586L7.99999 8.95459L6.49599 10.4586C6.36941 10.5852 6.19772 10.6563 6.01869 10.6563C5.83967 10.6563 5.66798 10.5852 5.54139 10.4586C5.41481 10.332 5.34369 10.1603 5.34369 9.98129C5.34369 9.80227 5.41481 9.63058 5.54139 9.50399L7.04539 7.99999L5.54139 6.49599C5.41481 6.36941 5.34369 6.19772 5.34369 6.01869C5.34369 5.83967 5.41481 5.66798 5.54139 5.54139C5.66798 5.41481 5.83967 5.34369 6.01869 5.34369C6.19772 5.34369 6.36941 5.41481 6.49599 5.54139L7.99999 7.04539L9.50399 5.54139Z',
   current:'M12.5 8.61225C12.3821 9.44422 12.0347 10.2269 11.4968 10.8725C10.959 11.518 10.2519 12.001 9.45484 12.2671C8.65782 12.5333 7.80242 12.5721 6.98456 12.3793C6.1667 12.1865 5.41874 11.7696 4.82457 11.1754C4.2304 10.5813 3.81352 9.8333 3.62069 9.01544C3.42786 8.19758 3.4667 7.34218 3.73286 6.54516C3.99902 5.74814 4.48197 5.04104 5.12755 4.50317C5.77312 3.96529 6.55578 3.61792 7.38775 3.5'
 };
 function renderVerticalStepMarker(state) {
-  if(state==='complete')return `<span class="ds-vertical-step-marker ds-vertical-step-marker-complete">${specimenAsset(checkIconAsset,'color-ff')}</span>`;
   if(state==='pending')return `<svg class="ds-vertical-step-marker" width="16" height="16" viewBox="0 0 16 16" fill="none">
     <circle cx="8" cy="8" r="6" fill="var(--color-overlay-12)"/>
     <circle cx="8" cy="8" r="7" stroke="var(--color-overlay-4)" stroke-width="2"/>
@@ -787,7 +787,7 @@ function renderVerticalStepMarker(state) {
   const spinning=state==='current';
   return `<svg class="ds-vertical-step-marker" width="16" height="16" viewBox="0 0 16 16" fill="none">
     <circle cx="8" cy="8" r="7.5" fill="var(--step-marker-color,var(--color-brand))"/>
-    <path d="${verticalStepSymbols[state]}" ${spinning?'class="ds-loading-icon" stroke="var(--color-ff)" stroke-linecap="round" stroke-linejoin="round"':'fill="var(--color-ff)"'}/>
+    <path d="${verticalStepSymbols[state]}" ${spinning?'class="ds-loading-icon" stroke="var(--color-ff)" stroke-linecap="round" stroke-linejoin="round"':'fill="var(--color-ff)" fill-rule="evenodd" clip-rule="evenodd"'}/>
   </svg>`;
 }
 function renderVerticalSteps(items,{label='纵向步骤条',node='698:7296'}={}) {

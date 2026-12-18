@@ -248,7 +248,7 @@ function confirmationExampleActions() {
 const confirmationExample=$('.confirmation-example-live');
 let confirmationVariant='single';
 function selectConfirmationVariant(tab) {
-  confirmationVariant=Object.keys(confirmationVariants)[[...tab.parentElement.children].indexOf(tab)];
+  confirmationVariant=Object.keys(confirmationVariants)[$$('.tab',tab.parentElement).indexOf(tab)];
   confirmationExample.innerHTML=confirmationMarkup({variant:confirmationVariant});
 }
 confirmationExample.addEventListener('click',event=>{

@@ -1,0 +1,144 @@
+/* 拆解弹窗 · Figma 350:10881. Keep the scrim inside the mobile preview. */
+.home[data-query-review] .welcome {
+  position: absolute;
+  grid-row: auto;
+  inset: var(--listening-top) 0 var(--query-sheet-height, 362px);
+  z-index: 11;
+  overflow: visible;
+  pointer-events: none;
+}
+.home[data-query-review] .conversation {
+  overflow: hidden;
+}
+.home.owl-returning .navigation search-owl {
+  z-index: 11;
+}
+
+.query-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  align-items: flex-end;
+  padding-top: var(--safe-top);
+  background: var(--color-overlay-bg);
+  transition: opacity var(--motion-duration-layout) ease, visibility var(--motion-duration-layout);
+}
+.query-overlay[aria-hidden="true"] {
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+.query-sheet {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-height: 100%;
+  border-radius: var(--space-12) var(--space-12) 0 0;
+  background: var(--bg-modal);
+  padding: var(--space-8) var(--space-16) max(34px, var(--safe-bottom));
+  transition: transform var(--motion-duration-layout) var(--motion-ease-enter);
+}
+.query-overlay[aria-hidden="true"] .query-sheet {
+  transform: translateY(100%);
+  transition-timing-function: var(--motion-ease-exit);
+}
+.query-sheet header {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 48px;
+}
+#query-title {
+  margin: 0;
+  color: var(--text-primary);
+  font-size: 18px;
+  line-height: 32px;
+  font-weight: 700;
+  outline: none;
+}
+#cancel-query {
+  min-width: 44px;
+  height: 100%;
+  text-align: right;
+  color: var(--text-secondary);
+}
+.query-sheet .ds-settings-list {
+  min-height: 0;
+  margin-inline: calc(-1 * var(--space-16));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+.query-sheet .ds-list-rows { margin: 0; padding: 0; list-style: none; }
+.query-sheet .ds-list-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-24);
+  height: 52px;
+  padding-inline: var(--space-16);
+  transition: background-color var(--motion-duration-fast) ease;
+}
+.query-sheet .ds-list-row:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  inset: auto var(--space-16) 0;
+  height: 1px;
+  background: var(--bg-card-border);
+  pointer-events: none;
+}
+.query-sheet .ds-list-copy { color: var(--text-secondary); }
+.query-sheet .ds-list-trailing {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  height: 28px;
+}
+.query-arrow {
+  display: grid;
+  place-content: center;
+  width: 8px;
+  height: 24px;
+}
+.query-arrow::before {
+  content: "";
+  width: 24px;
+  height: 8px;
+  transform: rotate(-90deg);
+  background: url("assets/query-right.svg") center no-repeat;
+  filter: url(#theme-icon-canvas);
+}
+.query-sheet select {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  font: inherit;
+  cursor: pointer;
+}
+.query-sheet .ds-list-row:has(select:active) {
+  background: var(--color-overlay-8);
+}
+.query-sheet .ds-list-row:has(select:focus-visible) {
+  outline: 2px solid var(--color-brand);
+  outline-offset: -2px;
+}
+.query-sheet footer { flex: none; padding: var(--space-8) 0; }
+.query-sheet .button.primary {
+  width: 100%;
+  height: 48px;
+  border-radius: var(--space-12);
+  border: 1px solid var(--color-overlay-8);
+  background: var(--color-brand);
+  color: var(--color-ff);
+}
+.query-sheet .button.primary:active { transform: scale(.985); }
+@media (hover: hover) {
+  .query-sheet .button.primary:hover { background-color: var(--color-brand-hover); }
+  .query-sheet .ds-list-row:has(select:hover) { background: var(--color-overlay-4); }
+  #cancel-query:hover { color: var(--text-primary); }
+}
