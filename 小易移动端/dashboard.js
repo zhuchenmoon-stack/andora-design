@@ -367,7 +367,7 @@ function createDashboardController(home, { onFollowup, onRegenerate }) {
     renderFollowups(DEFAULT_FOLLOWUPS);
     // Keep the top of the current Q&A turn in view so overflowing content surfaces the ↓ button.
     requestAnimationFrame(() => {
-      const targetTop = anchorEl ? Math.max(0, anchorEl.offsetTop - 12) : Math.max(0, report.offsetTop - 12);
+      const targetTop = anchorEl ? Math.max(0, anchorEl.offsetTop - 24) : Math.max(0, report.offsetTop - 24);
       conversation.scrollTo({ top: targetTop, behavior: 'auto' });
       updateScrollButton();
     });
@@ -403,7 +403,7 @@ function createDashboardController(home, { onFollowup, onRegenerate }) {
     renderFollowups(preset.next);
     requestAnimationFrame(() => {
       const targetTop = anchorEl
-        ? Math.max(0, anchorEl.offsetTop - 12)
+        ? Math.max(0, anchorEl.offsetTop - 24)
         : conversation.scrollHeight;
       conversation.scrollTo({
         top: targetTop,
@@ -426,6 +426,7 @@ function createDashboardController(home, { onFollowup, onRegenerate }) {
     const show = !blocked && remaining > 16;
     scrollBottomBtn.setAttribute('aria-hidden', String(!show));
     scrollBottomBtn.inert = !show;
+    home.toggleAttribute('data-conversation-fade-top', !conversation.hidden && conversation.scrollTop > 2);
   }
 
   scrollBottomBtn.addEventListener('click', () => {

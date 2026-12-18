@@ -247,8 +247,8 @@
 
   function setAnalysisIcon(kind) {
     const isThinking = kind === 'thinking';
-    analysisSpiral.hidden = isThinking;
-    analysisThinking.hidden = !isThinking;
+    analysisSpiral.toggleAttribute('hidden', isThinking);
+    analysisThinking.toggleAttribute('hidden', !isThinking);
     if (isThinking) startThinkingAnimation();
     else stopThinkingAnimation();
   }
